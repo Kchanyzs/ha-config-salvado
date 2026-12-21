@@ -14071,6 +14071,62 @@
             "should_expose": false
           }
         }
+      },
+      "button.lw_living_echo_dot_restart": {
+        "assistants": {
+          "cloud.alexa": {
+            "should_expose": false
+          }
+        }
+      },
+      "button.lw_kitchen_echo_dot_restart": {
+        "assistants": {
+          "cloud.alexa": {
+            "should_expose": false
+          }
+        }
+      },
+      "button.lw_ella_echo_dot_restart": {
+        "assistants": {
+          "cloud.alexa": {
+            "should_expose": false
+          }
+        }
+      },
+      "button.lw_bio_echo_dot_restart": {
+        "assistants": {
+          "cloud.alexa": {
+            "should_expose": false
+          }
+        }
+      },
+      "button.lw_jose_office_echo_dot_restart": {
+        "assistants": {
+          "cloud.alexa": {
+            "should_expose": false
+          }
+        }
+      },
+      "button.lw_boy_s_room_echo_restart": {
+        "assistants": {
+          "cloud.alexa": {
+            "should_expose": false
+          }
+        }
+      },
+      "button.lw_gym_echo_dot_restart": {
+        "assistants": {
+          "cloud.alexa": {
+            "should_expose": false
+          }
+        }
+      },
+      "button.lw_master_echo_dot_restart": {
+        "assistants": {
+          "cloud.alexa": {
+            "should_expose": false
+          }
+        }
       }
     },
     "orphaned": {
