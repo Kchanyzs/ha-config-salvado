@@ -53,6 +53,7 @@ notify:
       
 shell_command:
   doorbell_cleanup: "find /media/doorbell -type f -name '*.jpg' -mtime +30 -delete; find /media/doorbell_recordings -type f -name '*.mp4' -mtime +7 -delete"
+  git_config_backup: "/bin/sh /config/tools/git_backup.sh"
 
 command_line:
   - binary_sensor:
