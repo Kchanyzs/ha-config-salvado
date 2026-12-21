@@ -14071,62 +14071,6 @@
             "should_expose": false
           }
         }
-      },
-      "button.lw_living_echo_dot_restart": {
-        "assistants": {
-          "cloud.alexa": {
-            "should_expose": false
-          }
-        }
-      },
-      "button.lw_kitchen_echo_dot_restart": {
-        "assistants": {
-          "cloud.alexa": {
-            "should_expose": false
-          }
-        }
-      },
-      "button.lw_ella_echo_dot_restart": {
-        "assistants": {
-          "cloud.alexa": {
-            "should_expose": false
-          }
-        }
-      },
-      "button.lw_bio_echo_dot_restart": {
-        "assistants": {
-          "cloud.alexa": {
-            "should_expose": false
-          }
-        }
-      },
-      "button.lw_jose_office_echo_dot_restart": {
-        "assistants": {
-          "cloud.alexa": {
-            "should_expose": false
-          }
-        }
-      },
-      "button.lw_boy_s_room_echo_restart": {
-        "assistants": {
-          "cloud.alexa": {
-            "should_expose": false
-          }
-        }
-      },
-      "button.lw_gym_echo_dot_restart": {
-        "assistants": {
-          "cloud.alexa": {
-            "should_expose": false
-          }
-        }
-      },
-      "button.lw_master_echo_dot_restart": {
-        "assistants": {
-          "cloud.alexa": {
-            "should_expose": false
-          }
-        }
       }
     },
     "orphaned": {
@@ -15559,7 +15503,101 @@
       "sensor.ouddorp_washer_dryer_completion_time": 1797845526,
       "sensor.ouddorp_washer_dryer_water_consumption": 1797845526,
       "switch.ouddorp_washer_dryer_bubble_soak": 1797845526,
-      "sensor.ouddorp_washer_dryer_progress": 1797845526
+      "sensor.ouddorp_washer_dryer_progress": 1797845526,
+      "sensor.default_link_speed": 1797880209,
+      "device_tracker.unifi_default_dc_a3_a2_19_be_98": 1797880209,
+      "sensor.default_link_speed_2": 1797880209,
+      "device_tracker.unifi_default_70_89_76_38_35_49": 1797880209,
+      "sensor.default_link_speed_3": 1797880209,
+      "device_tracker.unifi_default_1c_b3_c9_2e_2b_3a": 1797880209,
+      "device_tracker.amazon_jg_office_3": 1797880209,
+      "device_tracker.tuya_meike_office_9": 1797880209,
+      "device_tracker.lg_tv_jg_office": 1797880209,
+      "device_tracker.broadlink_remote_85_07_ac": 1797880209,
+      "device_tracker.iot_device_basement_1": 1797880209,
+      "device_tracker.wiz_578936": 1797880209,
+      "device_tracker.tuya_basement_2": 1797880209,
+      "device_tracker.lwip0": 1797880209,
+      "device_tracker.lwip0_2": 1797880209,
+      "device_tracker.tuya_kitchen_6": 1797880209,
+      "device_tracker.amazon_meike_office_2": 1797880209,
+      "device_tracker.wiz_576ee4": 1797880209,
+      "device_tracker.esp_device_kitchen": 1797880209,
+      "device_tracker.dreame_vacuum_mc1808": 1797880209,
+      "device_tracker.tuya_basement_1": 1797880209,
+      "device_tracker.amazon_basement_1": 1797880209,
+      "device_tracker.iot_device_jg_office_2": 1797880209,
+      "device_tracker.iot_device_basement_2": 1797880209,
+      "device_tracker.tuya_meike_office_7": 1797880209,
+      "device_tracker.tuya_meike_office_8": 1797880209,
+      "device_tracker.gym_tv_apple": 1797880209,
+      "device_tracker.tuya_kitchen_10": 1797880209,
+      "device_tracker.amazon_jg_office_2": 1797880209,
+      "device_tracker.tuya_basement_4": 1797880209,
+      "device_tracker.camera_dgiot_altobeam_jg_office": 1797880209,
+      "device_tracker.tuya_meike_office_5": 1797880209,
+      "device_tracker.iot_device_living_5": 1797880209,
+      "device_tracker.lwip0_3": 1797880209,
+      "device_tracker.tuya_kitchen_3": 1797880209,
+      "device_tracker.tuya_meike_office_4": 1797880209,
+      "device_tracker.tuya_meike_office_6": 1797880209,
+      "device_tracker.iot_device_living_3": 1797880209,
+      "device_tracker.amazon_kitchen_1": 1797880209,
+      "device_tracker.tuya_jg_office_3": 1797880209,
+      "device_tracker.iot_device_living_1": 1797880209,
+      "device_tracker.connectivity_kit_espressif": 1797880209,
+      "device_tracker.sonos_dining_room_play_1": 1797880209,
+      "device_tracker.amazon_living_1": 1797880209,
+      "device_tracker.lw_sauna_switch": 1797880209,
+      "device_tracker.tuya_master_3": 1797880209,
+      "device_tracker.iot_device_jg_office_1": 1797880209,
+      "device_tracker.iot_device_living_4": 1797880209,
+      "device_tracker.xiaomi_clock": 1797880209,
+      "device_tracker.mac_136": 1797880209,
+      "device_tracker.tuya_kitchen_8": 1797880209,
+      "device_tracker.iot_device_living_6": 1797880209,
+      "device_tracker.tuya_living_1": 1797880209,
+      "device_tracker.tuya_meike_office_2": 1797880209,
+      "device_tracker.tuya_master_2": 1797880209,
+      "device_tracker.wlan0": 1797880209,
+      "device_tracker.tuya_kitchen_7": 1797880209,
+      "device_tracker.lwip0_4": 1797880209,
+      "device_tracker.iot_device_living_2": 1797880209,
+      "device_tracker.tuya_kitchen_2": 1797880209,
+      "device_tracker.sonos_family_room_sub": 1797880209,
+      "device_tracker.esp32_device_meike_office": 1797880209,
+      "device_tracker.amazon_meike_office_1": 1797880209,
+      "device_tracker.smart_gateways_p1": 1797880209,
+      "device_tracker.tuya_jg_office_1": 1797880209,
+      "device_tracker.tuya_basement_3": 1797880209,
+      "device_tracker.lw_kitchen_ble_proxy": 1797880209,
+      "device_tracker.galaxy_tab_a_2016": 1797880209,
+      "device_tracker.quatt_cic_heat_pump": 1797880209,
+      "device_tracker.lwip0_5": 1797880209,
+      "device_tracker.office_apple": 1797880209,
+      "device_tracker.tuya_jg_office_2": 1797880209,
+      "device_tracker.tuya_garage_3": 1797880209,
+      "device_tracker.joses_mac_mini": 1797880209,
+      "device_tracker.tuya_kitchen_5": 1797880209,
+      "device_tracker.sonos_family_room_l": 1797880209,
+      "device_tracker.sauna_apple": 1797880209,
+      "device_tracker.amazon_jg_office_1": 1797880209,
+      "device_tracker.amazon_basement_2": 1797880209,
+      "device_tracker.sonos_family_room_r": 1797880209,
+      "device_tracker.tuya_meike_office_1": 1797880209,
+      "device_tracker.lwip0_6": 1797880209,
+      "device_tracker.samsung_dryer": 1797880209,
+      "device_tracker.resideo_honeywell_thermostat": 1797880209,
+      "device_tracker.sonos_kitchen": 1797880209,
+      "device_tracker.lw_jose_office_ble_proxy": 1797880209,
+      "device_tracker.smart_innovation_device_garage": 1797880209,
+      "device_tracker.tuya_kitchen_4": 1797880209,
+      "device_tracker.tuya_basement_5": 1797880209,
+      "device_tracker.tuya_kitchen_9": 1797880209,
+      "device_tracker.lwip0_7": 1797880209,
+      "device_tracker.samsung_appliance": 1797880209,
+      "device_tracker.sonos_move": 1797880209,
+      "device_tracker.nuki_bridge_door_lock": 1797880209
     }
   }
 }

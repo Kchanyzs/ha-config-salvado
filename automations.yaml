@@ -5092,3 +5092,28 @@
     target:
       entity_id: '{{ target }}'
   mode: queued
+- id: '1797880218548'
+  alias: LW-General-Config Git Backup (nightly)
+  description: Commits /config to git and pushes to GitHub (Kchanyzs/ha-config-salvado)
+    every night via shell_command.git_config_backup (tools/git_backup.sh). Notifies
+    Jose's phone only when it fails.
+  triggers:
+  - at: 03:45:00
+    trigger: time
+  conditions: []
+  actions:
+  - action: shell_command.git_config_backup
+    continue_on_error: true
+    response_variable: result
+  - if:
+    - condition: template
+      value_template: '{{ result is not defined or result.returncode | default(1)
+        != 0 }}'
+    then:
+    - action: notify.mobile_app_joses_phone
+      data:
+        message: Nightly git push to GitHub failed (code {{ result.returncode | default('n/a')
+          if result is defined else 'n/a' }}). {{ (result.stderr | default('') if
+          result is defined else '')[:150] }}
+        title: HA config backup failed
+  mode: single
