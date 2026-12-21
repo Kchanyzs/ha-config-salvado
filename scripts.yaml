@@ -1,0 +1,620 @@
+lw_bg_hallway_doorbell_live:
+  alias: LW-BG Hallway-Doorbell Live
+  icon: mdi:doorbell-video
+  description: Starts the Eufy doorbell live stream and stops it after 3 minutes.
+    If the stream is already playing it just keeps it; if it is stuck (e.g. 'preparing'
+    or 'already running') it is stopped and restarted. Start/stop errors are ignored.
+  sequence:
+  - if:
+    - condition: not
+      conditions:
+      - condition: state
+        entity_id: sensor.lw_bg_hallway_doorbell_stream_status
+        state: StreamStatus.STREAMING
+    then:
+    - action: button.press
+      target:
+        entity_id: button.lw_bg_hallway_doorbell_stop_p2p_stream
+      continue_on_error: true
+    - delay:
+        seconds: 2
+    - action: button.press
+      target:
+        entity_id: button.lw_bg_hallway_doorbell_start_p2p_stream
+      continue_on_error: true
+    - wait_template: '{{ is_state(''sensor.lw_bg_hallway_doorbell_stream_status'',''StreamStatus.STREAMING'')
+        }}'
+      timeout:
+        seconds: 20
+      continue_on_timeout: true
+  - delay:
+      minutes: 3
+  - action: button.press
+    target:
+      entity_id: button.lw_bg_hallway_doorbell_stop_p2p_stream
+    continue_on_error: true
+  mode: restart
+lw_general_curtains_open:
+  alias: LW-General-Curtains OPEN
+  description: Kitchen then Dining, sent in 4 rounds with wider gaps, so a lost RTS
+    command is retried. Used by Alexa (LW-General-Curtains) and the timed automations.
+  icon: mdi:curtains
+  mode: single
+  sequence:
+  - alias: Send open to both curtains, 4 rounds
+    note: RTS is one-way with no position feedback, so repeat blindly. 2 s between
+      curtains and 5 s between rounds so commands don't collide on the radio.
+    repeat:
+      count: 4
+      sequence:
+      - action: cover.open_cover
+        continue_on_error: true
+        target:
+          entity_id: cover.lw_kitchen_curtains
+      - delay:
+          seconds: 2
+      - action: cover.open_cover
+        continue_on_error: true
+        target:
+          entity_id: cover.lw_dining_curtains
+      - delay:
+          seconds: 5
+lw_general_curtains_close:
+  alias: LW-General-Curtains CLOSE
+  description: Kitchen then Dining, sent in 4 rounds with wider gaps, so a lost RTS
+    command is retried. Used by Alexa (LW-General-Curtains) and the timed automations.
+  icon: mdi:curtains-closed
+  mode: single
+  sequence:
+  - alias: Send close to both curtains, 4 rounds
+    note: RTS is one-way with no position feedback, so repeat blindly. 2 s between
+      curtains and 5 s between rounds so commands don't collide on the radio.
+    repeat:
+      count: 4
+      sequence:
+      - action: cover.close_cover
+        continue_on_error: true
+        target:
+          entity_id: cover.lw_kitchen_curtains
+      - delay:
+          seconds: 2
+      - action: cover.close_cover
+        continue_on_error: true
+        target:
+          entity_id: cover.lw_dining_curtains
+      - delay:
+          seconds: 5
+lw_jose_office_movie_time:
+  alias: LW-Jose Office-TV Mode
+  description: Called by the Alexa routine (Office Echo). Desk Lamp + Light Strip
+    warm at 10%, World on, spots off.
+  icon: mdi:television-classic
+  mode: restart
+  sequence:
+  - action: light.turn_on
+    target:
+      entity_id:
+      - light.lw_jose_office_desk_lamp
+      - light.lw_jose_office_light_strip
+    data:
+      brightness_pct: 10
+      color_temp_kelvin: 2202
+  - action: light.turn_on
+    target:
+      entity_id:
+      - light.lw_jose_office_world_socket_1
+  - action: light.turn_off
+    target:
+      entity_id:
+      - light.lw_jose_office_spot_1
+      - light.lw_jose_office_spot_2
+      - light.lw_jose_office_spot_3
+      - light.lw_jose_office_spot_4
+      - light.lw_jose_office_spot_5
+lw_jose_office_start_gaming:
+  alias: LW-Jose Office-Start Gaming
+  description: 'Alexa: "start gaming". Wakes the Gaming PC, turns the LG TV on and
+    switches it to HDMI 2 (PC), and sets the TV Mode lights.'
+  icon: mdi:controller
+  mode: single
+  sequence:
+  - action: button.press
+    target:
+      entity_id: button.lw_jose_office_gaming_pc
+  - if:
+    - condition: not
+      conditions:
+      - condition: state
+        entity_id: media_player.lw_jose_office_lg_tv
+        state: 'on'
+    then:
+    - action: media_player.turn_on
+      target:
+        entity_id: media_player.lw_jose_office_lg_tv
+    - wait_template: '{{ is_state("media_player.lw_jose_office_lg_tv", "on") }}'
+      timeout: 00:00:45
+      continue_on_timeout: false
+    - delay:
+        seconds: 4
+  - action: media_player.select_source
+    target:
+      entity_id: media_player.lw_jose_office_lg_tv
+    data:
+      source: HDMI 2
+  - action: script.lw_jose_office_movie_time
+lw_jose_office_stop_gaming:
+  alias: LW-Jose Office-Stop Gaming
+  description: 'Alexa: "stop gaming". Turns the LG TV off (Sync Box follows after
+    30 s) and turns Transmission turtle mode off. PC suspend can be added once a Linux
+    agent runs on the PC.'
+  icon: mdi:controller-off
+  mode: single
+  sequence:
+  - action: media_player.turn_off
+    target:
+      entity_id: media_player.lw_jose_office_lg_tv
+  - action: switch.turn_off
+    target:
+      entity_id: switch.transmission_turtle_mode
+lw_general_good_night:
+  alias: LW-General-Good Night
+  description: 'Turns off all indoor lights, the deck and the garden at Laapersweg.
+    Leaves scheduled lights alone: driveway pedestals and bike shed (Driveway area)
+    and the entrance ceiling light (Evening Lights automation).'
+  icon: mdi:weather-night
+  mode: single
+  sequence:
+  - action: light.turn_off
+    alias: Indoor areas, deck and garden (BG Hallway handled separately)
+    continue_on_error: true
+    target:
+      area_id:
+      - living
+      - kitchen
+      - dining_room
+      - 1st_hallway
+      - jose_office
+      - bathroom
+      - master
+      - closet
+      - attic_hallway
+      - ellas_room
+      - bio
+      - garage
+      - gym
+      - basement_hallway
+      - laundry
+      - deck
+      - garden
+      - wc
+      - boy_s_room
+      - meike_office
+      - attic_bathroom
+      - basement_storage
+  - action: light.turn_off
+    alias: BG Hallway, except the scheduled entrance ceiling light
+    continue_on_error: true
+    target:
+      entity_id:
+      - light.lw_bg_hallway_lamp_1
+      - light.lw_bg_hallway_lamp_2
+      - light.lw_bg_hallway_lamp_3
+      - light.lw_bg_hallway_spot_1
+lw_media_toggle_speaker:
+  alias: LW-Media-Toggle Speaker
+  description: Adds a Sonos speaker to, or removes it from, the group led by sensor.lw_media_group_leader
+    (the playing speaker's group, else an existing group, else Living Play 5). Used
+    by the speaker ticks on the Mobile dashboard.
+  fields:
+    speaker:
+      name: Speaker
+      required: true
+      selector:
+        entity:
+          domain: media_player
+  icon: mdi:speaker-multiple
+  max: 10
+  mode: queued
+  sequence:
+  - variables:
+      leader: '{{ states(''sensor.lw_media_group_leader'') }}'
+      members: '{{ state_attr(leader, ''group_members'') or [leader] }}'
+  - else:
+    - action: media_player.join
+      data:
+        group_members:
+        - '{{ speaker }}'
+      target:
+        entity_id: '{{ leader }}'
+    if:
+    - condition: template
+      value_template: '{{ speaker in members }}'
+    then:
+    - action: media_player.unjoin
+      target:
+        entity_id: '{{ speaker }}'
+notify_household:
+  alias: Notify household
+  description: 'Central notification router for Jose, Meike, Ella and Stijn. Per person:
+    input_select.notify_<person>_<key> (Always / Only home / Only away / Only away
+    NL / Only abroad / Never), sensor.<person>_location_context, and quiet hours (input_boolean.notify_<person>_quiet_hours
+    + input_datetime.notify_<person>_quiet_start/_end, HA local time). Security keys
+    (alarm_triggered, alarm_opened_while_armed) ignore quiet hours, and if nobody''s
+    settings would deliver them, they go to Jose and Meike anyway. ''clear_notification''
+    always goes to everyone.'
+  fields:
+    key:
+      description: Suffix of the per-person setting, e.g. 'doorbell' for input_select.notify_<person>_doorbell
+      example: doorbell
+      name: Notification key
+      required: true
+      selector:
+        text: {}
+    message:
+      name: Message
+      required: true
+      selector:
+        text:
+          multiline: true
+    payload:
+      description: Companion-app 'data' block (push, image, actions, tag, ...)
+      name: Notification data
+      required: false
+      selector:
+        object: {}
+    title:
+      name: Title
+      required: false
+      selector:
+        text: {}
+  icon: mdi:bell-ring
+  max: 25
+  mode: parallel
+  sequence:
+  - alias: Prepare message
+    variables:
+      critical: '{{ key in [''alarm_triggered'', ''alarm_opened_while_armed''] }}'
+      is_clear: '{{ message == ''clear_notification'' }}'
+      note_data: '{{ payload if payload is defined and payload is mapping else {}
+        }}'
+      note_title: '{{ title if title is defined and title else '''' }}'
+      now_t: '{{ now().strftime(''%H:%M:%S'') }}'
+  - alias: 'Security safety net: would any adult get this?'
+    variables:
+      force_adults: '{% set ns = namespace(ok=false) %}{% for p in [''jose'', ''meike'']
+        %}{% set s = states(''input_select.notify_'' ~ p ~ ''_'' ~ key) %}{% set w
+        = states(''sensor.'' ~ p ~ ''_location_context'') %}{% if s == ''Always''
+        or (s == ''Only home'' and w == ''Home'') or (s == ''Only away'' and w in
+        [''Away NL'', ''Abroad'']) or (s == ''Only away NL'' and w == ''Away NL'')
+        or (s == ''Only abroad'' and w == ''Abroad'') %}{% set ns.ok = true %}{% endif
+        %}{% endfor %}{{ critical and not ns.ok }}'
+  - repeat:
+      for_each:
+      - jose
+      - meike
+      - ella
+      - stijn
+      sequence:
+      - alias: Read this person's settings
+        variables:
+          q_end: '{{ states(''input_datetime.notify_'' ~ repeat.item ~ ''_quiet_end'')
+            }}'
+          q_on: '{{ is_state(''input_boolean.notify_'' ~ repeat.item ~ ''_quiet_hours'',
+            ''on'') }}'
+          q_start: '{{ states(''input_datetime.notify_'' ~ repeat.item ~ ''_quiet_start'')
+            }}'
+          setting: '{{ states(''input_select.notify_'' ~ repeat.item ~ ''_'' ~ key)
+            }}'
+          where: '{{ states(''sensor.'' ~ repeat.item ~ ''_location_context'') }}'
+      - alias: Evaluate setting and quiet hours
+        variables:
+          allowed: '{{ setting == ''Always'' or (setting == ''Only home'' and where
+            == ''Home'') or (setting == ''Only away'' and where in [''Away NL'', ''Abroad''])
+            or (setting == ''Only away NL'' and where == ''Away NL'') or (setting
+            == ''Only abroad'' and where == ''Abroad'') }}'
+          quiet: '{{ q_on and q_start != q_end and ((q_start < q_end and q_start <=
+            now_t < q_end) or (q_start > q_end and (now_t >= q_start or now_t < q_end)))
+            }}'
+      - alias: Decide whether to send
+        variables:
+          send: '{{ is_clear or (allowed and (critical or not quiet)) or (force_adults
+            and repeat.item in [''jose'', ''meike'']) }}'
+      - if:
+        - alias: Send to this person
+          condition: template
+          value_template: '{{ send }}'
+        then:
+        - choose:
+          - conditions:
+            - condition: template
+              value_template: '{{ repeat.item == ''jose'' }}'
+            sequence:
+            - action: notify.mobile_app_joses_phone
+              continue_on_error: true
+              data:
+                data: '{{ note_data }}'
+                message: '{{ message }}'
+                title: '{{ note_title }}'
+          - conditions:
+            - condition: template
+              value_template: '{{ repeat.item == ''meike'' }}'
+            sequence:
+            - action: notify.mobile_app_iphone_meike
+              continue_on_error: true
+              data:
+                data: '{{ note_data }}'
+                message: '{{ message }}'
+                title: '{{ note_title }}'
+          - conditions:
+            - condition: template
+              value_template: '{{ repeat.item == ''ella'' }}'
+            sequence:
+            - action: notify.mobile_app_ella_salvados_iphone
+              continue_on_error: true
+              data:
+                data: '{{ note_data }}'
+                message: '{{ message }}'
+                title: '{{ note_title }}'
+          - conditions:
+            - condition: template
+              value_template: '{{ repeat.item == ''stijn'' }}'
+            sequence:
+            - action: notify.mobile_app_iphone_stijn
+              continue_on_error: true
+              data:
+                data: '{{ note_data }}'
+                message: '{{ message }}'
+                title: '{{ note_title }}'
+lw_bio_movie_time:
+  alias: LW-Bio-Movie Time
+  description: 'Gets the cinema ready to watch a film: wakes the cinema Apple TV (which
+    should switch on the projector over HDMI-CEC), opens Plex on it, and sets the
+    cinema lights to 20%. LW-Bio-Cinema Lights Follow Apple TV then turns the lights
+    off once playback starts. Called by the ''Watch in cinema'' button on the ''film
+    is ready'' notification.'
+  icon: mdi:movie-open-play
+  mode: single
+  sequence:
+  - action: media_player.turn_on
+    alias: Wake the cinema Apple TV
+    target:
+      entity_id: media_player.lw_bio_apple_tv
+  - alias: Wait until it is awake
+    continue_on_timeout: true
+    timeout:
+      seconds: 20
+    wait_template: '{{ not is_state(''media_player.lw_bio_apple_tv'', ''off'') }}'
+  - action: media_player.select_source
+    alias: Open Plex
+    continue_on_error: true
+    data:
+      source: Plex
+    target:
+      entity_id: media_player.lw_bio_apple_tv
+  - action: light.turn_on
+    alias: Cinema lights to 20%
+    data:
+      brightness_pct: 20
+    target:
+      entity_id:
+      - light.lw_bio_ceiling_light
+      - light.lw_bio_wall_1
+      - light.lw_bio_wall_2
+      - light.lw_bio_ticket_light_box
+wall_announce:
+  alias: Wall Announce
+  description: Shows an announcement on the kitchen wall tablet (in place of the date
+    and clock) for a set number of minutes, wakes the screen, and (optionally) reads
+    it aloud on all Echos (Everywhere group) as an Alexa announcement. The sender
+    is filled in from the logged-in person when 'from' is empty.
+  fields:
+    from:
+      description: Sender name; leave empty to use the person who ran it
+      name: From
+      selector:
+        text: {}
+    message:
+      description: Text to show and read out
+      example: On my way home
+      name: Message
+      required: true
+      selector:
+        text: {}
+    minutes:
+      default: 10
+      name: Minutes on screen
+      selector:
+        number:
+          max: 60
+          min: 1
+          unit_of_measurement: min
+    read_aloud:
+      default: true
+      name: Read aloud on all Echos
+      selector:
+        boolean: {}
+  icon: mdi:bullhorn
+  mode: restart
+  sequence:
+  - variables:
+      mins: '{{ [[minutes | default(10) | int(10), 1] | max, 60] | min }}'
+      sender: '{% set f = from | default('''') | string | trim %}{% if f %}{{ f[:60]
+        }}{% else %}{{ states.person | selectattr(''attributes.user_id'', ''eq'',
+        context.user_id) | rejectattr(''entity_id'', ''search'', ''screensaver'')
+        | map(attribute=''name'') | first | default('''') }}{% endif %}'
+      speak: '{{ read_aloud | default(true) | bool(true) }}'
+      text: '{{ (message | default('''') | string | trim)[:255] }}'
+  - alias: Only when there is something to say
+    condition: template
+    value_template: '{{ text != '''' }}'
+  - action: input_text.set_value
+    data:
+      value: '{{ text }}'
+    target:
+      entity_id: input_text.wall_announcement
+  - action: input_text.set_value
+    data:
+      value: '{{ sender }}'
+    target:
+      entity_id: input_text.wall_announcement_from
+  - action: timer.start
+    data:
+      duration: '{{ mins * 60 }}'
+    target:
+      entity_id: timer.wall_announcement
+  - action: notify.mobile_app_kitchen_wall
+    alias: Wake the tablet screen
+    continue_on_error: true
+    data:
+      message: command_screen_on
+  - if:
+    - condition: template
+      value_template: '{{ speak }}'
+    then:
+    - variables:
+        spoken: '{{ (sender ~ '' says: '' if sender else '''') ~ text }}'
+    - action: notify.send_message
+      alias: Read it out on all Echos (Alexa Everywhere group)
+      continue_on_error: true
+      target:
+        entity_id: notify.lw_general_alexa_everywhere_announce
+      data:
+        message: '{{ spoken }}'
+wall_announce_draft:
+  alias: Wall Announce - Send Draft
+  description: Sends the text typed on the Announcements dashboard, using the minutes
+    and read-aloud settings there, then clears the draft.
+  icon: mdi:send
+  mode: single
+  sequence:
+  - condition: template
+    value_template: '{{ states(''input_text.wall_announcement_draft'') | trim not
+      in ['''', ''unknown'', ''unavailable''] }}'
+  - action: script.wall_announce
+    data:
+      message: '{{ states(''input_text.wall_announcement_draft'') }}'
+      minutes: '{{ states(''input_number.wall_announcement_minutes'') | int(10) }}'
+      read_aloud: '{{ is_state(''input_boolean.wall_announcement_read_aloud'', ''on'')
+        }}'
+  - action: input_text.set_value
+    data:
+      value: ''
+    target:
+      entity_id: input_text.wall_announcement_draft
+wall_announce_clear:
+  alias: Wall Announce - Clear
+  description: Takes the current announcement off the kitchen wall tablet.
+  icon: mdi:close-circle
+  mode: single
+  sequence:
+  - action: timer.cancel
+    target:
+      entity_id: timer.wall_announcement
+  - action: input_text.set_value
+    data:
+      value: ''
+    target:
+      entity_id: input_text.wall_announcement
+  - action: input_text.set_value
+    data:
+      value: ''
+    target:
+      entity_id: input_text.wall_announcement_from
+announce_on_my_way_home:
+  alias: 'Announce: On my way home'
+  description: One-tap 'On my way home' announcement (kitchen tablet + all Echos)
+    for CarPlay, widgets and the Apple Watch. The sender is filled in from whoever
+    runs it.
+  icon: mdi:home-import-outline
+  mode: single
+  sequence:
+  - action: script.wall_announce
+    data:
+      message: On my way home
+      minutes: 20
+      read_aloud: true
+announce_to_hilversum:
+  alias: 'Announce: To Hilversum'
+  description: Announces on the kitchen tablet and all Echos that the sender is driving
+    to Hilversum, with the Waze arrival time (sensor.waze_jose_to_home). Used by the
+    'To Hilversum' iPhone Shortcut / CarPlay button.
+  icon: mdi:car-arrow-right
+  mode: single
+  sequence:
+  - action: homeassistant.update_entity
+    continue_on_error: true
+    target:
+      entity_id: sensor.waze_jose_to_home
+  - delay:
+      seconds: 5
+  - variables:
+      mins: '{{ states(''sensor.waze_jose_to_home'') | float(0) | round(0) | int }}'
+  - variables:
+      msg: '{% if mins > 2 %}On my way to Hilversum, home around {{ (now() + timedelta(minutes=mins)).strftime(''%H:%M'')
+        }}{% else %}On my way to Hilversum{% endif %}'
+  - action: script.wall_announce
+    data:
+      message: '{{ msg }}'
+      minutes: '{{ [[mins, 20] | max, 60] | min }}'
+      read_aloud: true
+to_ouddorp:
+  alias: To Ouddorp
+  description: For the drive to Ouddorp (CarPlay / Shortcut). No announcement. If
+    the Ouddorp thermostat is in Eco, take it out of Eco and set it to 18 °C, then
+    confirm on Jose's phone.
+  icon: mdi:home-thermometer
+  mode: single
+  sequence:
+  - else:
+    - action: notify.mobile_app_joses_phone
+      continue_on_error: true
+      data:
+        message: 'Not in Eco, left as is: set to {{ state_attr(''climate.ou_living_room_thermostat'',
+          ''temperature'') }} °C, {{ state_attr(''climate.ou_living_room_thermostat'',
+          ''current_temperature'') }} °C inside.'
+        title: "\U0001F3E0 Ouddorp heating"
+    if:
+    - attribute: preset_mode
+      condition: state
+      entity_id: climate.ou_living_room_thermostat
+      state: eco
+    then:
+    - action: climate.set_preset_mode
+      data:
+        preset_mode: none
+      target:
+        entity_id: climate.ou_living_room_thermostat
+    - action: climate.set_temperature
+      data:
+        hvac_mode: heat
+        temperature: 18
+      target:
+        entity_id: climate.ou_living_room_thermostat
+    - action: notify.mobile_app_joses_phone
+      continue_on_error: true
+      data:
+        message: Was in Eco, now set to 18 °C (it's {{ state_attr('climate.ou_living_room_thermostat',
+          'current_temperature') }} °C inside).
+        title: "\U0001F3E0 Ouddorp heating on"
+arm_alarm_away:
+  alias: Arm Alarm (Away)
+  description: One-tap full arming of the Laapersweg Verisure alarm (CarPlay / widgets
+    / Watch). Uses the dedicated arm-only code. This script can only arm, never disarm.
+  icon: mdi:shield-lock
+  mode: single
+  sequence:
+  - action: alarm_control_panel.alarm_arm_away
+    data:
+      code: '1005'
+    target:
+      entity_id: alarm_control_panel.lw_general_verisure_alarm
+robbie_start:
+  alias: Robbie
+  description: Starts the robot vacuum (Robbie). Exposed to Alexa so 'Alexa, turn
+    on Robbie' or an Alexa routine 'start Robbie' starts cleaning.
+  icon: mdi:robot-vacuum
+  mode: single
+  sequence:
+  - action: vacuum.start
+    target:
+      entity_id: vacuum.lw_kitchen_robot_vacuum

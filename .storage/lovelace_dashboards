@@ -1,0 +1,81 @@
+{
+  "version": 1,
+  "minor_version": 1,
+  "key": "lovelace_dashboards",
+  "data": {
+    "items": [
+      {
+        "id": "map",
+        "icon": "mdi:map",
+        "title": "Map",
+        "url_path": "map",
+        "require_admin": true,
+        "show_in_sidebar": true,
+        "mode": "storage"
+      },
+      {
+        "id": "lovelace",
+        "icon": "mdi:view-dashboard",
+        "title": "Overview",
+        "url_path": "lovelace",
+        "show_in_sidebar": true,
+        "require_admin": true,
+        "mode": "storage"
+      },
+      {
+        "id": "home_overview",
+        "url_path": "home-overview",
+        "title": "Home Overview",
+        "icon": "mdi:home-variant",
+        "show_in_sidebar": true,
+        "require_admin": true,
+        "mode": "storage"
+      },
+      {
+        "id": "mobile_home",
+        "url_path": "mobile-home",
+        "title": "Mobile",
+        "icon": "mdi:cellphone",
+        "show_in_sidebar": true,
+        "require_admin": false,
+        "mode": "storage"
+      },
+      {
+        "id": "lw_floorplan",
+        "url_path": "lw-floorplan",
+        "title": "Floorplan",
+        "icon": "mdi:floor-plan",
+        "require_admin": false,
+        "show_in_sidebar": true,
+        "mode": "storage"
+      },
+      {
+        "id": "wall_panel",
+        "url_path": "wall-panel",
+        "title": "Wall Panel",
+        "icon": "mdi:tablet-dashboard",
+        "show_in_sidebar": true,
+        "require_admin": false,
+        "mode": "storage"
+      },
+      {
+        "id": "notification_settings",
+        "url_path": "notification-settings",
+        "title": "Notifications",
+        "icon": "mdi:bell-cog",
+        "require_admin": false,
+        "show_in_sidebar": true,
+        "mode": "storage"
+      },
+      {
+        "id": "wall_announcements",
+        "url_path": "wall-announcements",
+        "title": "Announcements",
+        "icon": "mdi:bullhorn",
+        "require_admin": false,
+        "show_in_sidebar": true,
+        "mode": "storage"
+      }
+    ]
+  }
+}

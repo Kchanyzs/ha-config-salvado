@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "minor_version": 1,
+  "key": "input_number",
+  "data": {
+    "items": [
+      {
+        "id": "lw_general_heating_base_temperature",
+        "name": "LW-General-Heating Base Temperature",
+        "min": 15.0,
+        "max": 23.0,
+        "step": 0.5,
+        "mode": "box",
+        "unit_of_measurement": "°C",
+        "icon": "mdi:thermometer"
+      },
+      {
+        "id": "wall_announcement_minutes",
+        "name": "Wall Announcement Minutes",
+        "icon": "mdi:timer-outline",
+        "max": 60.0,
+        "min": 1.0,
+        "mode": "slider",
+        "step": 1.0,
+        "unit_of_measurement": "min"
+      },
+      {
+        "id": "lw_general_forecast_mean_24h",
+        "name": "LW-General-Forecast Mean 24h",
+        "icon": "mdi:thermometer-lines",
+        "device_class": "temperature",
+        "max": 30.0,
+        "min": -30.0,
+        "mode": "box",
+        "step": 0.1,
+        "unit_of_measurement": "°C"
+      }
+    ]
+  }
+}

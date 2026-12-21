@@ -1,0 +1,1428 @@
+{
+  "version": 1,
+  "minor_version": 1,
+  "key": "lovelace.home_overview",
+  "data": {
+    "config": {
+      "title": "Home Overview",
+      "views": [
+        {
+          "title": "Laapersweg",
+          "path": "home",
+          "icon": "mdi:home",
+          "type": "sections",
+          "max_columns": 4,
+          "sections": [
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "heading",
+                  "heading": "Status",
+                  "heading_style": "title",
+                  "icon": "mdi:shield-home"
+                },
+                {
+                  "type": "tile",
+                  "entity": "alarm_control_panel.lw_general_verisure_alarm",
+                  "name": "Alarm",
+                  "features": [
+                    {
+                      "type": "alarm-modes",
+                      "modes": [
+                        "armed_away",
+                        "disarmed"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "tile",
+                  "entity": "lock.lw_bg_hallway_door_lock",
+                  "name": "Front door",
+                  "features": [
+                    {
+                      "type": "lock-commands"
+                    }
+                  ]
+                },
+                {
+                  "type": "tile",
+                  "entity": "cover.lw_garage_garage_door_door",
+                  "name": "Garage door",
+                  "features": [
+                    {
+                      "type": "cover-open-close"
+                    }
+                  ]
+                },
+                {
+                  "type": "tile",
+                  "entity": "person.jose",
+                  "name": "Jose"
+                },
+                {
+                  "type": "tile",
+                  "entity": "person.meike",
+                  "name": "Meike"
+                },
+                {
+                  "type": "tile",
+                  "entity": "person.ella",
+                  "name": "Ella"
+                },
+                {
+                  "type": "tile",
+                  "entity": "cover.lw_general_curtains",
+                  "name": "Curtains",
+                  "features": [
+                    {
+                      "type": "cover-open-close"
+                    }
+                  ]
+                },
+                {
+                  "type": "tile",
+                  "entity": "sensor.afvalbeheer_gad_eerstvolgende",
+                  "name": "Next bin",
+                  "icon": "mdi:trash-can-outline"
+                },
+                {
+                  "type": "conditional",
+                  "conditions": [
+                    {
+                      "condition": "state",
+                      "entity": "binary_sensor.lw_general_bin_gft_today",
+                      "state": "on"
+                    }
+                  ],
+                  "card": {
+                    "type": "tile",
+                    "entity": "binary_sensor.lw_general_bin_gft_today",
+                    "name": "GFT bin today",
+                    "icon": "mdi:leaf",
+                    "color": "green"
+                  }
+                },
+                {
+                  "type": "conditional",
+                  "conditions": [
+                    {
+                      "condition": "state",
+                      "entity": "binary_sensor.lw_general_bin_paper_today",
+                      "state": "on"
+                    }
+                  ],
+                  "card": {
+                    "type": "tile",
+                    "entity": "binary_sensor.lw_general_bin_paper_today",
+                    "name": "Paper bin today",
+                    "icon": "mdi:newspaper",
+                    "color": "blue"
+                  }
+                },
+                {
+                  "type": "conditional",
+                  "conditions": [
+                    {
+                      "condition": "state",
+                      "entity": "binary_sensor.lw_general_bin_rest_pmd_today",
+                      "state": "on"
+                    }
+                  ],
+                  "card": {
+                    "type": "tile",
+                    "entity": "binary_sensor.lw_general_bin_rest_pmd_today",
+                    "name": "Rest + PMD bin today",
+                    "icon": "mdi:recycle",
+                    "color": "orange"
+                  }
+                },
+                {
+                  "type": "conditional",
+                  "conditions": [
+                    {
+                      "condition": "state",
+                      "entity": "binary_sensor.lw_general_eufy_push_connection",
+                      "state": "off"
+                    }
+                  ],
+                  "card": {
+                    "type": "tile",
+                    "entity": "binary_sensor.lw_general_eufy_push_connection",
+                    "name": "Doorbell push down",
+                    "color": "red"
+                  }
+                },
+                {
+                  "type": "weather-forecast",
+                  "entity": "weather.buienradar",
+                  "forecast_type": "daily",
+                  "show_current": true,
+                  "show_forecast": true,
+                  "grid_options": {
+                    "columns": 12
+                  }
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "heading",
+                  "heading": "Climate",
+                  "heading_style": "title",
+                  "icon": "mdi:thermostat"
+                },
+                {
+                  "type": "thermostat",
+                  "entity": "climate.lw_general_honeywell_thermostat",
+                  "name": "House",
+                  "grid_options": {
+                    "columns": 12
+                  }
+                },
+                {
+                  "type": "tile",
+                  "entity": "sensor.lw_general_honeywell_thermostat_outdoor_temperature",
+                  "name": "Outside"
+                },
+                {
+                  "type": "tile",
+                  "entity": "sensor.lw_general_quatt_heat_pump_1_power_input",
+                  "name": "Heat pump use"
+                },
+                {
+                  "type": "tile",
+                  "entity": "sensor.lw_bio_sensor_temperature",
+                  "name": "Bio"
+                },
+                {
+                  "type": "tile",
+                  "entity": "sensor.lw_basement_hallway_sensor_temperature",
+                  "name": "Basement"
+                },
+                {
+                  "type": "tile",
+                  "entity": "fan.lw_gym_fan",
+                  "name": "Gym fan"
+                },
+                {
+                  "type": "tile",
+                  "entity": "input_number.lw_general_heating_base_temperature",
+                  "name": "Heating base temp",
+                  "features": [
+                    {
+                      "type": "numeric-input",
+                      "style": "buttons"
+                    }
+                  ]
+                },
+                {
+                  "type": "tile",
+                  "entity": "sensor.lw_general_quatt_electricity_price_used",
+                  "name": "Power price"
+                },
+                {
+                  "type": "tile",
+                  "entity": "sensor.lw_bio_sensor_humidity",
+                  "name": "Bio humidity"
+                },
+                {
+                  "type": "tile",
+                  "entity": "sensor.lw_gym_sensor_humidity",
+                  "name": "Gym humidity"
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "heading",
+                  "heading": "Heat pump",
+                  "icon": "mdi:heat-pump"
+                },
+                {
+                  "type": "custom:quatt-overview-card",
+                  "title": "Heating",
+                  "grid_options": {
+                    "columns": "full"
+                  }
+                },
+                {
+                  "type": "custom:quatt-heat-pump-card",
+                  "layout": "columns",
+                  "grid_options": {
+                    "columns": "full"
+                  }
+                },
+                {
+                  "type": "custom:quatt-history-card",
+                  "title": "Heating performance",
+                  "hours": 24,
+                  "grid_options": {
+                    "columns": "full"
+                  }
+                },
+                {
+                  "type": "tile",
+                  "entity": "sensor.lw_general_quatt_heatpump_cost_weekly",
+                  "name": "Cost this week"
+                },
+                {
+                  "type": "tile",
+                  "entity": "sensor.lw_general_quatt_heatpump_heat_energy_weekly",
+                  "name": "Heat this week"
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "heading",
+                  "heading": "Rooms on now",
+                  "heading_style": "title",
+                  "icon": "mdi:lightbulb-on"
+                },
+                {
+                  "type": "custom:auto-entities",
+                  "card": {
+                    "type": "grid",
+                    "columns": 2,
+                    "square": false
+                  },
+                  "card_param": "cards",
+                  "filter": {
+                    "include": [
+                      {
+                        "entity_id": "light.lw_living_alexa_group",
+                        "state": "on",
+                        "options": {
+                          "type": "tile",
+                          "name": "Living",
+                          "features": [
+                            {
+                              "type": "light-brightness"
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "entity_id": "light.lw_dining_alexa_group",
+                        "state": "on",
+                        "options": {
+                          "type": "tile",
+                          "name": "Dining",
+                          "features": [
+                            {
+                              "type": "light-brightness"
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "entity_id": "light.lw_kitchen_alexa_group",
+                        "state": "on",
+                        "options": {
+                          "type": "tile",
+                          "name": "Kitchen",
+                          "features": [
+                            {
+                              "type": "light-brightness"
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "entity_id": "light.lw_bg_hallway_alexa_group",
+                        "state": "on",
+                        "options": {
+                          "type": "tile",
+                          "name": "BG Hallway",
+                          "features": [
+                            {
+                              "type": "light-brightness"
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "entity_id": "light.lw_deck_alexa_group",
+                        "state": "on",
+                        "options": {
+                          "type": "tile",
+                          "name": "Deck",
+                          "features": [
+                            {
+                              "type": "light-brightness"
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "entity_id": "light.driveway",
+                        "state": "on",
+                        "options": {
+                          "type": "tile",
+                          "name": "Driveway",
+                          "features": [
+                            {
+                              "type": "light-brightness"
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "entity_id": "light.lw_1st_hallway_hue_group",
+                        "state": "on",
+                        "options": {
+                          "type": "tile",
+                          "name": "1st Hallway",
+                          "features": [
+                            {
+                              "type": "light-brightness"
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "entity_id": "light.lw_jose_office_alexa_group",
+                        "state": "on",
+                        "options": {
+                          "type": "tile",
+                          "name": "Jose Office",
+                          "features": [
+                            {
+                              "type": "light-brightness"
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "entity_id": "light.lw_master_alexa_group",
+                        "state": "on",
+                        "options": {
+                          "type": "tile",
+                          "name": "Master",
+                          "features": [
+                            {
+                              "type": "light-brightness"
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "entity_id": "light.lw_closet_alexa_group",
+                        "state": "on",
+                        "options": {
+                          "type": "tile",
+                          "name": "Closet",
+                          "features": [
+                            {
+                              "type": "light-brightness"
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "entity_id": "light.bathroom",
+                        "state": "on",
+                        "options": {
+                          "type": "tile",
+                          "name": "Bathroom",
+                          "features": [
+                            {
+                              "type": "light-brightness"
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "entity_id": "light.lw_ella_alexa_group",
+                        "state": "on",
+                        "options": {
+                          "type": "tile",
+                          "name": "Ella",
+                          "features": [
+                            {
+                              "type": "light-brightness"
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "entity_id": "light.attic",
+                        "state": "on",
+                        "options": {
+                          "type": "tile",
+                          "name": "Attic",
+                          "features": [
+                            {
+                              "type": "light-brightness"
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "entity_id": "light.lw_bio_alexa_group",
+                        "state": "on",
+                        "options": {
+                          "type": "tile",
+                          "name": "Bio",
+                          "features": [
+                            {
+                              "type": "light-brightness"
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "entity_id": "light.lw_gym_alexa_group",
+                        "state": "on",
+                        "options": {
+                          "type": "tile",
+                          "name": "Gym",
+                          "features": [
+                            {
+                              "type": "light-brightness"
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "entity_id": "light.lw_basement_hallway_hue_group",
+                        "state": "on",
+                        "options": {
+                          "type": "tile",
+                          "name": "Basement Hallway",
+                          "features": [
+                            {
+                              "type": "light-brightness"
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "entity_id": "light.lw_garage_main_lights",
+                        "state": "on",
+                        "options": {
+                          "type": "tile",
+                          "name": "Garage",
+                          "features": [
+                            {
+                              "type": "light-brightness"
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "entity_id": "light.lw_garden_back_light_group",
+                        "state": "on",
+                        "options": {
+                          "type": "tile",
+                          "name": "Garden Back",
+                          "features": [
+                            {
+                              "type": "light-brightness"
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "entity_id": "light.lw_garden_front_alexa_light_group",
+                        "state": "on",
+                        "options": {
+                          "type": "tile",
+                          "name": "Garden Front",
+                          "features": [
+                            {
+                              "type": "light-brightness"
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  },
+                  "show_empty": true,
+                  "else": {
+                    "type": "markdown",
+                    "content": "All rooms are off."
+                  },
+                  "grid_options": {
+                    "columns": 12
+                  }
+                },
+                {
+                  "type": "tile",
+                  "entity": "light.lw_downstairs_light_group",
+                  "name": "Downstairs (all)",
+                  "features": [
+                    {
+                      "type": "light-brightness"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "heading",
+                  "heading": "Ground floor",
+                  "heading_style": "title",
+                  "icon": "mdi:home-floor-0"
+                },
+                {
+                  "type": "tile",
+                  "entity": "light.lw_living_alexa_group",
+                  "name": "Living",
+                  "features": [
+                    {
+                      "type": "light-brightness"
+                    }
+                  ],
+                  "features_position": "inline",
+                  "vertical": false
+                },
+                {
+                  "type": "tile",
+                  "entity": "light.lw_dining_alexa_group",
+                  "name": "Dining",
+                  "features": [
+                    {
+                      "type": "light-brightness"
+                    }
+                  ],
+                  "features_position": "inline",
+                  "vertical": false
+                },
+                {
+                  "type": "tile",
+                  "entity": "light.lw_kitchen_alexa_group",
+                  "name": "Kitchen",
+                  "features": [
+                    {
+                      "type": "light-brightness"
+                    }
+                  ],
+                  "features_position": "inline",
+                  "vertical": false
+                },
+                {
+                  "type": "tile",
+                  "entity": "light.lw_bg_hallway_alexa_group",
+                  "name": "Hallway",
+                  "features": [
+                    {
+                      "type": "light-brightness"
+                    }
+                  ],
+                  "features_position": "inline",
+                  "vertical": false
+                },
+                {
+                  "type": "tile",
+                  "entity": "light.lw_deck_alexa_group",
+                  "name": "Deck",
+                  "features": [
+                    {
+                      "type": "light-brightness"
+                    }
+                  ],
+                  "features_position": "inline",
+                  "vertical": false
+                },
+                {
+                  "type": "tile",
+                  "entity": "light.driveway",
+                  "name": "Driveway",
+                  "features": [
+                    {
+                      "type": "light-brightness"
+                    }
+                  ],
+                  "features_position": "inline",
+                  "vertical": false
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "heading",
+                  "heading": "1st floor",
+                  "heading_style": "title",
+                  "icon": "mdi:home-floor-1"
+                },
+                {
+                  "type": "tile",
+                  "entity": "light.lw_1st_hallway_hue_group",
+                  "name": "Hallway",
+                  "features": [
+                    {
+                      "type": "light-brightness"
+                    }
+                  ],
+                  "features_position": "inline",
+                  "vertical": false
+                },
+                {
+                  "type": "tile",
+                  "entity": "light.lw_jose_office_alexa_group",
+                  "name": "Jose Office",
+                  "features": [
+                    {
+                      "type": "light-brightness"
+                    }
+                  ],
+                  "features_position": "inline",
+                  "vertical": false
+                },
+                {
+                  "type": "tile",
+                  "entity": "media_player.lw_jose_office_lg_tv",
+                  "name": "Office TV"
+                },
+                {
+                  "type": "tile",
+                  "entity": "light.lw_jose_office_hdmi_sync_box",
+                  "name": "Sync Box"
+                },
+                {
+                  "type": "tile",
+                  "entity": "script.lw_jose_office_movie_time",
+                  "name": "TV Mode",
+                  "tap_action": {
+                    "action": "perform-action",
+                    "perform_action": "script.lw_jose_office_movie_time"
+                  }
+                },
+                {
+                  "type": "tile",
+                  "entity": "script.lw_jose_office_start_gaming",
+                  "name": "Start gaming",
+                  "tap_action": {
+                    "action": "perform-action",
+                    "perform_action": "script.lw_jose_office_start_gaming"
+                  }
+                },
+                {
+                  "type": "tile",
+                  "entity": "script.lw_jose_office_stop_gaming",
+                  "name": "Stop gaming",
+                  "tap_action": {
+                    "action": "perform-action",
+                    "perform_action": "script.lw_jose_office_stop_gaming"
+                  }
+                },
+                {
+                  "type": "tile",
+                  "entity": "light.lw_master_alexa_group",
+                  "name": "Master",
+                  "features": [
+                    {
+                      "type": "light-brightness"
+                    }
+                  ],
+                  "features_position": "inline",
+                  "vertical": false
+                },
+                {
+                  "type": "tile",
+                  "entity": "light.lw_closet_alexa_group",
+                  "name": "Closet",
+                  "features": [
+                    {
+                      "type": "light-brightness"
+                    }
+                  ],
+                  "features_position": "inline",
+                  "vertical": false
+                },
+                {
+                  "type": "tile",
+                  "entity": "light.bathroom",
+                  "name": "Bathroom",
+                  "features": [
+                    {
+                      "type": "light-brightness"
+                    }
+                  ],
+                  "features_position": "inline",
+                  "vertical": false
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "heading",
+                  "heading": "2nd floor",
+                  "heading_style": "title",
+                  "icon": "mdi:home-floor-2"
+                },
+                {
+                  "type": "tile",
+                  "entity": "light.lw_ella_alexa_group",
+                  "name": "Ella",
+                  "features": [
+                    {
+                      "type": "light-brightness"
+                    }
+                  ],
+                  "features_position": "inline",
+                  "vertical": false
+                },
+                {
+                  "type": "tile",
+                  "entity": "light.attic",
+                  "name": "Attic",
+                  "features": [
+                    {
+                      "type": "light-brightness"
+                    }
+                  ],
+                  "features_position": "inline",
+                  "vertical": false
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "heading",
+                  "heading": "Basement",
+                  "heading_style": "title",
+                  "icon": "mdi:home-floor-negative-1"
+                },
+                {
+                  "type": "tile",
+                  "entity": "light.lw_bio_alexa_group",
+                  "name": "Bio",
+                  "features": [
+                    {
+                      "type": "light-brightness"
+                    }
+                  ],
+                  "features_position": "inline",
+                  "vertical": false
+                },
+                {
+                  "type": "tile",
+                  "entity": "switch.lw_bio_air_filter_socket_1",
+                  "name": "Bio air filter",
+                  "icon": "mdi:air-filter"
+                },
+                {
+                  "type": "tile",
+                  "entity": "light.lw_gym_alexa_group",
+                  "name": "Gym",
+                  "features": [
+                    {
+                      "type": "light-brightness"
+                    }
+                  ],
+                  "features_position": "inline",
+                  "vertical": false
+                },
+                {
+                  "type": "tile",
+                  "entity": "input_boolean.lw_gym_manual_mode",
+                  "name": "Gym manual mode"
+                },
+                {
+                  "type": "tile",
+                  "entity": "light.lw_basement_hallway_hue_group",
+                  "name": "Hallway",
+                  "features": [
+                    {
+                      "type": "light-brightness"
+                    }
+                  ],
+                  "features_position": "inline",
+                  "vertical": false
+                },
+                {
+                  "type": "tile",
+                  "entity": "light.lw_garage_main_lights",
+                  "name": "Garage"
+                },
+                {
+                  "type": "tile",
+                  "entity": "input_boolean.lw_garage_manual_mode",
+                  "name": "Garage manual mode"
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "heading",
+                  "heading": "Garden",
+                  "heading_style": "title",
+                  "icon": "mdi:flower"
+                },
+                {
+                  "type": "tile",
+                  "entity": "light.lw_garden_back_light_group",
+                  "name": "Garden back",
+                  "features": [
+                    {
+                      "type": "light-brightness"
+                    }
+                  ],
+                  "features_position": "inline",
+                  "vertical": false
+                },
+                {
+                  "type": "tile",
+                  "entity": "light.lw_garden_front_alexa_light_group",
+                  "name": "Garden front",
+                  "features": [
+                    {
+                      "type": "light-brightness"
+                    }
+                  ],
+                  "features_position": "inline",
+                  "vertical": false
+                },
+                {
+                  "type": "tile",
+                  "entity": "binary_sensor.lw_garden_watering_needed",
+                  "name": "Watering needed"
+                },
+                {
+                  "type": "tile",
+                  "entity": "sensor.rain_last_24h",
+                  "name": "Rain 24h"
+                },
+                {
+                  "type": "tile",
+                  "entity": "automation.lw_garden_sprinklers_front_rain_check",
+                  "name": "Sprinklers front"
+                },
+                {
+                  "type": "tile",
+                  "entity": "automation.lw_garden_sprinklers_back_rain_check",
+                  "name": "Sprinklers back"
+                },
+                {
+                  "type": "tile",
+                  "entity": "automation.lw_garden_drip_irrigation_rain_check",
+                  "name": "Drip irrigation"
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "heading",
+                  "heading": "Music",
+                  "heading_style": "title",
+                  "icon": "mdi:speaker-multiple"
+                },
+                {
+                  "type": "media-control",
+                  "entity": "media_player.downstairs",
+                  "grid_options": {
+                    "columns": 12
+                  }
+                },
+                {
+                  "type": "media-control",
+                  "entity": "media_player.lw_kitchen_kitchen_and_dining_speakers_ma",
+                  "grid_options": {
+                    "columns": 12
+                  }
+                }
+              ],
+              "column_span": 2
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "heading",
+                  "heading": "Cameras",
+                  "heading_style": "title",
+                  "icon": "mdi:cctv"
+                },
+                {
+                  "type": "picture-entity",
+                  "entity": "camera.lw_bg_hallway_doorbell",
+                  "name": "Doorbell · tap = live, double-tap = popup",
+                  "camera_view": "live",
+                  "grid_options": {
+                    "columns": 12
+                  },
+                  "tap_action": {
+                    "action": "perform-action",
+                    "perform_action": "script.lw_bg_hallway_doorbell_live"
+                  },
+                  "hold_action": {
+                    "action": "more-info"
+                  },
+                  "double_tap_action": {
+                    "action": "more-info"
+                  }
+                },
+                {
+                  "type": "picture-entity",
+                  "entity": "camera.lw_bg_hallway_doorbell_last_event",
+                  "name": "Last visitor · tap = all events",
+                  "camera_view": "auto",
+                  "grid_options": {
+                    "columns": 12
+                  },
+                  "tap_action": {
+                    "action": "navigate",
+                    "navigation_path": "/media-browser/browser/app%2Cmedia-source%3A%2F%2Fmedia_source/%2Cmedia-source%3A%2F%2Fmedia_source%2Flocal%2Fdoorbell"
+                  },
+                  "hold_action": {
+                    "action": "more-info"
+                  }
+                },
+                {
+                  "type": "button",
+                  "name": "Doorbell recordings (7 days)",
+                  "icon": "mdi:filmstrip-box-multiple",
+                  "show_state": false,
+                  "tap_action": {
+                    "action": "navigate",
+                    "navigation_path": "/media-browser/browser/app%2Cmedia-source%3A%2F%2Fmedia_source/%2Cmedia-source%3A%2F%2Fmedia_source%2Flocal%2Fdoorbell_recordings"
+                  },
+                  "grid_options": {
+                    "columns": 6,
+                    "rows": 1
+                  }
+                },
+                {
+                  "type": "tile",
+                  "entity": "automation.lw_bg_hallway_doorbell_record_events",
+                  "name": "Record when alarm on / at night",
+                  "grid_options": {
+                    "columns": 6
+                  }
+                },
+                {
+                  "type": "picture-entity",
+                  "entity": "camera.lw_garden_back_camera",
+                  "name": "Garden back",
+                  "camera_view": "auto",
+                  "grid_options": {
+                    "columns": 6
+                  }
+                },
+                {
+                  "type": "picture-entity",
+                  "entity": "camera.lw_bg_hallway_verisure_camera",
+                  "name": "Ground floor",
+                  "camera_view": "auto",
+                  "grid_options": {
+                    "columns": 6
+                  }
+                },
+                {
+                  "type": "picture-entity",
+                  "entity": "camera.lw_1st_hallway_verisure_camera",
+                  "name": "1st floor",
+                  "camera_view": "auto",
+                  "grid_options": {
+                    "columns": 6
+                  }
+                }
+              ],
+              "column_span": 2
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "heading",
+                  "heading": "Laundry",
+                  "heading_style": "title",
+                  "icon": "mdi:washing-machine"
+                },
+                {
+                  "type": "tile",
+                  "entity": "sensor.lw_laundry_washer_power",
+                  "name": "Washer"
+                },
+                {
+                  "type": "tile",
+                  "entity": "sensor.lw_laundry_washing_machine_state",
+                  "name": "Washer state"
+                },
+                {
+                  "type": "tile",
+                  "entity": "sensor.lw_laundry_washing_machine_time_remaining",
+                  "name": "Washer time left"
+                },
+                {
+                  "type": "tile",
+                  "entity": "sensor.lw_laundry_dryer_power",
+                  "name": "Dryer"
+                },
+                {
+                  "type": "tile",
+                  "entity": "sensor.lw_laundry_dryer_machine_state",
+                  "name": "Dryer state"
+                },
+                {
+                  "type": "tile",
+                  "entity": "sensor.lw_laundry_dryer_completion_time",
+                  "name": "Dryer done at"
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "heading",
+                  "heading": "Servers & media",
+                  "heading_style": "title",
+                  "icon": "mdi:server"
+                },
+                {
+                  "type": "tile",
+                  "entity": "sensor.lw_general_unraid_server_docker_disk_usage",
+                  "name": "Server Docker image"
+                },
+                {
+                  "type": "tile",
+                  "entity": "sensor.lw_general_unraid_server_disk1_disk_free",
+                  "name": "Download disk free"
+                },
+                {
+                  "type": "tile",
+                  "entity": "sensor.lw_general_unraid_server_memory_usage",
+                  "name": "Server RAM"
+                },
+                {
+                  "type": "tile",
+                  "entity": "sensor.lw_general_unraid_server_package_id_0_temperature",
+                  "name": "Server CPU"
+                },
+                {
+                  "type": "tile",
+                  "entity": "sensor.lw_general_unraid_nas_disk1_disk_usage",
+                  "name": "NAS disk 1"
+                },
+                {
+                  "type": "tile",
+                  "entity": "sensor.lw_general_unraid_nas_disk2_disk_usage",
+                  "name": "NAS disk 2"
+                },
+                {
+                  "type": "tile",
+                  "entity": "sensor.lw_general_unraid_nas_disk3_disk_usage",
+                  "name": "NAS disk 3"
+                },
+                {
+                  "type": "tile",
+                  "entity": "sensor.lw_general_unraid_nas_package_id_0_temperature",
+                  "name": "NAS CPU"
+                },
+                {
+                  "type": "tile",
+                  "entity": "sensor.transmission_status",
+                  "name": "Transmission"
+                },
+                {
+                  "type": "tile",
+                  "entity": "switch.transmission_turtle_mode",
+                  "name": "Turtle mode"
+                },
+                {
+                  "type": "tile",
+                  "entity": "sensor.overseerr_processing_requests",
+                  "name": "Overseerr processing"
+                },
+                {
+                  "type": "tile",
+                  "entity": "sensor.lw_jose_office_salvado_plex_server",
+                  "name": "Plex watching"
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "heading",
+                  "heading": "Batteries",
+                  "heading_style": "title",
+                  "icon": "mdi:battery-alert"
+                },
+                {
+                  "type": "custom:auto-entities",
+                  "card": {
+                    "type": "entities",
+                    "state_color": true
+                  },
+                  "filter": {
+                    "include": [
+                      {
+                        "domain": "sensor",
+                        "attributes": {
+                          "device_class": "battery",
+                          "unit_of_measurement": "%"
+                        },
+                        "state": "< 15"
+                      }
+                    ],
+                    "exclude": [
+                      {
+                        "integration": "mobile_app"
+                      }
+                    ]
+                  },
+                  "sort": {
+                    "method": "state",
+                    "numeric": true
+                  },
+                  "show_empty": true,
+                  "else": {
+                    "type": "markdown",
+                    "content": "All batteries are fine (above 15%)."
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Ouddorp",
+          "path": "ouddorp",
+          "icon": "mdi:beach",
+          "type": "sections",
+          "max_columns": 3,
+          "sections": [
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "heading",
+                  "heading": "Rooms on now",
+                  "heading_style": "title",
+                  "icon": "mdi:lightbulb-on"
+                },
+                {
+                  "type": "custom:auto-entities",
+                  "card": {
+                    "type": "grid",
+                    "columns": 2,
+                    "square": false
+                  },
+                  "card_param": "cards",
+                  "filter": {
+                    "include": [
+                      {
+                        "entity_id": "light.ou_living_room_light_group",
+                        "state": "on",
+                        "options": {
+                          "type": "tile",
+                          "name": "Living Room",
+                          "features": [
+                            {
+                              "type": "light-brightness"
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "entity_id": "light.smart_dimmer_switch_light_1",
+                        "state": "on",
+                        "options": {
+                          "type": "tile",
+                          "name": "Kitchen",
+                          "features": [
+                            {
+                              "type": "light-brightness"
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "entity_id": "light.ou_garden_light_group",
+                        "state": "on",
+                        "options": {
+                          "type": "tile",
+                          "name": "Garden",
+                          "features": [
+                            {
+                              "type": "light-brightness"
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "entity_id": "switch.string_light_socket_1",
+                        "state": "on",
+                        "options": {
+                          "type": "tile",
+                          "name": "Garden string light 1"
+                        }
+                      },
+                      {
+                        "entity_id": "switch.string_light_socket_2",
+                        "state": "on",
+                        "options": {
+                          "type": "tile",
+                          "name": "Garden string light 2"
+                        }
+                      },
+                      {
+                        "entity_id": "switch.palm_trees_spots_socket_1",
+                        "state": "on",
+                        "options": {
+                          "type": "tile",
+                          "name": "Palm trees & spots"
+                        }
+                      },
+                      {
+                        "entity_id": "switch.bike_shed_light_socket_1",
+                        "state": "on",
+                        "options": {
+                          "type": "tile",
+                          "name": "Bike Shed"
+                        }
+                      }
+                    ]
+                  },
+                  "show_empty": true,
+                  "else": {
+                    "type": "markdown",
+                    "content": "All rooms are off."
+                  },
+                  "grid_options": {
+                    "columns": 12
+                  }
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "heading",
+                  "heading": "Rooms",
+                  "heading_style": "title",
+                  "icon": "mdi:home-city"
+                },
+                {
+                  "type": "tile",
+                  "entity": "light.ou_living_room_light_group",
+                  "name": "Living Room",
+                  "features": [
+                    {
+                      "type": "light-brightness"
+                    }
+                  ],
+                  "features_position": "inline"
+                },
+                {
+                  "type": "tile",
+                  "entity": "light.smart_dimmer_switch_light_1",
+                  "name": "Kitchen",
+                  "features": [
+                    {
+                      "type": "light-brightness"
+                    }
+                  ],
+                  "features_position": "inline"
+                },
+                {
+                  "type": "tile",
+                  "entity": "light.ou_garden_light_group",
+                  "name": "Garden",
+                  "features": [
+                    {
+                      "type": "light-brightness"
+                    }
+                  ],
+                  "features_position": "inline"
+                },
+                {
+                  "type": "tile",
+                  "entity": "switch.string_light_socket_1",
+                  "name": "Garden string light 1"
+                },
+                {
+                  "type": "tile",
+                  "entity": "switch.string_light_socket_2",
+                  "name": "Garden string light 2"
+                },
+                {
+                  "type": "tile",
+                  "entity": "switch.palm_trees_spots_socket_1",
+                  "name": "Palm trees & spots"
+                },
+                {
+                  "type": "tile",
+                  "entity": "switch.bike_shed_light_socket_1",
+                  "name": "Bike Shed"
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "heading",
+                  "heading": "Climate",
+                  "heading_style": "title",
+                  "icon": "mdi:thermostat"
+                },
+                {
+                  "type": "thermostat",
+                  "entity": "climate.ou_living_room_thermostat",
+                  "name": "Ouddorp",
+                  "grid_options": {
+                    "columns": 12
+                  }
+                },
+                {
+                  "type": "tile",
+                  "entity": "climate.dc_inverter_swimming_pool_heat_pump",
+                  "name": "Pool heat pump"
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "heading",
+                  "heading": "Laundry",
+                  "heading_style": "title",
+                  "icon": "mdi:washing-machine"
+                },
+                {
+                  "type": "tile",
+                  "entity": "sensor.ouddorp_washer_dryer_machine_state",
+                  "name": "Washer-dryer"
+                },
+                {
+                  "type": "tile",
+                  "entity": "sensor.ouddorp_washer_dryer_completion_time",
+                  "name": "Done at"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

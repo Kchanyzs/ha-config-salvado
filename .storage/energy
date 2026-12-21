@@ -1,0 +1,78 @@
+{
+  "version": 1,
+  "minor_version": 5,
+  "key": "energy",
+  "data": {
+    "energy_sources": [
+      {
+        "entity_energy_price": "sensor.lw_general_quatt_energy_current_energy_price",
+        "entity_energy_price_export": "sensor.lw_general_quatt_energy_current_energy_price",
+        "number_energy_price": null,
+        "number_energy_price_export": null,
+        "stat_compensation": null,
+        "stat_cost": null,
+        "stat_energy_from": "sensor.low_tariff_usage",
+        "stat_energy_to": "sensor.low_tariff_returned",
+        "type": "grid"
+      },
+      {
+        "entity_energy_price": "sensor.lw_general_quatt_energy_current_energy_price",
+        "entity_energy_price_export": "sensor.lw_general_quatt_energy_current_energy_price",
+        "number_energy_price": null,
+        "number_energy_price_export": null,
+        "stat_compensation": null,
+        "stat_cost": null,
+        "stat_energy_from": "sensor.high_tariff_usage",
+        "stat_energy_to": "sensor.high_tariff_returned",
+        "type": "grid"
+      },
+      {
+        "entity_energy_price": "sensor.lw_general_quatt_gas_price_used",
+        "number_energy_price": null,
+        "stat_cost": null,
+        "stat_energy_from": "sensor.gas_usage",
+        "type": "gas"
+      }
+    ],
+    "device_consumption": [
+      {
+        "stat_consumption": "sensor.lw_general_quatt_heat_pump_1_energy"
+      },
+      {
+        "stat_consumption": "sensor.lw_general_quatt_heat_pump_2_energy"
+      },
+      {
+        "stat_consumption": "sensor.lw_laundry_dryer_total_energy"
+      },
+      {
+        "stat_consumption": "sensor.lw_laundry_washer_total_energy"
+      },
+      {
+        "stat_consumption": "sensor.lw_jose_office_3d_light_total_energy"
+      },
+      {
+        "stat_consumption": "sensor.lw_jose_office_standing_lamp_total_energy"
+      },
+      {
+        "stat_consumption": "sensor.lw_jose_office_world_total_energy"
+      },
+      {
+        "stat_consumption": "sensor.lw_garage_server_total_energy"
+      },
+      {
+        "stat_consumption": "sensor.lw_bio_air_filter_total_energy"
+      },
+      {
+        "stat_consumption": "sensor.lw_master_heating_total_energy"
+      },
+      {
+        "stat_consumption": "sensor.lw_gym_sauna_total_energy"
+      },
+      {
+        "stat_consumption": "sensor.lw_ella_color_lights_total_energy"
+      }
+    ],
+    "device_consumption_water": [],
+    "device_consumption_gas": []
+  }
+}

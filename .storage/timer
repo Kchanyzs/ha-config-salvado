@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "minor_version": 1,
+  "key": "timer",
+  "data": {
+    "items": [
+      {
+        "id": "wall_announcement",
+        "name": "Wall Announcement",
+        "icon": "mdi:bullhorn-outline",
+        "duration": "0:10:00",
+        "restore": true
+      },
+      {
+        "id": "assist_timer",
+        "name": "Assist Timer",
+        "icon": "mdi:timer-outline",
+        "restore": true,
+        "duration": "0:00:00"
+      }
+    ]
+  }
+}

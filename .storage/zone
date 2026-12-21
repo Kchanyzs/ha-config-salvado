@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "minor_version": 1,
+  "key": "zone",
+  "data": {
+    "items": [
+      {
+        "id": "ouddorp",
+        "latitude": 51.818779497253885,
+        "longitude": 3.9380407333374023,
+        "name": "Ouddorp",
+        "icon": "mdi:map-marker",
+        "passive": false,
+        "radius": 216.68086164590915
+      }
+    ]
+  }
+}

@@ -1,0 +1,122 @@
+{
+  "version": 1,
+  "minor_version": 1,
+  "key": "lovelace.lovelace",
+  "data": {
+    "config": {
+      "title": "Home",
+      "views": [
+        {
+          "type": "masonry",
+          "path": "",
+          "cards": [
+            {
+              "states": [
+                "arm_away"
+              ],
+              "type": "alarm-panel",
+              "entity": "alarm_control_panel.lw_general_verisure_alarm",
+              "name": "Laapersweg Alarm",
+              "theme": "Graphite Auto"
+            }
+          ],
+          "badges": [
+            {
+              "type": "entity",
+              "entity": "alarm_control_panel.lw_general_verisure_alarm"
+            }
+          ],
+          "title": "Laapersweg Alarm",
+          "icon": "mdi:alarm-light",
+          "theme": "Graphite"
+        },
+        {
+          "type": "panel",
+          "path": "family-map",
+          "title": "Family Map",
+          "icon": "mdi:human-female-female-child",
+          "theme": "Graphite Auto",
+          "cards": [
+            {
+              "type": "map",
+              "entities": [
+                {
+                  "entity": "device_tracker.ella_iphone"
+                },
+                {
+                  "entity": "device_tracker.iphone_meike"
+                },
+                {
+                  "entity": "device_tracker.joses_iphone"
+                }
+              ],
+              "theme_mode": "auto",
+              "title": "Where is my Family?"
+            }
+          ]
+        },
+        {
+          "title": "Thermostats",
+          "path": "thermostats",
+          "theme": "Frosted Glass",
+          "badges": [],
+          "cards": [
+            {
+              "type": "thermostat",
+              "entity": "climate.lw_general_honeywell_thermostat",
+              "features": [
+                {
+                  "type": "climate-hvac-modes"
+                }
+              ]
+            },
+            {
+              "type": "thermostat",
+              "entity": "climate.ou_living_room_thermostat",
+              "features": [
+                {
+                  "type": "climate-preset-modes",
+                  "style": "dropdown"
+                }
+              ]
+            },
+            {
+              "type": "thermostat",
+              "entity": "climate.dc_inverter_swimming_pool_heat_pump",
+              "theme": "Graphite",
+              "features": [
+                {
+                  "type": "climate-hvac-modes"
+                }
+              ]
+            }
+          ],
+          "type": "masonry",
+          "icon": "mdi:temperature-celsius"
+        },
+        {
+          "type": "sidebar",
+          "path": "",
+          "cards": [
+            {
+              "type": "grid",
+              "square": false,
+              "columns": 1,
+              "cards": [
+                {
+                  "type": "picture-entity",
+                  "entity": "camera.lw_driveway_camera"
+                },
+                {
+                  "type": "picture-entity",
+                  "entity": "camera.lw_garden_back_camera"
+                }
+              ]
+            }
+          ],
+          "badges": []
+        }
+      ]
+    }
+  }
+}

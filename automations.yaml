@@ -1,0 +1,5094 @@
+- id: '1699699636641'
+  alias: LW-Gym-Wall + Table Lamps ON
+  description: 'Follows the Gym ceiling light (switched by the presence sensor in
+    Smart Life, or the wall switch): Hue wall lamps + table lamp go along.'
+  triggers:
+  - platform: device
+    type: turned_on
+    device_id: 84e5cb1c9bc5e866b08dcdb59f4e3fab
+    entity_id: 19296c0ff44f89ef189cdfb1fd8648f4
+    domain: light
+  conditions: []
+  actions:
+  - action: light.turn_on
+    target:
+      entity_id: light.lw_gym_wall_1
+    data:
+      brightness_pct: 75
+  - action: light.turn_on
+    target:
+      entity_id: light.lw_gym_wall_2
+    data:
+      brightness_pct: 75
+  - action: light.turn_on
+    target:
+      entity_id: light.lw_gym_table_lamp
+    data: {}
+  mode: single
+- id: '1699699682675'
+  alias: LW-Gym-Wall + Table Lamps OFF
+  description: 'Follows the Gym ceiling light (switched by the presence sensor in
+    Smart Life, or the wall switch): Hue wall lamps + table lamp go along.'
+  triggers:
+  - platform: device
+    type: turned_off
+    device_id: 84e5cb1c9bc5e866b08dcdb59f4e3fab
+    entity_id: 19296c0ff44f89ef189cdfb1fd8648f4
+    domain: light
+  conditions: []
+  actions:
+  - action: light.turn_off
+    target:
+      entity_id: light.lw_gym_wall_1
+    data: {}
+  - action: light.turn_off
+    target:
+      entity_id: light.lw_gym_wall_2
+    data: {}
+  - action: light.turn_off
+    target:
+      entity_id: light.lw_gym_table_lamp
+    data: {}
+  mode: single
+- id: '1699715585843'
+  alias: LW-Dining-Tuya Lights ON
+  description: ''
+  triggers:
+  - device_id: 8c235f2737d54a8b5715bfe5ed1366cc
+    domain: hue
+    type: initial_press
+    subtype: 1
+    unique_id: 38cacfda-4c4a-4d13-9e00-dd9700e73ea5
+    trigger: device
+  conditions: []
+  actions:
+  - action: light.turn_on
+    target:
+      entity_id: light.lw_dining_light_strip
+    data:
+      brightness_pct: 20
+  - action: light.turn_on
+    target:
+      entity_id: light.lw_dining_spots
+    data:
+      brightness_pct: 50
+  - action: light.turn_on
+    target:
+      entity_id: light.lw_dining_painting
+    data:
+      brightness_pct: 50
+  - action: light.turn_on
+    target:
+      entity_id: light.lw_dining_tripod_lamp
+    data: {}
+  mode: single
+- id: '1702203899546'
+  alias: LW-Kitchen-Turn ON Lights
+  description: ''
+  triggers:
+  - device_id: d5e29ac40a9d29566df1837eedc56d36
+    domain: hue
+    type: initial_press
+    subtype: 1
+    unique_id: bfbf3352-91ca-4017-8434-7f3127a244ea
+    trigger: device
+  conditions: []
+  actions:
+  - action: light.turn_on
+    target:
+      entity_id:
+      - light.lw_kitchen_spot_group
+      - light.lw_kitchen_dresser
+  mode: single
+- id: '1702204432324'
+  alias: LW-Kitchen-Lights OFF
+  description: ''
+  triggers:
+  - device_id: d5e29ac40a9d29566df1837eedc56d36
+    domain: hue
+    type: initial_press
+    subtype: 4
+    unique_id: 02bfde42-175c-49a2-a9a9-5c88b86b2efc
+    trigger: device
+  conditions: []
+  actions:
+  - action: light.turn_off
+    target:
+      entity_id:
+      - light.lw_kitchen_spot_group
+      - light.lw_kitchen_dresser
+  mode: single
+- id: '1702204503473'
+  alias: LW-Kitchen-Increase Brightness
+  description: ''
+  trigger:
+  - device_id: d5e29ac40a9d29566df1837eedc56d36
+    domain: hue
+    platform: device
+    type: initial_press
+    subtype: 2
+    unique_id: 03f06524-2df1-4e8f-a409-9d9ca8de9274
+  condition: []
+  action:
+  - service: light.turn_on
+    target:
+      entity_id:
+      - light.lw_kitchen_spot_group
+      device_id: []
+      area_id: []
+    data:
+      brightness_step_pct: 25
+  mode: single
+- id: '1702204542997'
+  alias: LW-Kitchen-Decrease Brightness
+  description: ''
+  trigger:
+  - device_id: d5e29ac40a9d29566df1837eedc56d36
+    domain: hue
+    platform: device
+    type: initial_press
+    subtype: 3
+    unique_id: 71fd123d-99f2-42de-a33e-a2a4d2047ef2
+  condition: []
+  action:
+  - service: light.turn_on
+    target:
+      entity_id:
+      - light.lw_kitchen_spot_group
+      device_id: []
+      area_id: []
+    data:
+      brightness_step_pct: -25
+  mode: single
+- id: '1702225593635'
+  alias: LW-Living-Lights ON
+  description: ''
+  triggers:
+  - device_id: 5b9c8569cf205d62d742a912489b261a
+    domain: hue
+    type: initial_press
+    subtype: 1
+    unique_id: 16424000-cc34-4827-a7c8-fb16ff217751
+    trigger: device
+  conditions: []
+  actions:
+  - target:
+      entity_id: light.lw_living_spot_group
+    data:
+      kelvin: 2000
+      brightness_pct: 20
+    action: light.turn_on
+  - target:
+      entity_id: light.lw_living_hue_group
+    data:
+      kelvin: 2000
+      brightness_pct: 100
+    action: light.turn_on
+  - action: light.turn_on
+    target:
+      entity_id: light.lw_living_light_bar
+    data: {}
+  mode: single
+- id: '1702225647230'
+  alias: LW-Living-Lights OFF
+  description: ''
+  trigger:
+  - device_id: 5b9c8569cf205d62d742a912489b261a
+    domain: hue
+    platform: device
+    type: initial_press
+    subtype: 4
+    unique_id: 3564fd91-7513-4bc1-9621-5e0db4bc9bd6
+  condition: []
+  action:
+  - service: light.turn_off
+    data: {}
+    target:
+      entity_id: light.lw_living_group
+  mode: single
+- id: '1702225890078'
+  alias: LW-Living-Light Increase
+  description: ''
+  trigger:
+  - device_id: 5b9c8569cf205d62d742a912489b261a
+    domain: hue
+    platform: device
+    type: initial_press
+    subtype: 2
+    unique_id: 444b048c-fcd4-4db4-82e2-eba5d2cbfdfd
+  condition: []
+  action:
+  - service: light.turn_on
+    data:
+      brightness_step_pct: 25
+    target:
+      entity_id: light.lw_living_group
+  mode: single
+- id: '1702225948991'
+  alias: LW-Living-Light Decrease
+  description: ''
+  trigger:
+  - device_id: 5b9c8569cf205d62d742a912489b261a
+    domain: hue
+    platform: device
+    type: initial_press
+    subtype: 3
+    unique_id: 65f8cb01-3136-484d-b11d-a338035e8b97
+  condition: []
+  action:
+  - service: light.turn_on
+    data:
+      brightness_step_pct: -25
+    target:
+      entity_id: light.lw_living_group
+  mode: single
+- id: '1704137471788'
+  alias: LW-General-Lights ON/OFF Alarm
+  description: 'Pretends someone is at home while the alarm is armed away. Sunset
+    (+0-20 min): downstairs on. ~21:15-21:45: Master Table Lamp, Ella Hanging Lamp,
+    Office Desk Lamp on. ~22:00-22:30: bathroom ceiling 2 on for 15 min. ~22:45-23:15:
+    stairs on, downstairs off, stairs off. ~23:30-00:00: bedroom lamps off. Every
+    step re-checks the alarm after its random delay, so disarming stops the rest;
+    arming in the evening catches up on the downstairs lights.'
+  triggers:
+  - trigger: sun
+    event: sunset
+    id: downstairs_on
+  - trigger: state
+    entity_id: alarm_control_panel.lw_general_verisure_alarm
+    to: armed_away
+    id: armed
+  - trigger: time
+    at: '21:15:00'
+    id: upstairs_on
+  - trigger: time
+    at: '22:00:00'
+    id: bathroom
+  - trigger: time
+    at: '22:45:00'
+    id: downstairs_off
+  - trigger: time
+    at: '23:30:00'
+    id: upstairs_off
+  conditions:
+  - condition: state
+    entity_id: alarm_control_panel.lw_general_verisure_alarm
+    state: armed_away
+  actions:
+  - choose:
+    - conditions:
+      - condition: trigger
+        id: downstairs_on
+      sequence:
+      - delay:
+          seconds: '{{ range(0, 1200) | random }}'
+      - condition: state
+        entity_id: alarm_control_panel.lw_general_verisure_alarm
+        state: armed_away
+      - action: light.turn_on
+        target:
+          entity_id: light.lw_downstairs_light_group
+    - conditions:
+      - condition: trigger
+        id: armed
+      - condition: state
+        entity_id: sun.sun
+        state: below_horizon
+      - condition: time
+        after: '12:00:00'
+        before: '22:45:00'
+      sequence:
+      - delay:
+          minutes: 5
+      - condition: state
+        entity_id: alarm_control_panel.lw_general_verisure_alarm
+        state: armed_away
+      - action: light.turn_on
+        target:
+          entity_id: light.lw_downstairs_light_group
+    - conditions:
+      - condition: trigger
+        id: upstairs_on
+      sequence:
+      - delay:
+          seconds: '{{ range(0, 1800) | random }}'
+      - condition: state
+        entity_id: alarm_control_panel.lw_general_verisure_alarm
+        state: armed_away
+      - action: light.turn_on
+        target:
+          entity_id:
+          - light.lw_master_table_lamp
+          - light.lw_ella_hanging_lamp
+          - light.lw_jose_office_desk_lamp
+    - conditions:
+      - condition: trigger
+        id: bathroom
+      sequence:
+      - delay:
+          seconds: '{{ range(0, 1800) | random }}'
+      - condition: state
+        entity_id: alarm_control_panel.lw_general_verisure_alarm
+        state: armed_away
+      - action: light.turn_on
+        target:
+          entity_id: light.lw_bathroom_ceiling_2
+      - delay:
+          minutes: 15
+      - action: light.turn_off
+        target:
+          entity_id: light.lw_bathroom_ceiling_2
+    - conditions:
+      - condition: trigger
+        id: downstairs_off
+      sequence:
+      - delay:
+          seconds: '{{ range(0, 1800) | random }}'
+      - condition: state
+        entity_id: alarm_control_panel.lw_general_verisure_alarm
+        state: armed_away
+      - action: light.turn_on
+        target:
+          entity_id: light.lw_1st_hallway_stairs
+      - delay:
+          minutes: 2
+      - action: light.turn_off
+        target:
+          entity_id: light.lw_downstairs_light_group
+      - delay:
+          minutes: 3
+      - action: light.turn_off
+        target:
+          entity_id: light.lw_1st_hallway_stairs
+    - conditions:
+      - condition: trigger
+        id: upstairs_off
+      sequence:
+      - delay:
+          seconds: '{{ range(0, 1800) | random }}'
+      - condition: state
+        entity_id: alarm_control_panel.lw_general_verisure_alarm
+        state: armed_away
+      - action: light.turn_off
+        target:
+          entity_id:
+          - light.lw_master_table_lamp
+          - light.lw_ella_hanging_lamp
+          - light.lw_jose_office_desk_lamp
+          - light.lw_1st_hallway_stairs
+          - light.lw_bathroom_ceiling_2
+  mode: parallel
+- id: '1706866181237'
+  alias: LW-Gym-Lights ON/OFF
+  description: Gym wall switch (Hue module). Lights off -> all on + manual mode (presence
+    sensor ignored). Lights on -> all off + manual mode off (sensor takes over again).
+  triggers:
+  - device_id: 6602a9d0457fc6f11ee86066e76d6243
+    domain: hue
+    type: short_release
+    subtype: 1
+    unique_id: 0e954a77-d83e-4100-a71f-bc24e93b390a
+    trigger: device
+  conditions: []
+  actions:
+  - if:
+    - condition: state
+      entity_id: light.lw_gym_light_group
+      state: 'on'
+    then:
+    - action: light.turn_off
+      target:
+        entity_id: light.lw_gym_light_group
+    - action: input_boolean.turn_off
+      target:
+        entity_id: input_boolean.lw_gym_manual_mode
+    else:
+    - action: light.turn_on
+      target:
+        entity_id: light.lw_gym_light_group
+    - action: light.turn_on
+      target:
+        entity_id:
+        - light.lw_gym_wall_1
+        - light.lw_gym_wall_2
+      data:
+        brightness_pct: 75
+    - action: input_boolean.turn_on
+      target:
+        entity_id: input_boolean.lw_gym_manual_mode
+  mode: single
+- id: '1707130571215'
+  alias: LW-Closet-Lights Increase Brightness
+  description: ''
+  triggers:
+  - device_id: 49d10e5e9ccf26f3c080624886b92588
+    domain: hue
+    type: initial_press
+    subtype: 2
+    unique_id: e8aa06f6-d894-4156-b4eb-8f3f83434d27
+    trigger: device
+  conditions: []
+  actions:
+  - target:
+      entity_id:
+      - light.lw_closet_alexa_group
+    data:
+      kelvin: 2000
+      brightness_step_pct: 25
+    action: light.turn_on
+  mode: single
+- id: '1707130628355'
+  alias: LW-Closet-Lights OFF
+  description: ''
+  triggers:
+  - device_id: 49d10e5e9ccf26f3c080624886b92588
+    domain: hue
+    type: initial_press
+    subtype: 4
+    unique_id: 1f210c54-90df-4332-a6cd-1ceb74ebf982
+    trigger: device
+  conditions: []
+  actions:
+  - target:
+      entity_id:
+      - light.lw_closet_alexa_group
+    data: {}
+    action: light.turn_off
+  mode: single
+- id: '1707130776504'
+  alias: LW-Closet-Lights Decrease Brightness
+  description: ''
+  triggers:
+  - device_id: 49d10e5e9ccf26f3c080624886b92588
+    domain: hue
+    type: initial_press
+    subtype: 3
+    unique_id: 396db38a-317c-4c6c-94a9-7f542423c839
+    trigger: device
+  conditions: []
+  actions:
+  - target:
+      entity_id:
+      - light.lw_closet_alexa_group
+    data:
+      kelvin: 2000
+      brightness_step_pct: -25
+    action: light.turn_on
+  mode: single
+- id: '1707130839601'
+  alias: LW-Closet-Lights ON
+  description: ''
+  triggers:
+  - device_id: 49d10e5e9ccf26f3c080624886b92588
+    domain: hue
+    type: initial_press
+    subtype: 1
+    unique_id: 46a190e4-6253-4d0d-b09d-0b9b75aa3c19
+    trigger: device
+  conditions: []
+  actions:
+  - action: light.turn_on
+    metadata: {}
+    data:
+      brightness_pct: 98
+    target:
+      entity_id: light.lw_closet_alexa_group
+  mode: single
+- id: '1707395192809'
+  alias: LW-Ella-Lights ON
+  description: ''
+  trigger:
+  - device_id: 03a6840d69c1b7522a7ecc462ea46da4
+    domain: hue
+    platform: device
+    type: initial_press
+    subtype: 1
+    unique_id: 21de7ba0-c678-45c0-915d-55c373dee1eb
+  condition: []
+  action:
+  - service: light.turn_on
+    target:
+      entity_id: light.lw_ella_alexa_group
+    data: {}
+  mode: single
+- id: '1707395303671'
+  alias: LW-Ella-Lights OFF
+  description: ''
+  trigger:
+  - device_id: 03a6840d69c1b7522a7ecc462ea46da4
+    domain: hue
+    platform: device
+    type: initial_press
+    subtype: 4
+    unique_id: 72fe9897-53a4-4717-9dfa-c25ae5208b3b
+  condition: []
+  action:
+  - service: light.turn_off
+    target:
+      entity_id:
+      - light.lw_ella_alexa_group
+    data: {}
+  mode: single
+- id: '1741673976381'
+  alias: LW-Jose Office-World ON
+  description: Wall switch (Hue dimmer LW-Jose Office-Switch) top (on) button also
+    switches the non-Hue office lamps. Only the physical button, not other ways the
+    Hue lights change.
+  triggers:
+  - trigger: state
+    entity_id: event.lw_jose_office_switch_button_1
+    not_from: unavailable
+  conditions:
+  - condition: template
+    value_template: '{{ trigger.to_state.attributes.event_type == ''initial_press''
+      }}'
+  actions:
+  - action: light.turn_on
+    target:
+      entity_id:
+      - light.lw_jose_office_world_socket_1
+      - light.lw_jose_office_3d_light
+      - light.lw_jose_office_standing_lamp
+  mode: single
+- id: '1741674032835'
+  alias: LW-Jose Office-World OFF
+  description: Wall switch (Hue dimmer LW-Jose Office-Switch) bottom (off) button
+    also switches the non-Hue office lamps. Only the physical button, not other ways
+    the Hue lights change.
+  triggers:
+  - trigger: state
+    entity_id: event.lw_jose_office_switch_button_4
+    not_from: unavailable
+  conditions:
+  - condition: template
+    value_template: '{{ trigger.to_state.attributes.event_type == ''initial_press''
+      }}'
+  actions:
+  - action: light.turn_off
+    target:
+      entity_id:
+      - light.lw_jose_office_world_socket_1
+      - light.lw_jose_office_3d_light
+      - light.lw_jose_office_hdmi_sync_box
+      - light.lw_jose_office_standing_lamp
+  mode: single
+- id: '1741708932871'
+  alias: LW-Dining-Tuya Lights OFF
+  description: ''
+  triggers:
+  - device_id: 8c235f2737d54a8b5715bfe5ed1366cc
+    domain: hue
+    type: initial_press
+    subtype: 4
+    unique_id: a0411039-4bef-4aeb-a7c5-cea7207e3fd9
+    trigger: device
+  conditions: []
+  actions:
+  - action: light.turn_off
+    target:
+      entity_id: light.lw_dining_light_strip
+    data: {}
+  - action: light.turn_off
+    target:
+      entity_id: light.lw_dining_spots
+    data: {}
+  - action: light.turn_off
+    target:
+      entity_id: light.lw_dining_painting
+    data: {}
+  - action: light.turn_off
+    target:
+      entity_id: light.lw_dining_tripod_lamp
+    data: {}
+  mode: single
+- id: '1741709093259'
+  alias: LW-Dining-Tuya Lights SW2 ON
+  description: ''
+  triggers:
+  - device_id: 25b39b7634fe824fb562f647ff96a13d
+    domain: hue
+    type: initial_press
+    subtype: 1
+    unique_id: 7fe87d26-5c29-4a12-a15e-848c630d1092
+    trigger: device
+  conditions: []
+  actions:
+  - action: light.turn_on
+    target:
+      entity_id: light.lw_dining_light_strip
+    data: {}
+  - action: light.turn_on
+    target:
+      entity_id: light.lw_dining_spots
+    data: {}
+  - action: light.turn_on
+    target:
+      entity_id: light.lw_dining_painting
+    data: {}
+  - action: light.turn_on
+    target:
+      entity_id: light.lw_dining_tripod_lamp
+    data: {}
+  mode: single
+- id: '1741709141957'
+  alias: LW-Dining-Tuya Lights SW2 OFF
+  description: ''
+  triggers:
+  - device_id: 25b39b7634fe824fb562f647ff96a13d
+    domain: hue
+    type: initial_press
+    subtype: 4
+    unique_id: 241f8d88-8d58-400c-b1cb-1f5e20fd48bc
+    trigger: device
+  conditions: []
+  actions:
+  - action: light.turn_off
+    target:
+      entity_id: light.lw_dining_light_strip
+    data: {}
+  - action: light.turn_off
+    target:
+      entity_id: light.lw_dining_spots
+    data: {}
+  - action: light.turn_off
+    target:
+      entity_id: light.lw_dining_painting
+    data: {}
+  - action: light.turn_off
+    target:
+      entity_id: light.lw_dining_tripod_lamp
+    data: {}
+  mode: single
+- id: '1741775699722'
+  alias: LW-Driveway-Bike Shed Motion (Dusk - 2 Min)
+  description: Bike shed light on with motion after dusk; stays on until 2 minutes
+    after the last motion. Darkness is only checked while the light is off, so the
+    light itself cannot block the timer reset.
+  triggers:
+  - target:
+      entity_id: binary_sensor.lw_driveway_bike_shed_sensor_motion
+    trigger: motion.detected
+  conditions:
+  - condition: or
+    conditions:
+    - condition: state
+      entity_id: light.lw_driveway_bike_shed_light
+      state: 'on'
+    - condition: numeric_state
+      entity_id: sensor.lw_driveway_bike_shed_sensor_illuminance
+      below: 300
+  actions:
+  - action: light.turn_on
+    target:
+      entity_id: light.lw_driveway_bike_shed_light
+  - delay:
+      minutes: 2
+  - action: light.turn_off
+    target:
+      entity_id: light.lw_driveway_bike_shed_light
+  mode: restart
+- id: '1741788184101'
+  alias: LW-Garage-Lights ON Movement
+  description: Motion -> garage lights on; off 3 min after motion stops. Does nothing
+    while LW-Garage-Manual Mode is on (lights were switched on with the wall switch).
+    Replaces the motion_light blueprint.
+  triggers:
+  - trigger: state
+    entity_id: binary_sensor.lw_garage_motion_sensor_motion
+    from: 'off'
+    to: 'on'
+  conditions:
+  - condition: state
+    entity_id: input_boolean.lw_garage_manual_mode
+    state: 'off'
+  actions:
+  - action: light.turn_on
+    target:
+      entity_id: light.lw_garage_main_lights
+  - wait_for_trigger:
+    - trigger: state
+      entity_id: binary_sensor.lw_garage_motion_sensor_motion
+      from: 'on'
+      to: 'off'
+  - delay:
+      seconds: 180
+  - condition: state
+    entity_id: input_boolean.lw_garage_manual_mode
+    state: 'off'
+  - action: light.turn_off
+    target:
+      entity_id: light.lw_garage_main_lights
+  mode: restart
+  max_exceeded: silent
+- id: '1741892115040'
+  alias: LW-Bio-Lights ON/OFF
+  description: ''
+  triggers:
+  - device_id: 7093271ad8f8e4499b9d4f1b8f93a091
+    domain: hue
+    type: initial_press
+    subtype: 1
+    unique_id: d571ff82-73eb-406d-9da0-0d5edf91be71
+    trigger: device
+  conditions: []
+  actions:
+  - if:
+    - condition: or
+      conditions:
+      - condition: device
+        type: is_on
+        device_id: 2d6b5de2b627a42b127cd9c93bbd4a8e
+        entity_id: f3cc1236100caf3e3d2355b31c858dda
+        domain: light
+      - condition: device
+        type: is_on
+        device_id: 302568b23bce4cea57653f0cfc4503bd
+        entity_id: 868f09b5b1060261346a1191a18da05f
+        domain: light
+      - condition: device
+        type: is_on
+        device_id: 0d4974962fd28daf97f047eedbad828c
+        entity_id: 03406c6332853a6adce63fe1918d2a8f
+        domain: light
+    then:
+    - type: turn_off
+      device_id: 2d6b5de2b627a42b127cd9c93bbd4a8e
+      entity_id: f3cc1236100caf3e3d2355b31c858dda
+      domain: light
+    - type: turn_off
+      device_id: 302568b23bce4cea57653f0cfc4503bd
+      entity_id: 868f09b5b1060261346a1191a18da05f
+      domain: light
+    - type: turn_off
+      device_id: 0d4974962fd28daf97f047eedbad828c
+      entity_id: 03406c6332853a6adce63fe1918d2a8f
+      domain: light
+    - action: light.turn_off
+      target:
+        entity_id: light.lw_bio_ticket_light_box
+      note: Wall switch OFF also turns off the ticket light box.
+    else:
+    - type: turn_on
+      device_id: 2d6b5de2b627a42b127cd9c93bbd4a8e
+      entity_id: f3cc1236100caf3e3d2355b31c858dda
+      domain: light
+  mode: single
+- id: '1741947629853'
+  alias: LW-Bathroom-Shower ON/OFF
+  description: ''
+  triggers:
+  - device_id: 227988d292f8fa268a78df0db8e821d1
+    domain: hue
+    type: initial_press
+    subtype: 1
+    unique_id: 517663f1-bbeb-4ba0-b5eb-b6ccebfb161c
+    trigger: device
+  conditions: []
+  actions:
+  - type: toggle
+    device_id: 20edaa3d919c7c82a0f24ac71668096c
+    entity_id: d94b1dfde73c1a7ff0b6e9096c7c3a21
+    domain: light
+  mode: single
+- id: '1743286054563'
+  alias: LW-Dining-Kitchen-Curtains OPEN
+  description: Open kitchen + dining curtains at sunrise, but never before 07:00.
+    Sunrise before 07:00 (summer) -> opens at 07:00; sunrise after 07:00 (winter)
+    -> opens at sunrise. Runs once a day.
+  triggers:
+  - event: sunrise
+    id: sunrise
+    trigger: sun
+  - at: 07:00:00
+    id: seven
+    trigger: time
+  conditions:
+  - after: 07:00:00
+    before: '23:00:00'
+    condition: time
+  - after: sunrise
+    condition: sun
+    note: Skips the 07:00 trigger on winter days when the sun isn't up yet.
+  actions:
+  - action: script.turn_on
+    target:
+      entity_id: script.lw_general_curtains_open
+  mode: single
+- id: '1743286163719'
+  alias: LW-Kitchen-Dining-Curtains CLOSE
+  description: ''
+  triggers:
+  - trigger: sun
+    event: sunset
+    offset: 02:00:00
+  conditions: []
+  actions:
+  - action: script.turn_on
+    target:
+      entity_id: script.lw_general_curtains_close
+  mode: single
+- id: '1747906957254'
+  alias: LW-BG Hallway-Entrance Light ON/OFF
+  description: ''
+  triggers:
+  - device_id: 25113420dd66b3977beec2207ae76ccb
+    domain: hue
+    type: initial_press
+    subtype: 1
+    unique_id: 90bfb87b-c801-4a26-8372-01cce4bba95c
+    trigger: device
+  conditions: []
+  actions:
+  - type: toggle
+    device_id: f744f6fde7b31bbf22ff055a4abce6ce
+    entity_id: 509c25433a156e1d950aa612bad9bd80
+    domain: light
+  mode: single
+- id: '1762191272102'
+  alias: LW-Master-Heating Pump OFF
+  description: ''
+  triggers:
+  - trigger: time
+    at: '22:00:00'
+    weekday:
+    - mon
+    - tue
+    - wed
+    - thu
+    - fri
+    - sat
+    - sun
+  conditions: []
+  actions:
+  - action: switch.turn_off
+    target:
+      entity_id: switch.lw_master_heating_socket_1
+  mode: single
+- id: '1762191315146'
+  alias: LW-Master-Heating Pump ON
+  description: ''
+  triggers:
+  - trigger: time
+    at: 02:00:00
+    weekday:
+    - mon
+    - tue
+    - wed
+    - thu
+    - fri
+    - sat
+    - sun
+  conditions: []
+  actions:
+  - action: switch.turn_on
+    target:
+      entity_id: switch.lw_master_heating_socket_1
+  mode: single
+- id: '1762348896155'
+  alias: LW-Master-Ceiling Lights ON/OFF
+  description: ''
+  triggers:
+  - device_id: beb819ec6466c9712e6c665ea44b6e39
+    domain: hue
+    type: short_release
+    subtype: 1
+    unique_id: 5da1367d-7e29-4c4c-8d74-2272d312fe50
+    trigger: device
+  conditions: []
+  actions:
+  - action: light.toggle
+    target:
+      entity_id: light.lw_master_alexa_group
+    data: {}
+  mode: single
+- id: '1762349654485'
+  alias: LW-Closet-Turn OFF 9am
+  description: ''
+  triggers:
+  - trigger: time
+    at: 09:00:00
+    weekday:
+    - mon
+    - tue
+    - wed
+    - thu
+    - fri
+    - sat
+    - sun
+  conditions: []
+  actions:
+  - action: light.turn_off
+    target:
+      entity_id: light.lw_closet_alexa_group
+    data: {}
+  mode: single
+- id: '1762786294487'
+  alias: LW-Jose Office-TV ON
+  description: ''
+  triggers:
+  - trigger: state
+    entity_id: media_player.lw_jose_office_lg_tv
+    to: 'on'
+  conditions: []
+  actions:
+  - action: light.turn_on
+    target:
+      entity_id: light.lw_jose_office_hdmi_sync_box
+    data: {}
+  - action: light.turn_off
+    data: {}
+    target:
+      entity_id: light.lw_jose_office_spots
+  - type: turn_off
+    device_id: f1d1750460cf1076e2480bf8c81941c8
+    entity_id: 4979720377544c43624163cbcda98a48
+    domain: light
+  mode: single
+- id: '1764402697332'
+  alias: LW-Master-Turn OFF 9:30am
+  description: ''
+  triggers:
+  - trigger: time
+    at: 09:30:00
+    weekday:
+    - mon
+    - tue
+    - wed
+    - thu
+    - fri
+    - sat
+    - sun
+  conditions: []
+  actions:
+  - action: light.turn_off
+    data: {}
+    target:
+      entity_id: light.lw_master_alexa_group
+  mode: single
+- id: '1764403685586'
+  alias: LW-Closet-Turn OFF 9:00am
+  description: Turns the closet lights off every day at 9:00.
+  triggers:
+  - at: 09:00:00
+    trigger: time
+    weekday:
+    - fri
+    - thu
+    - wed
+    - tue
+    - mon
+    - sat
+    - sun
+  conditions: []
+  actions:
+  - action: light.turn_off
+    data: {}
+    target:
+      entity_id: light.lw_closet_alexa_group
+  mode: single
+- id: '1764407876803'
+  alias: LW-Deck-Turn OFF 9:00am
+  description: ''
+  triggers:
+  - trigger: time
+    at: 09:00:00
+    weekday:
+    - mon
+    - tue
+    - wed
+    - thu
+    - fri
+    - sat
+    - sun
+  conditions: []
+  actions:
+  - action: light.turn_off
+    data: {}
+    target:
+      entity_id: light.lw_deck_group
+  mode: single
+- id: '1766824517403'
+  alias: LW-Garden-Sunset ON
+  description: ''
+  triggers:
+  - trigger: sun
+    event: sunset
+    offset: 0
+  conditions: []
+  actions:
+  - action: light.turn_on
+    metadata: {}
+    data: {}
+    target:
+      area_id: garden
+  mode: single
+- id: '1766825296612'
+  alias: LW-Garden-OFF Solar Midnight -2Hr
+  description: ''
+  triggers:
+  - trigger: time
+    at:
+      entity_id: sensor.sun_next_midnight
+      offset: -02:00:00
+  conditions: []
+  actions:
+  - action: light.turn_off
+    metadata: {}
+    data: {}
+    target:
+      area_id: garden
+  mode: single
+- id: '1769337886758'
+  alias: LW-General-New Torrent Added in Transmission
+  description: Notifies with the torrent name when a torrent is added/started in Transmission
+    (event.general_transmission_torrent, event type started). Routed through script.notify_household.
+  triggers:
+  - trigger: event.received
+    target:
+      entity_id: event.general_transmission_torrent
+    options:
+      event_type:
+      - started
+  conditions: []
+  actions:
+  - alias: Notify household (torrent_added)
+    action: script.notify_household
+    continue_on_error: true
+    data:
+      key: torrent_added
+      title: ⬇️ Torrent added
+      message: '{{ state_attr(''event.general_transmission_torrent'', ''name'') }}'
+      payload:
+        group: transmission
+  mode: queued
+- id: '1769338144108'
+  alias: LW-General-Torrent Completed Transmission
+  description: Notifies with the torrent name when Transmission finishes a download
+    (event.general_transmission_torrent, event type downloaded). Routed through script.notify_household.
+  triggers:
+  - trigger: event.received
+    target:
+      entity_id: event.general_transmission_torrent
+    options:
+      event_type:
+      - downloaded
+  conditions: []
+  actions:
+  - alias: Notify household (torrent_completed)
+    action: script.notify_household
+    continue_on_error: true
+    data:
+      key: torrent_completed
+      title: ✅ Torrent completed
+      message: '{{ state_attr(''event.general_transmission_torrent'', ''name'') }}'
+      payload:
+        group: transmission
+  mode: queued
+- id: '1769340346384'
+  alias: LW-Laundry-Washing Machine ON Notification
+  description: Notifies when the washing machine starts (binary_sensor.lw_laundry_washing_machine_running
+    off -> on). Routed through script.notify_household.
+  triggers:
+  - trigger: state
+    entity_id: binary_sensor.lw_laundry_washing_machine_running
+    from: 'off'
+    to: 'on'
+  conditions: []
+  actions:
+  - alias: Notify household (washing_machine_on)
+    action: script.notify_household
+    continue_on_error: true
+    data:
+      key: washing_machine_on
+      title: "\U0001F9FA Washing machine"
+      message: Washing Machine ON
+      payload: {}
+  mode: single
+- id: '1769340408504'
+  alias: LW-Laundry-Washing Machine OFF Notification
+  description: Notifies when the washing machine stops (binary_sensor.lw_laundry_washing_machine_running
+    on -> off). Routed through script.notify_household.
+  triggers:
+  - trigger: state
+    entity_id: binary_sensor.lw_laundry_washing_machine_running
+    from: 'on'
+    to: 'off'
+  conditions: []
+  actions:
+  - alias: Notify household (washing_machine_off)
+    action: script.notify_household
+    continue_on_error: true
+    data:
+      key: washing_machine_off
+      title: "\U0001F9FA Washing machine"
+      message: Washing Machine OFF
+      payload: {}
+  mode: single
+- id: '1769371791841'
+  alias: LW-Garage-Lights ON Garage OPEN
+  description: Turns on the garage lights when the garage door opens. The door goes
+    straight from closed to open (no 'opening' state), so the trigger accepts both.
+  triggers:
+  - trigger: state
+    entity_id: cover.lw_garage_garage_door_door
+    to:
+    - opening
+    - open
+  conditions: []
+  actions:
+  - action: light.turn_on
+    metadata: {}
+    data: {}
+    target:
+      entity_id: light.lw_garage_main_lights
+  mode: single
+- id: '1793525929951'
+  alias: LW-Bathroom-Wall Switches ON/OFF (sync)
+  description: Both bathroom wall switches, same behaviour day and night. All 3 ceilings
+    on -> everything off. Out of sync -> all 3 ceilings on. All off -> all 3 ceilings
+    on. (Night rule with ceiling 2 at 20% removed 2026-12-05 at Meike's request.)
+  triggers:
+  - device_id: 0869684b3a374125d3f35591f1cc3fbb
+    domain: hue
+    type: initial_press
+    subtype: 1
+    trigger: device
+  - device_id: bfa444ab848f14166494c3572ae13132
+    domain: hue
+    type: initial_press
+    subtype: 1
+    trigger: device
+  conditions: []
+  actions:
+  - choose:
+    - alias: All ceilings on -> all off
+      conditions:
+      - condition: state
+        entity_id:
+        - light.lw_bathroom_ceiling_1
+        - light.lw_bathroom_ceiling_2
+        - light.lw_bathroom_ceiling_3
+        state: 'on'
+      sequence:
+      - action: light.turn_off
+        target:
+          entity_id:
+          - light.lw_bathroom_ceiling_1
+          - light.lw_bathroom_ceiling_2
+          - light.lw_bathroom_ceiling_3
+          - light.lw_bathroom_mirror_1
+          - light.lw_bathroom_mirror_2
+          - light.lw_bathroom_shower_lights_switch_1
+    - alias: Out of sync -> all ceilings on
+      conditions:
+      - condition: state
+        entity_id:
+        - light.lw_bathroom_ceiling_1
+        - light.lw_bathroom_ceiling_2
+        - light.lw_bathroom_ceiling_3
+        - light.lw_bathroom_mirror_1
+        - light.lw_bathroom_mirror_2
+        - light.lw_bathroom_shower_lights_switch_1
+        state: 'on'
+        match: any
+      sequence:
+      - action: light.turn_on
+        target:
+          entity_id:
+          - light.lw_bathroom_ceiling_1
+          - light.lw_bathroom_ceiling_2
+          - light.lw_bathroom_ceiling_3
+    default:
+    - action: light.turn_on
+      target:
+        entity_id:
+        - light.lw_bathroom_ceiling_1
+        - light.lw_bathroom_ceiling_2
+        - light.lw_bathroom_ceiling_3
+  mode: single
+- id: '1793723147644'
+  alias: LW-Garden-Sprinklers Front (rain check)
+  description: Runs Smart Life scene scene.lw_garden_front_sprinkler when binary_sensor.lw_garden_watering_needed
+    is on (1 Apr-15 Oct, forecast max >= 12 C, not enough rain per Buienradar) and
+    the lawn was not watered in the last 40 h. Otherwise does nothing.
+  triggers:
+  - trigger: time
+    at: 06:00:00
+  conditions:
+  - condition: state
+    entity_id: binary_sensor.lw_garden_watering_needed
+    state: 'on'
+  - condition: template
+    alias: 'Lawn: at most every 2 days'
+    value_template: '{% set last = as_datetime(states(''scene.lw_garden_front_sprinkler''),
+      none) %}
+
+      {{ last is none or (now() - last).total_seconds() > 40 * 3600 }}'
+  actions:
+  - action: scene.turn_on
+    target:
+      entity_id: scene.lw_garden_front_sprinkler
+  mode: single
+- id: '1793723148393'
+  alias: LW-Garden-Sprinklers Back (rain check)
+  description: Runs Smart Life scene scene.lw_garden_sprinklers_back when binary_sensor.lw_garden_watering_needed
+    is on (1 Apr-15 Oct, forecast max >= 12 C, not enough rain per Buienradar) and
+    the lawn was not watered in the last 40 h. Otherwise does nothing.
+  triggers:
+  - trigger: time
+    at: 06:45:00
+  conditions:
+  - condition: state
+    entity_id: binary_sensor.lw_garden_watering_needed
+    state: 'on'
+  - condition: template
+    alias: 'Lawn: at most every 2 days'
+    value_template: '{% set last = as_datetime(states(''scene.lw_garden_sprinklers_back''),
+      none) %}
+
+      {{ last is none or (now() - last).total_seconds() > 40 * 3600 }}'
+  actions:
+  - action: scene.turn_on
+    target:
+      entity_id: scene.lw_garden_sprinklers_back
+  mode: single
+- id: '1793723261296'
+  alias: LW-Garden-Drip Irrigation (rain check)
+  description: Runs Smart Life scene scene.lw_garden_drip_irrigation when binary_sensor.lw_garden_watering_needed
+    is on (1 Apr-15 Oct, forecast max >= 12 C, not enough rain per Buienradar). Drip
+    runs daily. Otherwise does nothing.
+  triggers:
+  - trigger: time
+    at: 07:30:00
+  conditions:
+  - condition: state
+    entity_id: binary_sensor.lw_garden_watering_needed
+    state: 'on'
+  actions:
+  - action: scene.turn_on
+    target:
+      entity_id: scene.lw_garden_drip_irrigation
+  mode: single
+- id: '1793825496762'
+  alias: LW-Gym-Lights Presence
+  description: 'Gym presence sensor (Tuya, fading time 180 s): presence -> all Gym
+    lights on (Hue wall lamps 75%); no presence for 2 more min -> all off. Does nothing
+    while LW-Gym-Manual Mode is on. Replaces the Smart Life presence automations.'
+  triggers:
+  - trigger: state
+    entity_id: binary_sensor.lw_gym_human_presence_sensor_motion
+    to: 'on'
+    id: present
+  - trigger: state
+    entity_id: binary_sensor.lw_gym_human_presence_sensor_motion
+    to: 'off'
+    for:
+      minutes: 2
+    id: empty
+  conditions:
+  - condition: state
+    entity_id: input_boolean.lw_gym_manual_mode
+    state: 'off'
+  actions:
+  - choose:
+    - conditions:
+      - condition: trigger
+        id: present
+      sequence:
+      - action: light.turn_on
+        target:
+          entity_id: light.lw_gym_light_group
+      - action: light.turn_on
+        target:
+          entity_id:
+          - light.lw_gym_wall_1
+          - light.lw_gym_wall_2
+        data:
+          brightness_pct: 75
+    - conditions:
+      - condition: trigger
+        id: empty
+      sequence:
+      - action: light.turn_off
+        target:
+          entity_id: light.lw_gym_light_group
+  mode: restart
+- id: '1793826402079'
+  alias: LW-BG Hallway-Doorbell Notification
+  description: 'Doorbell ring (always) or motion on the entrance Hue movement sensor
+    (max once per 2 min). Ring: waits up to 5 s for the doorbell''s event image. Sensor
+    motion: starts the P2P stream (via the go2rtc app on port 1984) and waits for
+    live video. Then saves a snapshot to /media/doorbell/latest.jpg (shown by camera.lw_bg_hallway_doorbell_last_event,
+    which the iPhone notification attaches) and to a timestamped archive file. The
+    stream is stopped again unless live view or a recording is running.'
+  triggers:
+  - entity_id: binary_sensor.lw_bg_hallway_doorbell_ringing
+    id: ring
+    to: 'on'
+    trigger: state
+  - id: motion
+    target:
+      entity_id: binary_sensor.lw_bg_hallway_motion_sensor_motion
+    trigger: motion.detected
+  conditions:
+  - alias: Ring always; motion at most every 2 min
+    condition: template
+    value_template: '{{ trigger.id == ''ring'' or this.attributes.last_triggered is
+      none or (now() - this.attributes.last_triggered).total_seconds() > 120 }}'
+  actions:
+  - variables:
+      snap: doorbell_{{ now().strftime('%Y%m%d_%H%M%S') }}.jpg
+  - else:
+    - alias: Wake the camera for a fresh frame
+      if:
+      - condition: not
+        conditions:
+        - condition: state
+          entity_id: sensor.lw_bg_hallway_doorbell_stream_status
+          state: StreamStatus.STREAMING
+      then:
+      - action: button.press
+        continue_on_error: true
+        target:
+          entity_id: button.lw_bg_hallway_doorbell_start_p2p_stream
+      - alias: Stream status flips at once; live video takes a few seconds more
+        delay:
+          seconds: 6
+    if:
+    - condition: trigger
+      id: ring
+    then:
+    - continue_on_timeout: true
+      timeout:
+        seconds: 5
+      wait_for_trigger:
+      - entity_id:
+        - image.lw_bg_hallway_doorbell_event_image
+        - camera.lw_bg_hallway_doorbell
+        trigger: state
+  - action: camera.snapshot
+    continue_on_error: true
+    data:
+      filename: /media/doorbell/latest.jpg
+    target:
+      entity_id: camera.lw_bg_hallway_doorbell
+  - action: camera.snapshot
+    continue_on_error: true
+    data:
+      filename: /media/doorbell/{{ snap }}
+    target:
+      entity_id: camera.lw_bg_hallway_doorbell
+  - alias: Notify household (doorbell)
+    action: script.notify_household
+    continue_on_error: true
+    data:
+      key: doorbell
+      title: "{{ '\U0001F514 Someone rang the doorbell' if trigger.id == 'ring' else
+        '\U0001F6B6 Motion at the front door' }}"
+      message: '{{ now().strftime(''%H:%M'') }} · LW-BG Hallway-Doorbell'
+      payload:
+        actions:
+        - action: DOORBELL_LIVE
+          title: Live view
+        - action: URI
+          title: Open dashboard
+          uri: /home-overview/home
+        entity_id: camera.lw_bg_hallway_doorbell_last_event
+        group: doorbell
+        image: /api/camera_proxy/camera.lw_bg_hallway_doorbell_last_event
+        push:
+          interruption-level: '{{ ''time-sensitive'' if trigger.id == ''ring'' else
+            ''active'' }}'
+  - alias: Stop the stream again unless live view or a recording needs it
+    if:
+    - condition: trigger
+      id: motion
+    - condition: state
+      entity_id: script.lw_bg_hallway_doorbell_live
+      state: 'off'
+    - attribute: current
+      condition: state
+      entity_id: automation.lw_bg_hallway_doorbell_record_events
+      state: 0
+    then:
+    - action: button.press
+      continue_on_error: true
+      target:
+        entity_id: button.lw_bg_hallway_doorbell_stop_p2p_stream
+  max: 3
+  mode: parallel
+- id: '1793826402080'
+  alias: LW-BG Hallway-Doorbell Live from Notification
+  description: '''Live view'' button in the doorbell notification starts the 3-minute
+    live stream.'
+  triggers:
+  - trigger: event
+    event_type: mobile_app_notification_action
+    event_data:
+      action: DOORBELL_LIVE
+  conditions: []
+  actions:
+  - action: script.turn_on
+    target:
+      entity_id: script.lw_bg_hallway_doorbell_live
+  mode: single
+- id: '1793827275556'
+  alias: LW-General-Doorbell Snapshot Cleanup
+  description: Every night at 03:30 deletes doorbell snapshots in /media/doorbell
+    older than 30 days (shell_command.doorbell_cleanup in configuration.yaml).
+  triggers:
+  - trigger: time
+    at: 03:30:00
+  conditions: []
+  actions:
+  - action: shell_command.doorbell_cleanup
+    response_variable: result
+  mode: single
+- id: '1793827782774'
+  alias: LW-BG Hallway-Doorbell Record Events
+  description: 'When the Verisure alarm is armed (home/away/night) or at night (23:00-06:00):
+    a doorbell ring or motion on the entrance Hue movement sensor records a 30 s clip
+    to /media/doorbell_recordings/. Clips older than 7 days are removed by shell_command.doorbell_cleanup.'
+  triggers:
+  - trigger: state
+    entity_id: binary_sensor.lw_bg_hallway_doorbell_ringing
+    to: 'on'
+  - trigger: motion.detected
+    target:
+      entity_id: binary_sensor.lw_bg_hallway_motion_sensor_motion
+  conditions:
+  - condition: or
+    conditions:
+    - condition: state
+      entity_id: alarm_control_panel.lw_general_verisure_alarm
+      state:
+      - armed_home
+      - armed_away
+      - armed_night
+      - armed_custom_bypass
+      - triggered
+    - condition: time
+      after: '23:00:00'
+      before: 06:00:00
+  actions:
+  - variables:
+      clip: rec_{{ now().strftime('%Y%m%d_%H%M%S') }}.mp4
+  - if:
+    - condition: not
+      conditions:
+      - condition: state
+        entity_id: sensor.lw_bg_hallway_doorbell_stream_status
+        state: StreamStatus.STREAMING
+    then:
+    - action: button.press
+      target:
+        entity_id: button.lw_bg_hallway_doorbell_start_p2p_stream
+      continue_on_error: true
+    - wait_template: '{{ is_state(''sensor.lw_bg_hallway_doorbell_stream_status'',''StreamStatus.STREAMING'')
+        }}'
+      timeout:
+        seconds: 15
+      continue_on_timeout: true
+  - action: camera.record
+    target:
+      entity_id: camera.lw_bg_hallway_doorbell
+    data:
+      filename: /media/doorbell_recordings/{{ clip }}
+      duration: 30
+    continue_on_error: true
+  - delay:
+      seconds: 35
+  - if:
+    - condition: state
+      entity_id: script.lw_bg_hallway_doorbell_live
+      state: 'off'
+    then:
+    - action: button.press
+      target:
+        entity_id: button.lw_bg_hallway_doorbell_stop_p2p_stream
+      continue_on_error: true
+  mode: single
+  max_exceeded: silent
+- id: '1793828314417'
+  alias: LW-General-Low Battery Report
+  description: 'Every Sunday 10:00: notification listing battery devices under 15%
+    (phones/tablets excluded). Nothing is sent when all batteries are fine.'
+  triggers:
+  - trigger: time
+    at: '10:00:00'
+    weekday:
+    - sun
+  conditions: []
+  actions:
+  - variables:
+      low: '{% set skip = integration_entities(''mobile_app'') %}{% set ns = namespace(l=[])
+        %}{% for s in states.sensor | selectattr(''attributes.device_class'',''defined'')
+        | selectattr(''attributes.device_class'',''eq'',''battery'') %}{% if s.entity_id
+        not in skip and s.attributes.unit_of_measurement == ''%'' and s.state | is_number
+        and s.state | float < 15 %}{% set ns.l = ns.l + [s.name ~ '' '' ~ (s.state
+        | float | round(0) | int) ~ ''%''] %}{% endif %}{% endfor %}{{ ns.l | join('',
+        '') }}'
+  - condition: template
+    value_template: '{{ low | length > 0 }}'
+  - alias: Notify household (low_battery_report)
+    action: script.notify_household
+    continue_on_error: true
+    data:
+      key: low_battery_report
+      title: "\U0001F50B Batteries to replace"
+      message: '{{ low }}'
+      payload: {}
+  mode: single
+- id: '1793828314418'
+  alias: LW-General-Eufy Watchdog
+  description: 'Notifies Jose only when a real Eufy fault is detected: push notifications
+    down, doorbell disconnected/integration unavailable, or the eufy-security-ws add-on
+    stopped. Does not restart anything (restarts don''t fix the Mega/v6 4404 identity
+    issue).'
+  triggers:
+  - trigger: state
+    entity_id: binary_sensor.lw_general_eufy_push_connection
+    to: 'off'
+    for:
+      minutes: 15
+    id: push
+  - trigger: state
+    entity_id: binary_sensor.lw_bg_hallway_doorbell_connected
+    to:
+    - 'off'
+    - unavailable
+    for:
+      minutes: 15
+    id: station
+  - trigger: state
+    entity_id: binary_sensor.eufy_security_ws_mega_fixes_running
+    to: 'off'
+    for:
+      minutes: 5
+    id: addon
+  conditions: []
+  actions:
+  - alias: Notify household (eufy_watchdog)
+    action: script.notify_household
+    continue_on_error: true
+    data:
+      key: eufy_watchdog
+      title: ⚠️ Doorbell problem
+      message: '{% if trigger.id == ''push'' %}Eufy push notifications are down for
+        15 min: no ring, motion or recording alerts. Check the Eufy add-on log.{%
+        elif trigger.id == ''station'' %}The doorbell has been disconnected from HA
+        for 15 min. Check its Wi-Fi/power or the Eufy integration.{% else %}The Eufy
+        add-on has stopped. Start it again in Settings → Add-ons.{% endif %}'
+      payload: {}
+  mode: queued
+- id: '1793828314419'
+  alias: LW-Garage-Door Left Open
+  description: Garage door open for 15 min, or still open at 22:00 -> notification
+    with a Close button.
+  triggers:
+  - trigger: state
+    entity_id: cover.lw_garage_garage_door_door
+    to: open
+    for:
+      minutes: 15
+    id: long
+  - trigger: time
+    at: '22:00:00'
+    id: night
+  conditions:
+  - condition: state
+    entity_id: cover.lw_garage_garage_door_door
+    state: open
+  actions:
+  - alias: Notify household (garage_door_left_open)
+    action: script.notify_household
+    continue_on_error: true
+    data:
+      key: garage_door_left_open
+      title: "\U0001F697 Garage door is open"
+      message: '{{ ''Open for 15 minutes.'' if trigger.id == ''long'' else ''Still
+        open at 22:00.'' }}'
+      payload:
+        tag: garage_open
+        push:
+          interruption-level: time-sensitive
+        actions:
+        - action: GARAGE_CLOSE
+          title: Close
+          destructive: true
+  mode: single
+- id: '1793828314420'
+  alias: LW-Garage-Close from Notification
+  description: '''Close'' button in the garage notification closes the garage door.'
+  triggers:
+  - trigger: event
+    event_type: mobile_app_notification_action
+    event_data:
+      action: GARAGE_CLOSE
+  conditions: []
+  actions:
+  - action: cover.close_cover
+    target:
+      entity_id: cover.lw_garage_garage_door_door
+  - alias: Clear the garage notification on every phone
+    action: script.notify_household
+    continue_on_error: true
+    data:
+      key: garage_door_left_open
+      message: clear_notification
+      payload:
+        tag: garage_open
+  mode: single
+- id: '1793864062688'
+  alias: LW-General-Manual Lights Auto-Off 2h
+  description: Garage or Gym manual mode (wall switch) on for 2 hours -> that room's
+    lights off and manual mode ends; motion/presence sensors take over again. After
+    an HA restart, any manual mode still on is ended 2 hours after the restart.
+  triggers:
+  - trigger: state
+    entity_id: input_boolean.lw_garage_manual_mode
+    to: 'on'
+    for:
+      hours: 2
+    id: garage
+  - trigger: state
+    entity_id: input_boolean.lw_gym_manual_mode
+    to: 'on'
+    for:
+      hours: 2
+    id: gym
+  - trigger: homeassistant
+    event: start
+    id: start
+  conditions: []
+  actions:
+  - choose:
+    - conditions:
+      - condition: trigger
+        id: garage
+      sequence:
+      - action: light.turn_off
+        target:
+          entity_id: light.lw_garage_main_lights
+      - action: input_boolean.turn_off
+        target:
+          entity_id: input_boolean.lw_garage_manual_mode
+    - conditions:
+      - condition: trigger
+        id: gym
+      sequence:
+      - action: light.turn_off
+        target:
+          entity_id: light.lw_gym_light_group
+      - action: input_boolean.turn_off
+        target:
+          entity_id: input_boolean.lw_gym_manual_mode
+    - conditions:
+      - condition: trigger
+        id: start
+      sequence:
+      - delay:
+          hours: 2
+      - if:
+        - condition: state
+          entity_id: input_boolean.lw_garage_manual_mode
+          state: 'on'
+        then:
+        - action: light.turn_off
+          target:
+            entity_id: light.lw_garage_main_lights
+        - action: input_boolean.turn_off
+          target:
+            entity_id: input_boolean.lw_garage_manual_mode
+      - if:
+        - condition: state
+          entity_id: input_boolean.lw_gym_manual_mode
+          state: 'on'
+        then:
+        - action: light.turn_off
+          target:
+            entity_id: light.lw_gym_light_group
+        - action: input_boolean.turn_off
+          target:
+            entity_id: input_boolean.lw_gym_manual_mode
+  mode: parallel
+- id: '1794600000002'
+  alias: LW-Laundry-Dryer OFF Notification
+  description: 'Notifies when the dryer finishes, based on the local Tuya plug power:
+    running once it draws >100 W for 1 min, finished once it stays <5 W for 3 min.
+    Replaced the SmartThings machine-state trigger (Dec 2026).'
+  triggers:
+  - above: 100
+    entity_id: sensor.lw_laundry_dryer_power
+    for:
+      minutes: 1
+    id: started
+    trigger: numeric_state
+  - below: 5
+    entity_id: sensor.lw_laundry_dryer_power
+    for:
+      minutes: 3
+    id: finished
+    trigger: numeric_state
+  conditions: []
+  actions:
+  - choose:
+    - alias: Dryer started
+      conditions:
+      - condition: trigger
+        id: started
+      sequence:
+      - action: input_boolean.turn_on
+        target:
+          entity_id: input_boolean.lw_laundry_dryer_running
+    - alias: Dryer finished after a real run
+      conditions:
+      - condition: trigger
+        id: finished
+      - condition: state
+        entity_id: input_boolean.lw_laundry_dryer_running
+        state: 'on'
+      sequence:
+      - variables:
+          run_minutes: '{{ ((now() - states.input_boolean.lw_laundry_dryer_running.last_changed).total_seconds()
+            / 60) | round(0) | int + 1 }}'
+      - action: input_boolean.turn_off
+        target:
+          entity_id: input_boolean.lw_laundry_dryer_running
+      - action: script.notify_household
+        alias: Notify household (dryer_finished)
+        continue_on_error: true
+        data:
+          key: dryer_finished
+          message: The dryer is done ({{ run_minutes }} min).
+          payload: {}
+          title: Dryer finished
+  mode: queued
+- id: '1794600000003'
+  alias: LW-Jose Office-TV Box OFF
+  description: Turns the HDMI Sync Box off when the office LG TV has been off for
+    30 s (counterpart of TV Box ON).
+  triggers:
+  - trigger: state
+    entity_id: media_player.lw_jose_office_lg_tv
+    from: 'on'
+    to: 'off'
+    for:
+      seconds: 30
+  conditions: []
+  actions:
+  - action: light.turn_off
+    target:
+      entity_id: light.lw_jose_office_hdmi_sync_box
+  mode: single
+- id: '1794600000004'
+  alias: LW-General-Alarm Arming Check
+  description: When the alarm is armed away, notifies if the garage door or any Verisure
+    door/window sensor is open. Close-garage button reuses GARAGE_CLOSE (LW-Garage-Close
+    from Notification). Nuki is intentionally not checked/locked.
+  triggers:
+  - trigger: state
+    entity_id: alarm_control_panel.lw_general_verisure_alarm
+    to: armed_away
+  conditions: []
+  actions:
+  - delay:
+      seconds: 20
+  - variables:
+      open_items: '{% set s = {"binary_sensor.lw_bg_hallway_front_door_sensor_door":
+        "front door", "binary_sensor.lw_living_garden_door_sensor_opening": "garden
+        door (living)", "binary_sensor.lw_kitchen_window_sensor_opening": "kitchen
+        window", "binary_sensor.lw_living_window_sensor_opening": "living room window",
+        "binary_sensor.lw_basement_hallway_window_sensor_window": "basement window",
+        "binary_sensor.lw_basement_hallway_garage_door_sensor_door": "basement\u2013garage
+        door", "binary_sensor.lw_bio_door_sensor_door": "cinema door"} %}{% set ns
+        = namespace(o=[]) %}{% for e, n in s.items() if is_state(e, ''on'') %}{% set
+        ns.o = ns.o + [n] %}{% endfor %}{% if is_state(''cover.lw_garage_garage_door_door'',
+        ''open'') %}{% set ns.o = [''garage door''] + ns.o %}{% endif %}{{ ns.o }}'
+  - condition: template
+    value_template: '{{ open_items | count > 0 }}'
+  - alias: Notify household (alarm_arming_check)
+    action: script.notify_household
+    continue_on_error: true
+    data:
+      key: alarm_arming_check
+      title: ⚠️ Alarm armed, but something is open
+      message: '{% set l = open_items %}Open: {% if l|count > 1 %}{{ l[:-1]|join('',
+        '') }} and {{ l[-1] }}{% else %}{{ l[0] }}{% endif %}.'
+      payload:
+        push:
+          interruption-level: time-sensitive
+        actions: '{{ [{''action'':''GARAGE_CLOSE'',''title'':''Close garage''}] if
+          ''garage door'' in open_items else [] }}'
+  mode: single
+- id: '1794600000005'
+  alias: LW-General-Alarm Triggered
+  description: 'Intrusion response, started by LW-General-Alarm Opened While Armed
+    (Verisure does not report ''triggered'' to HA; the state trigger is kept in case
+    it ever does): all Laapersweg lights on 100%, critical notification Jose + Meike,
+    camera snapshots to /media/doorbell, 60 s doorbell recording.'
+  triggers:
+  - trigger: state
+    entity_id: alarm_control_panel.lw_general_verisure_alarm
+    to: triggered
+  conditions: []
+  actions:
+  - variables:
+      ts: '{{ now().strftime(''%Y%m%d_%H%M%S'') }}'
+  - parallel:
+    - action: light.turn_on
+      target:
+        floor_id:
+        - lw_basement
+        - lw_bg
+        - lw_1st_floor
+        - lw_2nd_floor
+      data:
+        brightness_pct: 100
+      continue_on_error: true
+    - sequence:
+      - alias: Notify household (alarm_triggered)
+        action: script.notify_household
+        continue_on_error: true
+        data:
+          key: alarm_triggered
+          title: "\U0001F6A8 Possible break-in Laapersweg"
+          message: Something opened while the alarm is armed away. All lights are
+            on and the cameras are recording. Tap to see the cameras.
+          payload:
+            push:
+              sound:
+                name: default
+                critical: 1
+                volume: 1.0
+            image: /api/camera_proxy/camera.lw_bg_hallway_doorbell
+            url: /home-overview
+            actions:
+            - action: URI
+              title: Open cameras
+              uri: /home-overview
+    - sequence:
+      - action: camera.snapshot
+        target:
+          entity_id: camera.lw_bg_hallway_doorbell
+        data:
+          filename: /media/doorbell/alarm_{{ ts }}_lw_bg_hallway_doorbell.jpg
+        continue_on_error: true
+      - action: camera.snapshot
+        target:
+          entity_id: camera.lw_garden_back_camera
+        data:
+          filename: /media/doorbell/alarm_{{ ts }}_lw_garden_back_camera.jpg
+        continue_on_error: true
+      - action: camera.snapshot
+        target:
+          entity_id: camera.lw_bg_hallway_verisure_camera
+        data:
+          filename: /media/doorbell/alarm_{{ ts }}_ground_floor.jpg
+        continue_on_error: true
+      - action: camera.snapshot
+        target:
+          entity_id: camera.lw_1st_hallway_verisure_camera
+        data:
+          filename: /media/doorbell/alarm_{{ ts }}_lw_1st_hallway_verisure_camera.jpg
+        continue_on_error: true
+      - delay:
+          seconds: 5
+      - alias: Notify household (alarm_triggered)
+        action: script.notify_household
+        continue_on_error: true
+        data:
+          key: alarm_triggered
+          title: "\U0001F6A8 Alarm: garden camera"
+          message: Snapshots of all cameras saved in Media → doorbell (alarm_{{ ts
+            }}).
+          payload:
+            push:
+              sound:
+                name: default
+                critical: 1
+                volume: 1.0
+            image: /api/camera_proxy/camera.lw_garden_back_camera
+            url: /home-overview
+            actions:
+            - action: URI
+              title: Open cameras
+              uri: /home-overview
+    - sequence:
+      - if:
+        - condition: not
+          conditions:
+          - condition: state
+            entity_id: sensor.lw_bg_hallway_doorbell_stream_status
+            state: StreamStatus.STREAMING
+        then:
+        - action: button.press
+          target:
+            entity_id: button.lw_bg_hallway_doorbell_start_p2p_stream
+          continue_on_error: true
+        - wait_template: '{{ is_state(''sensor.lw_bg_hallway_doorbell_stream_status'',''StreamStatus.STREAMING'')
+            }}'
+          timeout:
+            seconds: 15
+          continue_on_timeout: true
+      - action: camera.record
+        target:
+          entity_id: camera.lw_bg_hallway_doorbell
+        data:
+          filename: /media/doorbell_recordings/alarm_{{ ts }}.mp4
+          duration: 60
+        continue_on_error: true
+      - delay:
+          seconds: 65
+      - if:
+        - condition: state
+          entity_id: script.lw_bg_hallway_doorbell_live
+          state: 'off'
+        then:
+        - action: button.press
+          target:
+            entity_id: button.lw_bg_hallway_doorbell_stop_p2p_stream
+          continue_on_error: true
+  mode: single
+- id: '1794600000006'
+  alias: LW-General-Alarm Opened While Armed
+  description: 'Alert to Jose + Meike when something opens while the alarm is armed
+    away. Windows: immediately. Doors, garage door and Nuki: only if still armed 60
+    s later (normal entry: you disarm within that time). Covers the garage door and
+    Nuki, which Verisure doesn''t watch. Then starts LW-General-Alarm Triggered (Verisure
+    itself never reports a ''triggered'' state to HA).'
+  triggers:
+  - trigger: state
+    entity_id:
+    - binary_sensor.lw_kitchen_window_sensor_opening
+    - binary_sensor.lw_living_window_sensor_opening
+    - binary_sensor.lw_basement_hallway_window_sensor_window
+    to: 'on'
+    id: instant
+  - trigger: state
+    entity_id:
+    - binary_sensor.lw_bg_hallway_front_door_sensor_door
+    - binary_sensor.lw_living_garden_door_sensor_opening
+    - binary_sensor.lw_basement_hallway_garage_door_sensor_door
+    - binary_sensor.lw_bio_door_sensor_door
+    to: 'on'
+    id: entry
+  - trigger: state
+    entity_id: cover.lw_garage_garage_door_door
+    to:
+    - opening
+    - open
+    id: entry
+  - trigger: state
+    entity_id: lock.lw_bg_hallway_door_lock
+    to:
+    - unlocking
+    - unlocked
+    - open
+    - opening
+    id: entry
+  conditions:
+  - condition: state
+    entity_id: alarm_control_panel.lw_general_verisure_alarm
+    state: armed_away
+  actions:
+  - variables:
+      what: '{{ {"binary_sensor.lw_bg_hallway_front_door_sensor_door": "Front door",
+        "binary_sensor.lw_living_garden_door_sensor_opening": "Garden door (living)",
+        "binary_sensor.lw_basement_hallway_garage_door_sensor_door": "Basement\u2013garage
+        door", "binary_sensor.lw_bio_door_sensor_door": "Cinema door", "binary_sensor.lw_kitchen_window_sensor_opening":
+        "Kitchen window", "binary_sensor.lw_living_window_sensor_opening": "Living
+        room window", "binary_sensor.lw_basement_hallway_window_sensor_window": "Basement
+        window", "cover.lw_garage_garage_door_door": "Garage door", "lock.lw_bg_hallway_door_lock":
+        "Front door lock (Nuki)"}.get(trigger.entity_id, trigger.to_state.name) }}'
+  - if:
+    - condition: trigger
+      id: entry
+    then:
+    - delay:
+        seconds: 60
+    - condition: state
+      entity_id: alarm_control_panel.lw_general_verisure_alarm
+      state: armed_away
+  - alias: Notify household (alarm_opened_while_armed)
+    action: script.notify_household
+    continue_on_error: true
+    data:
+      key: alarm_opened_while_armed
+      title: "\U0001F6A8 {{ what }} opened while armed"
+      message: '{{ what }} {{ ''was unlocked'' if ''lock'' in trigger.entity_id else
+        ''opened'' }} at {{ now().strftime(''%H:%M'') }} while the alarm is armed
+        away{{ '' (still armed after 60 s)'' if trigger.id == ''entry'' else ''''
+        }}.'
+      payload:
+        push:
+          interruption-level: time-sensitive
+        image: /api/camera_proxy/camera.lw_bg_hallway_doorbell
+        actions: '{{ [{''action'':''GARAGE_CLOSE'',''title'':''Close garage''}] if
+          trigger.entity_id.startswith(''cover.'') else [{''action'':''URI'',''title'':''Open
+          cameras'',''uri'':''/home-overview''}] }}'
+  - action: automation.trigger
+    target:
+      entity_id: automation.lw_general_alarm_triggered
+    data:
+      skip_condition: true
+  mode: parallel
+  max: 10
+- id: '1794600000007'
+  alias: LW-General-Heat Pump Health Alert
+  description: 'Notifies Jose only when the Quatt heat pumps look wrong: CiC offline
+    30 min, pump protection on, heating with no water flow for 10 min, or total COP
+    below 1.5 for 1 h while running and above 0 °C outside.'
+  triggers:
+  - trigger: state
+    entity_id: sensor.lw_general_quatt_total_power_input
+    to: unavailable
+    for:
+      minutes: 30
+    id: offline
+  - trigger: state
+    entity_id: binary_sensor.lw_general_quatt_qc_pump_protection
+    to: 'on'
+    id: pump_protection
+  - trigger: template
+    value_template: '{{ states(''sensor.lw_general_quatt_total_power_input'')|float(0)
+      > 300 and states(''sensor.lw_general_quatt_flowmeter_flowrate'')|float(999)
+      < 50 }}'
+    for:
+      minutes: 10
+    id: no_flow
+  - trigger: template
+    value_template: '{{ states(''sensor.lw_general_quatt_total_power_input'')|float(0)
+      > 300 and states(''sensor.lw_general_quatt_heat_pump_1_temperature_outside'')|float(-99)
+      > 0 and states(''sensor.lw_general_quatt_total_quatt_cop'')|float(9) < 1.5 }}'
+    for:
+      hours: 1
+    id: low_cop
+  conditions: []
+  actions:
+  - alias: Notify household (heat_pump_health)
+    action: script.notify_household
+    continue_on_error: true
+    data:
+      key: heat_pump_health
+      title: "\U0001F6E0️ Heat pump: {{ {'offline':'CiC offline','pump_protection':'pump
+        protection on','no_flow':'no water flow','low_cop':'low efficiency'}[trigger.id]
+        }}"
+      message: '{% if trigger.id == ''offline'' %}The Quatt CiC hasn''t sent data
+        to HA for 30 minutes. Check its power/network (heating itself may still run).{%
+        elif trigger.id == ''pump_protection'' %}Quatt switched on pump protection.
+        Check the water pressure and the Quatt app.{% elif trigger.id == ''no_flow''
+        %}The heat pumps use {{ states(''sensor.lw_general_quatt_total_power_input'')|round(0)
+        }} W but the water flow is {{ states(''sensor.lw_general_quatt_flowmeter_flowrate'')
+        }} L/h for 10 min. Possible air in the system, low pressure or a pump problem.{%
+        else %}COP has been {{ states(''sensor.lw_general_quatt_total_quatt_cop'')
+        }} for an hour at {{ states(''sensor.lw_general_quatt_heat_pump_1_temperature_outside'')
+        }} °C outside (normally 2.5+). Check for icing, low pressure or a fault in
+        the Quatt app.{% endif %}'
+      payload:
+        push:
+          interruption-level: time-sensitive
+  mode: queued
+- id: '1794600000008'
+  alias: LW-General-Heating Price Shift
+  description: 'Sets the Honeywell setpoint from the base (input_number.lw_general_heating_base_temperature).
+    Alarm armed: base -0.5 °C, no price shift. Otherwise, using the Quatt energy price
+    position between today''s cheapest (0) and most expensive (1): <=0.10 -> +1.0
+    °C, <=0.30 -> +0.5 °C, else base. Boosts only when ALL hold: today''s spread (max
+    - min) is at least EUR 0.10/kWh; the heat pumps'' 1-hour average COP (sensor.lw_general_quatt_heat_pumps_cop_1h_average)
+    is 2.5 or higher (skipped if unavailable); outside is 3 °C or warmer; and the
+    gas boiler (binary_sensor.lw_general_boiler_running, threshold on sensor.lw_general_quatt_boiler_heat_power
+    > 500 W) has not run in the last 30 minutes. Outside-temperature and boiler guards
+    added back 2026-11-24 after the COP-only guard let a boost run on gas at -0.2
+    °C. No reduction when expensive (user choice 2026-11-15). Tiers and guards set
+    2026-11-20. Cold-night mode (input_boolean.lw_general_cold_night_mode, set by
+    LW-General-Cold Night Forecast): 14:00-21:00 pre-heat base +1.0 °C (outside >=
+    4 °C) or +0.5 °C (2-4 °C), the larger of this and the price boost; 01:00-07:00
+    coast at base -0.5 °C so the heat pumps keep up without the gas boiler; back to
+    base at 07:00. Deep-cold exception (2026-12-19): when input_number.lw_general_forecast_mean_24h
+    is 1 °C or lower, the 01:00-07:00 coast is skipped and the setpoint stays at base,
+    because at those temperatures the heat pumps are at full capacity and the setback
+    only moves the shortfall to the morning recovery, which the gas boiler covers
+    (analysis of 21-29 Nov: 07-10h was the largest boiler block).'
+  triggers:
+  - minutes: /15
+    seconds: '30'
+    trigger: time_pattern
+  - entity_id:
+    - sensor.lw_general_quatt_energy_current_energy_price
+    - input_number.lw_general_heating_base_temperature
+    - alarm_control_panel.lw_general_verisure_alarm
+    - input_boolean.lw_general_cold_night_mode
+    - binary_sensor.lw_general_boiler_running
+    trigger: state
+  - event: start
+    trigger: homeassistant
+  conditions:
+  - condition: state
+    entity_id: climate.lw_general_honeywell_thermostat
+    state: heat
+  actions:
+  - variables:
+      outside: '{{ states(''sensor.lw_general_quatt_heat_pump_1_temperature_outside'')
+        | float(10) }}'
+      price_pos: '{% set c = states(''sensor.lw_general_quatt_energy_current_energy_price'')
+        | float(none) %}{% set l = states(''sensor.lw_general_quatt_energy_cheapest_energy_price_today'')
+        | float(none) %}{% set h = states(''sensor.lw_general_quatt_energy_most_expensive_energy_price_today'')
+        | float(none) %}{{ ((c - l) / (h - l)) | round(2) if c is not none and l is
+        not none and h is not none and h > l else none }}'
+      spread: '{% set l = states(''sensor.lw_general_quatt_energy_cheapest_energy_price_today'')
+        | float(0) %}{% set h = states(''sensor.lw_general_quatt_energy_most_expensive_energy_price_today'')
+        | float(0) %}{{ (h - l) | round(3) }}'
+      cop: '{{ states(''sensor.lw_general_quatt_heat_pumps_cop_1h_average'') | float(none)
+        }}'
+      boiler_recent: '{% set b = states.binary_sensor.lw_general_boiler_running %}{{
+        b is not none and (b.state == ''on'' or (now() - b.last_changed).total_seconds()
+        < 1800) }}'
+  - variables:
+      boost: '{% set cop_low = (cop < 2.5) if cop is not none else false %}{% if price_pos
+        is none or spread < 0.10 or cop_low or outside < 3 or (boiler_recent | bool)
+        %}0{% elif price_pos <= 0.10 %}1.0{% elif price_pos <= 0.30 %}0.5{% else %}0{%
+        endif %}'
+      preheat: '{% set h = now().hour %}{% if is_state(''input_boolean.lw_general_cold_night_mode'',
+        ''on'') and 14 <= h < 21 %}{{ 1.0 if outside >= 4 else (0.5 if outside >=
+        2 else 0) }}{% else %}0{% endif %}'
+      coast: '{{ is_state(''input_boolean.lw_general_cold_night_mode'', ''on'') and
+        1 <= now().hour < 7 and states(''input_number.lw_general_forecast_mean_24h'')
+        | float(99) > 1 }}'
+      target: '{% set base = states(''input_number.lw_general_heating_base_temperature'')
+        | float(19) %}{% if states(''alarm_control_panel.lw_general_verisure_alarm'')
+        in [''armed_away'',''armed_home'',''armed_night'',''armed_vacation''] %}{{
+        base - 0.5 }}{% elif coast %}{{ base - 0.5 }}{% else %}{{ base + [boost |
+        float(0), preheat | float(0)] | max }}{% endif %}'
+  - condition: template
+    value_template: '{{ state_attr(''climate.lw_general_honeywell_thermostat'', ''temperature'')
+      | float(0) != target | float }}'
+  - action: climate.set_temperature
+    data:
+      temperature: '{{ target | float }}'
+    target:
+      entity_id: climate.lw_general_honeywell_thermostat
+  mode: single
+- id: '1794600000009'
+  alias: LW-General-Weekly Heating Report
+  description: 'Monday 08:00: last week''s heat pump electricity (both units), heat
+    delivered, average COP and cost (power x live Quatt Energy price), from the weekly
+    utility meters (reset Monday 00:00).'
+  triggers:
+  - trigger: time
+    at: 08:00:00
+    weekday:
+    - mon
+  conditions: []
+  actions:
+  - variables:
+      elec: '{{ ((state_attr(''sensor.lw_general_quatt_heat_pump_1_energy_weekly'',''last_period'')|float(0))
+        + (state_attr(''sensor.lw_general_quatt_heat_pump_2_energy_weekly'',''last_period'')|float(0)))
+        | round(1) }}'
+      heat: '{{ (state_attr(''sensor.lw_general_quatt_heatpump_heat_energy_weekly'',''last_period'')|float(0))
+        | round(1) }}'
+      cost: '{{ (state_attr(''sensor.lw_general_quatt_heatpump_cost_weekly'',''last_period'')|float(0))
+        | round(2) }}'
+  - alias: Notify household (weekly_heating_report)
+    action: script.notify_household
+    continue_on_error: true
+    data:
+      key: weekly_heating_report
+      title: "\U0001F525 Heating last week"
+      message: 'Electricity: {{ elec }} kWh (HP1 {{ (state_attr(''sensor.lw_general_quatt_heat_pump_1_energy_weekly'',''last_period'')|float(0))|round(1)
+        }} / HP2 {{ (state_attr(''sensor.lw_general_quatt_heat_pump_2_energy_weekly'',''last_period'')|float(0))|round(1)
+        }})
+
+        Heat delivered: {{ heat }} kWh
+
+        Average COP: {{ (heat / elec) | round(2) if elec > 0 else ''n/a'' }}
+
+        Cost: € {{ cost }}{{ '' (≈ € '' ~ ((cost / elec) | round(3)) ~ ''/kWh)'' if
+        elec > 0 else '''' }}'
+      payload: {}
+  mode: single
+- id: '1794600000010'
+  alias: LW-Driveway-Evening Lights
+  description: 'Sunset: pedestals Fire effect 60%, front door light 15% warm white.
+    23:30: pedestals stay on Fire all night, front door 10% warm white. Sunrise: all
+    off. Every day.'
+  triggers:
+  - trigger: sun
+    event: sunset
+    id: evening
+  - trigger: time
+    at: '23:30:00'
+    id: night
+  - trigger: sun
+    event: sunrise
+    id: morning
+  conditions: []
+  actions:
+  - choose:
+    - conditions:
+      - condition: trigger
+        id: evening
+      sequence:
+      - action: light.turn_on
+        target:
+          entity_id:
+          - light.lw_driveway_pedestal_1
+          - light.lw_driveway_pedestal_2
+          - light.lw_driveway_pedestal_3
+        data:
+          brightness_pct: 60
+          effect: fire
+        continue_on_error: true
+      - action: light.turn_on
+        target:
+          entity_id: light.lw_bg_hallway_entrance_ceiling_light
+        data:
+          brightness_pct: 15
+          color_temp_kelvin: 2700
+        continue_on_error: true
+    - conditions:
+      - condition: trigger
+        id: night
+      - condition: state
+        entity_id: sun.sun
+        state: below_horizon
+      sequence:
+      - action: light.turn_on
+        target:
+          entity_id: light.lw_bg_hallway_entrance_ceiling_light
+        data:
+          brightness_pct: 10
+          color_temp_kelvin: 2700
+        continue_on_error: true
+    - conditions:
+      - condition: trigger
+        id: morning
+      sequence:
+      - action: light.turn_off
+        target:
+          entity_id:
+          - light.lw_driveway_pedestal_1
+          - light.lw_driveway_pedestal_2
+          - light.lw_driveway_pedestal_3
+          - light.lw_bg_hallway_entrance_ceiling_light
+        continue_on_error: true
+  mode: queued
+- id: '1794600000011'
+  alias: LW-Driveway-Motion Light
+  description: 'Between sunset and sunrise, motion on the entrance Hue movement sensor
+    or the bike shed Hue outdoor sensor: driveway pedestals + front door light 100%
+    warm white. Once both sensors are clear (min 2 min): pedestals back to Fire 60%
+    (all night); front door back to warm white, 15% before 23:30 and 10% from 23:30.'
+  triggers:
+  - target:
+      entity_id:
+      - binary_sensor.lw_bg_hallway_motion_sensor_motion
+      - binary_sensor.lw_driveway_bike_shed_sensor_motion
+    trigger: motion.detected
+  conditions:
+  - condition: state
+    entity_id: sun.sun
+    state: below_horizon
+  actions:
+  - action: light.turn_on
+    continue_on_error: true
+    data:
+      effect: 'off'
+    target:
+      entity_id:
+      - light.lw_driveway_pedestal_1
+      - light.lw_driveway_pedestal_2
+      - light.lw_driveway_pedestal_3
+  - action: light.turn_on
+    continue_on_error: true
+    data:
+      brightness_pct: 100
+      color_temp_kelvin: 2700
+    target:
+      entity_id:
+      - light.lw_driveway_pedestal_1
+      - light.lw_driveway_pedestal_2
+      - light.lw_driveway_pedestal_3
+      - light.lw_bg_hallway_entrance_ceiling_light
+  - delay:
+      minutes: 2
+  - continue_on_timeout: true
+    timeout:
+      minutes: 5
+    wait_template: '{{ is_state(''binary_sensor.lw_bg_hallway_motion_sensor_motion'',''off'')
+      and is_state(''binary_sensor.lw_driveway_bike_shed_sensor_motion'',''off'')
+      }}'
+  - delay:
+      seconds: 30
+  - action: light.turn_on
+    target:
+      entity_id:
+      - light.lw_driveway_pedestal_1
+      - light.lw_driveway_pedestal_2
+      - light.lw_driveway_pedestal_3
+    data:
+      brightness_pct: 60
+      effect: fire
+    continue_on_error: true
+  - choose:
+    - conditions:
+      - after: '23:30:00'
+        before: '12:00:00'
+        condition: time
+      sequence:
+      - action: light.turn_on
+        continue_on_error: true
+        data:
+          brightness_pct: 10
+          color_temp_kelvin: 2700
+          transition: 2
+        target:
+          entity_id: light.lw_bg_hallway_entrance_ceiling_light
+    default:
+    - action: light.turn_on
+      continue_on_error: true
+      data:
+        brightness_pct: 15
+        color_temp_kelvin: 2700
+        transition: 2
+      target:
+        entity_id: light.lw_bg_hallway_entrance_ceiling_light
+  max_exceeded: silent
+  mode: single
+- id: '1794600000012'
+  alias: LW-Bio-Humidity Warning
+  description: 'Notifies when the Cinema (Bio) humidity has been >=65% for 15 min,
+    once per episode. Compares with the Gym sensor: Gym >=60% -> basement-wide issue,
+    otherwise isolated to the Cinema. The sauna-room sensor is shown for information
+    only (separate room behind a door, has its own dehumidifier).'
+  triggers:
+  - trigger: numeric_state
+    entity_id: sensor.lw_bio_sensor_humidity
+    above: 64.9
+    for:
+      minutes: 15
+  conditions: []
+  actions:
+  - variables:
+      bio: '{{ states(''sensor.lw_bio_sensor_humidity'')|float(0)|round(0) }}'
+      gym: '{{ states(''sensor.lw_gym_sensor_humidity'')|float(none) }}'
+      gym2: '{{ states(''sensor.lw_gym_sauna_sensor_humidity'')|float(none) }}'
+  - variables:
+      gym_max: '{{ gym }}'
+  - alias: Notify household (cinema_humidity)
+    action: script.notify_household
+    continue_on_error: true
+    data:
+      key: cinema_humidity
+      title: "\U0001F4A7 Cinema humidity high{{ ' – whole basement' if gym_max is
+        not none and gym_max >= 60 else '' }}"
+      message: 'Cinema: {{ bio }}% ({{ states(''sensor.lw_bio_sensor_temperature'')|round(1)
+        }} °C). Gym: {{ gym|round(0) if gym is not none else ''n/a'' }}%. Sauna room
+        (info): {{ gym2|round(0) if gym2 is not none else ''n/a'' }}%.
+
+        {% if gym is none %}Gym sensor unavailable, can''t compare.{% elif gym >=
+        60 %}The Gym is humid too, so this looks like a general basement issue (ventilation,
+        outside weather, or a leak). Check the basement as a whole.{% else %}The Gym
+        is normal, so it''s isolated to the Cinema: check for a closed-up room, damp
+        source or leak there. Ventilate or run the air filter / a dehumidifier.{%
+        endif %}'
+      payload:
+        push:
+          interruption-level: time-sensitive
+  mode: single
+- id: '1794600000013'
+  alias: LW-Jose Office-LG TV Turn On (WoL)
+  description: 'Lets HA turn the office LG TV on: when anything asks the webOS TV
+    to turn on, send a Wake-on-LAN packet to both TV network interfaces. Requires
+    "Turn on via Wi-Fi" enabled on the TV.'
+  triggers:
+  - trigger: webostv.turn_on
+    entity_id: media_player.lw_jose_office_lg_tv
+  conditions: []
+  actions:
+  - action: wake_on_lan.send_magic_packet
+    data:
+      mac: b4:b2:91:68:61:f6
+  - action: wake_on_lan.send_magic_packet
+    data:
+      mac: f8:b9:5a:ed:1a:18
+  mode: single
+- id: '1794600000014'
+  alias: LW-General-Server Health Alert
+  description: 'Notifies Jose when one of the two Unraid servers (Glances) needs attention:
+    Docker image or array/boot disk almost full, download disk low, CPU or NVMe too
+    hot, RAM exhausted, or the NAS offline. The Server (.185) also runs the HA VM
+    and the arr stack.'
+  triggers:
+  - trigger: numeric_state
+    entity_id:
+    - sensor.lw_general_unraid_server_docker_disk_usage
+    - sensor.lw_general_unraid_nas_docker_disk_usage
+    above: 90
+    id: docker
+  - trigger: numeric_state
+    entity_id: sensor.lw_general_unraid_server_disk1_disk_free
+    below: 100
+    id: downloads
+  - trigger: numeric_state
+    entity_id:
+    - sensor.lw_general_unraid_nas_disk1_disk_usage
+    - sensor.lw_general_unraid_nas_disk2_disk_usage
+    - sensor.lw_general_unraid_nas_disk3_disk_usage
+    - sensor.lw_general_unraid_nas_cache_disk_usage
+    above: 92
+    id: array
+  - trigger: numeric_state
+    entity_id:
+    - sensor.lw_general_unraid_server_boot_disk_usage
+    - sensor.lw_general_unraid_nas_boot_disk_usage
+    above: 90
+    id: boot
+  - trigger: numeric_state
+    entity_id:
+    - sensor.lw_general_unraid_server_package_id_0_temperature
+    - sensor.lw_general_unraid_nas_package_id_0_temperature
+    above: 85
+    for:
+      minutes: 10
+    id: cpu_hot
+  - trigger: numeric_state
+    entity_id:
+    - sensor.lw_general_unraid_server_composite_temperature
+    - sensor.lw_general_unraid_nas_composite_temperature
+    above: 70
+    for:
+      minutes: 15
+    id: nvme_hot
+  - trigger: numeric_state
+    entity_id:
+    - sensor.lw_general_unraid_server_memory_usage
+    - sensor.lw_general_unraid_nas_memory_usage
+    above: 95
+    for:
+      minutes: 15
+    id: ram
+  - trigger: state
+    entity_id: sensor.lw_general_unraid_nas_uptime
+    to: unavailable
+    for:
+      minutes: 15
+    id: nas_offline
+  conditions: []
+  actions:
+  - alias: Notify household (server_health)
+    action: script.notify_household
+    continue_on_error: true
+    data:
+      key: server_health
+      title: "\U0001F5A5️ {{ 'NAS' if 'unraid_nas' in trigger.entity_id else 'Server'
+        }}: {{ {'docker':'Docker image almost full','downloads':'download disk low','array':'array
+        disk almost full','boot':'boot USB almost full','cpu_hot':'CPU hot','nvme_hot':'NVMe
+        hot','ram':'RAM exhausted','nas_offline':'offline'}[trigger.id] }}"
+      message: '{% set v = trigger.to_state.state %}{% if trigger.id == ''nas_offline''
+        %}The Unraid NAS (192.168.2.200) has not answered for 15 minutes. Media in
+        Plex may be unavailable.{% elif trigger.id == ''downloads'' %}Only {{ v|round(0)
+        }} GiB free on the download disk (.185 disk1). Downloads will fail when it
+        is full.{% elif trigger.id == ''docker'' %}{{ trigger.to_state.name }}: {{
+        v }}%. When the Docker image is full, all containers stop (arr stack, Plex).
+        Enlarge it in Unraid → Settings → Docker or prune unused images.{% else %}{{
+        trigger.to_state.name }}: {{ v }}{{ trigger.to_state.attributes.unit_of_measurement
+        }}.{% endif %}'
+      payload: {}
+  mode: queued
+  max: 10
+- id: '1795149858731'
+  alias: LW-General-Thermostat Dial Sets Base Temperature
+  description: When a person changes the Honeywell setpoint (dashboard thermostat
+    card, app), copy that value into input_number.lw_general_heating_base_temperature.
+    LW-General-Heating Price Shift then re-applies its offsets (+0.5 cheap power,
+    -0.5 alarm armed). Only changes carrying a user context count, so the price-shift
+    automation's own setpoint changes and Honeywell cloud polls never feed back into
+    the base.
+  triggers:
+  - event_data:
+      domain: climate
+      service: set_temperature
+    event_type: call_service
+    id: service
+    trigger: event
+  - attribute: temperature
+    entity_id: climate.lw_general_honeywell_thermostat
+    id: state
+    trigger: state
+  conditions: []
+  actions:
+  - choose:
+    - conditions:
+      - condition: trigger
+        id: service
+      - condition: template
+        value_template: '{% set ids = trigger.event.data.service_data.entity_id |
+          default([]) %}{% set ids = [ids] if ids is string else ids %}{{ trigger.event.context.user_id
+          is not none and ''climate.lw_general_honeywell_thermostat'' in ids and trigger.event.data.service_data.temperature
+          is defined }}'
+      sequence:
+      - action: input_number.set_value
+        data:
+          value: '{% set t = trigger.event.data.service_data.temperature | float(19)
+            %}{{ [[(t * 2) | round(0) / 2, 15] | max, 23] | min }}'
+        target:
+          entity_id: input_number.lw_general_heating_base_temperature
+    - conditions:
+      - condition: trigger
+        id: state
+      - condition: template
+        value_template: '{{ trigger.to_state.context.user_id is not none and trigger.to_state.attributes.temperature
+          is not none and trigger.to_state.attributes.temperature | float(0) != states(''input_number.lw_general_heating_base_temperature'')
+          | float(0) }}'
+      sequence:
+      - action: input_number.set_value
+        data:
+          value: '{% set t = trigger.to_state.attributes.temperature | float(19) %}{{
+            [[(t * 2) | round(0) / 2, 15] | max, 23] | min }}'
+        target:
+          entity_id: input_number.lw_general_heating_base_temperature
+  max: 5
+  mode: queued
+- id: '1795160743779'
+  alias: LW-General-Cold Night Forecast
+  description: At 12:00 and 18:00 (and on start) reads the met.no hourly forecast
+    for the next 20 hours. Lowest temperature 2 °C or below -> input_boolean.lw_general_cold_night_mode
+    on (LW-General-Heating Price Shift then pre-heats 14:00-21:00 and coasts 01:00-07:00),
+    otherwise off. Notifies Jose when a cold night is switched on. Also stores the
+    mean forecast temperature for the next 24 hours in input_number.lw_general_forecast_mean_24h;
+    when it is 1 °C or lower, Heating Price Shift skips the 01:00-07:00 coast (added
+    2026-12-19).
+  triggers:
+  - at:
+    - '12:00:00'
+    - '18:00:00'
+    trigger: time
+  - event: start
+    trigger: homeassistant
+  conditions: []
+  actions:
+  - action: weather.get_forecasts
+    data:
+      type: hourly
+    response_variable: fc
+    target:
+      entity_id: weather.weather_forecast_home
+  - variables:
+      night_min: '{% set end = now() + timedelta(hours=20) %}{% set temps = fc[''weather.weather_forecast_home''].forecast
+        | selectattr(''datetime'', ''defined'') | list %}{% set ns = namespace(t=[])
+        %}{% for f in temps %}{% set dt = as_datetime(f.datetime) %}{% if dt >= now()
+        - timedelta(hours=1) and dt <= end %}{% set ns.t = ns.t + [f.temperature |
+        float(99)] %}{% endif %}{% endfor %}{{ ns.t | min if ns.t else 99 }}'
+      day_mean: '{% set end = now() + timedelta(hours=24) %}{% set ns = namespace(t=[])
+        %}{% for f in fc[''weather.weather_forecast_home''].forecast | selectattr(''datetime'',
+        ''defined'') %}{% set dt = as_datetime(f.datetime) %}{% if dt >= now() - timedelta(hours=1)
+        and dt <= end %}{% set ns.t = ns.t + [f.temperature | float(99)] %}{% endif
+        %}{% endfor %}{{ ((ns.t | sum) / (ns.t | length)) | round(1) if ns.t else
+        99 }}'
+  - alias: Store 24h forecast mean
+    if:
+    - condition: template
+      value_template: '{{ day_mean | float(99) < 99 }}'
+    then:
+    - action: input_number.set_value
+      target:
+        entity_id: input_number.lw_general_forecast_mean_24h
+      data:
+        value: '{{ day_mean | float }}'
+  - choose:
+    - conditions:
+      - condition: template
+        value_template: '{{ night_min | float(99) <= 2 }}'
+      sequence:
+      - if:
+        - condition: state
+          entity_id: input_boolean.lw_general_cold_night_mode
+          state: 'off'
+        then:
+        - alias: Notify household (cold_night_forecast)
+          action: script.notify_household
+          continue_on_error: true
+          data:
+            key: cold_night_forecast
+            title: "\U0001F319 Cold night ahead"
+            message: Forecast low {{ night_min }} °C. Heating pre-warms the house
+              14:00–21:00 and eases off 01:00–07:00 to keep the gas boiler off.
+            payload: {}
+      - action: input_boolean.turn_on
+        target:
+          entity_id: input_boolean.lw_general_cold_night_mode
+    default:
+    - action: input_boolean.turn_off
+      target:
+        entity_id: input_boolean.lw_general_cold_night_mode
+  mode: single
+- id: '1795160784808'
+  alias: LW-General-Gas Boiler Running Alert
+  description: Notifies Jose when the gas boiler supplies heat (Quatt boiler heat
+    power above 1 kW for 2 minutes), with outside temperature, setpoint and cold-night
+    mode, to check whether the cold-night pre-heat keeps it off. Max one notification
+    per hour (mode single + 1 h wait).
+  triggers:
+  - above: 1000
+    entity_id: sensor.lw_general_quatt_boiler_heat_power
+    for:
+      minutes: 2
+    trigger: numeric_state
+  conditions: []
+  actions:
+  - alias: Notify household (gas_boiler_running)
+    action: script.notify_household
+    continue_on_error: true
+    data:
+      key: gas_boiler_running
+      title: "\U0001F525 Gas boiler is running"
+      message: 'The boiler is helping the heat pumps ({{ states(''sensor.lw_general_quatt_boiler_heat_power'')
+        | float(0) | round(0) }} W). Outside {{ states(''sensor.lw_general_quatt_heat_pump_1_temperature_outside'')
+        | float(0) | round(1) }} °C, thermostat {{ state_attr(''climate.lw_general_honeywell_thermostat'',
+        ''temperature'') }}°, room {{ state_attr(''climate.lw_general_honeywell_thermostat'',
+        ''current_temperature'') }}°. Cold-night mode: {{ ''on'' if is_state(''input_boolean.lw_general_cold_night_mode'',
+        ''on'') else ''off'' }}.'
+      payload: {}
+  - delay:
+      hours: 1
+  max_exceeded: silent
+  mode: single
+- id: '1795531970109'
+  alias: LW-Laundry-Washer Needs Emptying Tracker
+  description: Turns input_boolean.lw_laundry_washer_needs_emptying on when WashData
+    reports the cycle ending (or finished without an ending phase), but only if the
+    washer door is closed at that moment. Turns it off when the washer door opens
+    or a new cycle starts, and clears the reminder notification on Jose and Meike
+    phones. Arming on 'ending' rather than 'finished' means a door opened during the
+    sometimes long ending→finished gap still counts as emptied.
+  triggers:
+  - entity_id: sensor.lw_laundry_washing_machine_state
+    id: finished
+    to: ending
+    trigger: state
+  - entity_id: sensor.lw_laundry_washing_machine_state
+    id: finished
+    not_from: ending
+    to: finished
+    trigger: state
+  - id: emptied
+    target:
+      entity_id: binary_sensor.lw_laundry_washing_machine_door
+    trigger: door.opened
+  - entity_id: sensor.lw_laundry_washing_machine_state
+    id: emptied
+    to: starting
+    trigger: state
+  conditions: []
+  actions:
+  - choose:
+    - conditions:
+      - condition: trigger
+        id: finished
+      - condition: door.is_closed
+        target:
+          entity_id: binary_sensor.lw_laundry_washing_machine_door
+      sequence:
+      - action: input_boolean.turn_on
+        target:
+          entity_id: input_boolean.lw_laundry_washer_needs_emptying
+    - conditions:
+      - condition: trigger
+        id: emptied
+      - condition: state
+        entity_id: input_boolean.lw_laundry_washer_needs_emptying
+        state: 'on'
+      sequence:
+      - action: input_boolean.turn_off
+        target:
+          entity_id: input_boolean.lw_laundry_washer_needs_emptying
+      - alias: Clear the reminder on every phone
+        action: script.notify_household
+        continue_on_error: true
+        data:
+          key: washer_needs_emptying
+          message: clear_notification
+          payload:
+            tag: washer-needs-emptying
+  mode: queued
+- id: '1795531970876'
+  alias: LW-Laundry-Washer Needs Emptying Reminder
+  description: 'While input_boolean.lw_laundry_washer_needs_emptying is on: notifies
+    as soon as a wash finishes, then reminds at 08:00, 10:30, 12:30, 15:30, 18:00
+    and 20:00 until the machine is emptied. Recipients follow the per-person Washer
+    Needs Emptying settings and quiet hours in script.notify_household. Each reminder
+    replaces the previous one; opening the washer door clears it.'
+  triggers:
+  - at:
+    - 08:00:00
+    - '10:30:00'
+    - '12:30:00'
+    - '15:30:00'
+    - '18:00:00'
+    - '20:00:00'
+    trigger: time
+  - entity_id: input_boolean.lw_laundry_washer_needs_emptying
+    from: 'off'
+    id: just_finished
+    to: 'on'
+    trigger: state
+  conditions:
+  - condition: state
+    entity_id: input_boolean.lw_laundry_washer_needs_emptying
+    state: 'on'
+  actions:
+  - alias: Notify household (washer_needs_emptying)
+    action: script.notify_household
+    continue_on_error: true
+    data:
+      key: washer_needs_emptying
+      title: "\U0001F9FA Washing machine needs emptying"
+      message: '{{ ''The wash just finished.'' if trigger.id == ''just_finished''
+        else ''The wash is done and the machine hasn\''t been emptied yet.'' }}'
+      payload:
+        group: laundry
+        tag: washer-needs-emptying
+  mode: single
+- id: '1795631079616'
+  alias: LW-Jose Office-Remote Buttons
+  description: 4-button Tuya remote in Jose's office. Click / double-click per button.
+  triggers:
+  - id: b1_click
+    options:
+      event_type:
+      - click
+    target:
+      entity_id: event.lw_jose_office_remote_button_1
+    trigger: event.received
+  - id: b1_double
+    options:
+      event_type:
+      - double_click
+    target:
+      entity_id: event.lw_jose_office_remote_button_1
+    trigger: event.received
+  - id: b2_click
+    options:
+      event_type:
+      - click
+    target:
+      entity_id: event.lw_jose_office_remote_button_2
+    trigger: event.received
+  - id: b2_double
+    options:
+      event_type:
+      - double_click
+    target:
+      entity_id: event.lw_jose_office_remote_button_2
+    trigger: event.received
+  - id: b3_click
+    options:
+      event_type:
+      - click
+    target:
+      entity_id: event.lw_jose_office_remote_button_3
+    trigger: event.received
+  - id: b3_double
+    options:
+      event_type:
+      - double_click
+    target:
+      entity_id: event.lw_jose_office_remote_button_3
+    trigger: event.received
+  - id: b4_click
+    options:
+      event_type:
+      - click
+    target:
+      entity_id: event.lw_jose_office_remote_button_4
+    trigger: event.received
+  - id: b4_double
+    options:
+      event_type:
+      - double_click
+    target:
+      entity_id: event.lw_jose_office_remote_button_4
+    trigger: event.received
+  conditions: []
+  actions:
+  - choose:
+    - alias: 'Button 1 click: spots toggle'
+      conditions:
+      - condition: trigger
+        id: b1_click
+      sequence:
+      - action: light.toggle
+        target:
+          entity_id: light.lw_jose_office_spots
+    - alias: 'Button 1 double: spots 45% warm'
+      conditions:
+      - condition: trigger
+        id: b1_double
+      sequence:
+      - action: light.turn_on
+        data:
+          brightness_pct: 45
+          color_temp_kelvin: 2700
+          transition: 1
+        target:
+          entity_id: light.lw_jose_office_spots
+    - alias: 'Button 2 click: standing lamp toggle'
+      conditions:
+      - condition: trigger
+        id: b2_click
+      sequence:
+      - action: light.toggle
+        target:
+          entity_id: light.lw_jose_office_standing_lamp
+    - alias: 'Button 2 double: desk lamp toggle'
+      conditions:
+      - condition: trigger
+        id: b2_double
+      sequence:
+      - action: light.toggle
+        target:
+          entity_id: light.lw_jose_office_desk_lamp
+    - alias: 'Button 3 click: TV lights toggle'
+      conditions:
+      - condition: trigger
+        id: b3_click
+      sequence:
+      - action: light.toggle
+        target:
+          entity_id: light.lw_jose_office_tv_lights
+    - alias: 'Button 3 double: World toggle'
+      conditions:
+      - condition: trigger
+        id: b3_double
+      sequence:
+      - action: light.toggle
+        target:
+          entity_id: light.lw_jose_office_world_socket_1
+    - alias: 'Button 4 click: all office lights off'
+      conditions:
+      - condition: trigger
+        id: b4_click
+      sequence:
+      - action: light.turn_off
+        target:
+          entity_id: light.lw_jose_office_alexa_group
+    - alias: 'Button 4 double: all office lights on'
+      conditions:
+      - condition: trigger
+        id: b4_double
+      sequence:
+      - action: light.turn_on
+        target:
+          entity_id: light.lw_jose_office_alexa_group
+  mode: queued
+- id: '1795800423782'
+  alias: LW-1st Hallway-Follow Night Lights ON/OFF
+  description: Turns the 1st hallway spots on when either hallway night light turns
+    on, and off once both night lights are off.
+  triggers:
+  - id: night_light_on
+    options:
+      behavior: first
+    target:
+      entity_id:
+      - light.lw_1st_hallway_night_light
+      - light.lw_1st_hallway_night_light_2
+    trigger: light.turned_on
+  - id: night_lights_off
+    options:
+      behavior: all
+    target:
+      entity_id:
+      - light.lw_1st_hallway_night_light
+      - light.lw_1st_hallway_night_light_2
+    trigger: light.turned_off
+  conditions: []
+  actions:
+  - choose:
+    - conditions:
+      - condition: trigger
+        id: night_light_on
+      - condition: time
+        after: 07:00:00
+        before: '23:00:00'
+      sequence:
+      - action: light.turn_on
+        target:
+          entity_id: light.lw_1st_hallway_hue_group
+    - conditions:
+      - condition: trigger
+        id: night_lights_off
+      sequence:
+      - action: light.turn_off
+        target:
+          entity_id: light.lw_1st_hallway_hue_group
+  mode: restart
+- id: '1795800605867'
+  alias: LW-Attic-Follow Night Light ON/OFF
+  description: Turns the attic spots on when the attic night light turns on, and off
+    when it turns off.
+  triggers:
+  - id: night_light_on
+    target:
+      entity_id: light.lw_attic_night_light
+    trigger: light.turned_on
+  - id: night_light_off
+    target:
+      entity_id: light.lw_attic_night_light
+    trigger: light.turned_off
+  conditions: []
+  actions:
+  - choose:
+    - conditions:
+      - condition: trigger
+        id: night_light_on
+      - condition: time
+        after: 07:00:00
+        before: '23:00:00'
+      sequence:
+      - action: light.turn_on
+        target:
+          entity_id: light.attic
+    - conditions:
+      - condition: trigger
+        id: night_light_off
+      sequence:
+      - action: light.turn_off
+        target:
+          entity_id: light.attic
+  mode: restart
+- id: '1795802307789'
+  alias: LW-BG Hallway-Morning Downstairs Lights
+  description: Turns on the downstairs light group the first time motion is detected
+    in the BG hallway each morning between 07:00 and 12:00. Runs once per day.
+  triggers:
+  - target:
+      entity_id: binary_sensor.lw_bg_hallway_motion_occupancy
+    trigger: occupancy.detected
+  conditions:
+  - after: 07:00:00
+    before: '12:00:00'
+    condition: time
+  - condition: template
+    note: 'Only the first detection of the morning: skip if this automation already
+      ran today after 07:00.'
+    value_template: '{{ this.attributes.last_triggered is none or this.attributes.last_triggered
+      < today_at(''07:00'') }}'
+  actions:
+  - action: light.turn_on
+    target:
+      entity_id: light.lw_downstairs_light_group
+  mode: single
+- id: '1795803096941'
+  alias: LW-BG Hallway-Entrance Light Always Warm White
+  description: Whenever the entrance ceiling light turns on or its colour temperature
+    changes (switch, Hue app, Alexa, scene restore after motion), set it back to warm
+    white (2700 K), keeping its brightness.
+  triggers:
+  - target:
+      entity_id: light.lw_bg_hallway_entrance_ceiling_light
+    trigger: light.turned_on
+  - attribute: color_temp_kelvin
+    entity_id: light.lw_bg_hallway_entrance_ceiling_light
+    trigger: state
+  conditions:
+  - condition: state
+    entity_id: light.lw_bg_hallway_entrance_ceiling_light
+    state: 'on'
+  - condition: not
+    conditions:
+    - above: 2600
+      attribute: color_temp_kelvin
+      below: 2800
+      condition: numeric_state
+      entity_id: light.lw_bg_hallway_entrance_ceiling_light
+    note: Skip when it's already warm white; the bulb reports ~2696 K for 2700 K,
+      so allow a small band to avoid loops.
+  actions:
+  - action: light.turn_on
+    data:
+      color_temp_kelvin: 2700
+    target:
+      entity_id: light.lw_bg_hallway_entrance_ceiling_light
+  mode: restart
+- id: '1795878750561'
+  alias: Sinterklaas Brick - Lightsaber Hit
+  description: Each magnet hit on one of the three brick contact sensors plays a laser
+    hit sound on the Sonos Move (as an announcement) and flashes the WiZ light in
+    that side's colour (sensor 2 blue, 3 green, 4 red). The light then shows the brick's
+    'damage' (yellow > orange > red). The 5th hit plays the explosion with a strobe
+    and resets the counter. The light stays off until the first hit, and turns off
+    again after the explosion or after 30 seconds without hits.
+  triggers:
+  - id: sensor_2
+    note: Magnet near sensor = closed = hit
+    target:
+      entity_id: binary_sensor.contact_sensor_2_door
+    trigger: door.closed
+  - id: sensor_3
+    target:
+      entity_id: binary_sensor.contact_sensor_3_door
+    trigger: door.closed
+  - id: sensor_4
+    target:
+      entity_id: binary_sensor.contact_sensor_4_door
+    trigger: door.closed
+  actions:
+  - action: counter.increment
+    target:
+      entity_id: counter.sinterklaas_brick_hits
+  - else:
+    - action: media_player.play_media
+      data:
+        announce: true
+        extra:
+          volume: 60
+        media_content_id: media-source://media_source/local/{{ hit_sound }}.mp3
+        media_content_type: music
+      target:
+        entity_id: media_player.lw_kitchen_sonos_move
+    - action: light.turn_on
+      data:
+        brightness: 255
+        rgb_color: '{{ flash_color }}'
+      note: Flash in the colour of the side that was hit
+      target:
+        entity_id: light.lw_boy_s_room_string_light
+      continue_on_error: true
+    - delay:
+        milliseconds: 500
+    - action: light.turn_on
+      data:
+        brightness: 200
+        rgb_color: '{{ {1: [255, 230, 120], 2: [255, 170, 0], 3: [255, 90, 0], 4:
+          [255, 0, 0]}.get(states(''counter.sinterklaas_brick_hits'') | int(0), [255,
+          0, 0]) }}'
+      note: 'Damage colour: 1 yellow, 2 amber, 3 orange, 4 red'
+      target:
+        entity_id: light.lw_boy_s_room_string_light
+      continue_on_error: true
+    if:
+    - above: 4
+      condition: numeric_state
+      entity_id: counter.sinterklaas_brick_hits
+    then:
+    - action: media_player.play_media
+      data:
+        announce: true
+        extra:
+          volume: 70
+        media_content_id: media-source://media_source/local/explosion.mp3
+        media_content_type: music
+      note: '5th hit: the brick explodes'
+      target:
+        entity_id: media_player.lw_kitchen_sonos_move
+    - note: Explosion strobe
+      repeat:
+        count: 8
+        sequence:
+        - action: light.turn_on
+          data:
+            brightness: 255
+            rgb_color:
+            - 255
+            - 255
+            - 255
+          target:
+            entity_id: light.lw_boy_s_room_string_light
+          continue_on_error: true
+        - delay:
+            milliseconds: 150
+        - action: light.turn_on
+          data:
+            brightness: 255
+            rgb_color:
+            - 255
+            - 40
+            - 0
+          target:
+            entity_id: light.lw_boy_s_room_string_light
+          continue_on_error: true
+        - delay:
+            milliseconds: 150
+    - action: light.turn_off
+      target:
+        entity_id: light.lw_boy_s_room_string_light
+      continue_on_error: true
+    - action: counter.reset
+      target:
+        entity_id: counter.sinterklaas_brick_hits
+  max: 10
+  mode: queued
+  variables:
+    flash_color: '{{ {''sensor_2'': [0, 80, 255], ''sensor_3'': [0, 255, 60], ''sensor_4'':
+      [255, 0, 40]}.get(trigger.id, [255, 255, 255]) }}'
+    hit_sound: '{{ {''sensor_2'': ''laser_hit_1'', ''sensor_3'': ''laser_hit_2'',
+      ''sensor_4'': ''laser_hit_3''}.get(trigger.id, ''laser_hit_1'') }}'
+- id: '1795878751323'
+  alias: Sinterklaas Brick - Reset Hits After 30s
+  description: If nobody hits the brick for 30 seconds, the hit counter goes back
+    to 0 and the WiZ light turns off, so the brick stays dark until the next first
+    hit.
+  triggers:
+  - entity_id: counter.sinterklaas_brick_hits
+    for:
+      seconds: 30
+    trigger: state
+  conditions:
+  - above: 0
+    condition: numeric_state
+    entity_id: counter.sinterklaas_brick_hits
+  actions:
+  - action: counter.reset
+    target:
+      entity_id: counter.sinterklaas_brick_hits
+  - action: light.turn_off
+    target:
+      entity_id: light.lw_boy_s_room_string_light
+    continue_on_error: true
+  mode: single
+- id: '1795891144993'
+  alias: LW-Garage-Switch Buttons
+  description: '4-button garage switch. Button 1 click: toggle the garage main lights
+    with motion still in control (turning off ignores motion for 60 s so walking out
+    doesn''t relight them). Button 2 click: 2-hour mode - lights on and motion ignored;
+    the 2h auto-off then turns them off and hands back to motion. Button 2 again while
+    in 2-hour mode: lights off and back to motion right away. Button 3 (garage door)
+    is in LW-Garage-Button 3 Garage Door. Button 4 and double-click/press unused.'
+  triggers:
+  - id: toggle_lights
+    options:
+      event_type:
+      - click
+    target:
+      entity_id: event.lw_garage_switch_button_1
+    trigger: event.received
+  - id: toggle_motion
+    options:
+      event_type:
+      - click
+    target:
+      entity_id: event.lw_garage_switch_button_2
+    trigger: event.received
+  conditions: []
+  actions:
+  - choose:
+    - conditions:
+      - condition: trigger
+        id: toggle_lights
+      sequence:
+      - else:
+        - action: input_boolean.turn_off
+          target:
+            entity_id: input_boolean.lw_garage_manual_mode
+          note: Button 1 always leaves motion in control (also cancels a pending 60
+            s grace).
+        - action: light.turn_on
+          target:
+            entity_id: light.lw_garage_main_lights
+        if:
+        - condition: state
+          entity_id: light.lw_garage_main_lights
+          state: 'on'
+        then:
+        - action: light.turn_off
+          target:
+            entity_id: light.lw_garage_main_lights
+        - action: input_boolean.turn_on
+          target:
+            entity_id: input_boolean.lw_garage_manual_mode
+          note: 60 s grace so motion does not relight while walking out; also ends
+            2-hour mode.
+        - delay:
+            seconds: 60
+        - action: input_boolean.turn_off
+          target:
+            entity_id: input_boolean.lw_garage_manual_mode
+    - conditions:
+      - condition: trigger
+        id: toggle_motion
+      sequence:
+      - if:
+        - condition: state
+          entity_id: input_boolean.lw_garage_manual_mode
+          state: 'on'
+        - condition: state
+          entity_id: light.lw_garage_main_lights
+          state: 'on'
+          note: Lights off + manual on = button 1 grace period, not 2-hour mode, so
+            start 2-hour mode instead of cancelling.
+        then:
+        - action: light.turn_off
+          target:
+            entity_id: light.lw_garage_main_lights
+        - action: input_boolean.turn_off
+          target:
+            entity_id: input_boolean.lw_garage_manual_mode
+        else:
+        - action: input_boolean.turn_on
+          target:
+            entity_id: input_boolean.lw_garage_manual_mode
+        - action: light.turn_on
+          target:
+            entity_id: light.lw_garage_main_lights
+        - alias: Notify household (garage_2h_mode)
+          action: script.notify_household
+          continue_on_error: true
+          data:
+            key: garage_2h_mode
+            title: "\U0001F697 Garage"
+            message: Motion in garage disabled for 2 hours
+            payload:
+              tag: garage-2h-mode
+  mode: restart
+- id: '1795891635401'
+  alias: LW-Garage-Button 3 Garage Door
+  description: '4-button garage switch, button 3 click: open the garage door if closed
+    or closing, otherwise close it. Kept separate from LW-Garage-Switch Buttons so
+    a door press doesn''t cancel the lights'' 60 s grace period.'
+  triggers:
+  - options:
+      event_type:
+      - click
+    target:
+      entity_id: event.lw_garage_switch_button_3
+    trigger: event.received
+  conditions: []
+  actions:
+  - else:
+    - action: cover.close_cover
+      target:
+        entity_id: cover.lw_garage_garage_door_door
+    if:
+    - condition: state
+      entity_id: cover.lw_garage_garage_door_door
+      state:
+      - closed
+      - closing
+    then:
+    - action: cover.open_cover
+      target:
+        entity_id: cover.lw_garage_garage_door_door
+  max_exceeded: silent
+  mode: single
+- id: '1795892411722'
+  alias: LW-Bio-Cinema Lights Follow Apple TV
+  description: Cinema Apple TV starts (or resumes) playing -> all cinema lights and
+    the basement hallway lights off. Paused for 3 s, stopped or ended -> cinema lights
+    on at 20%. The Remote Controller light is left out (it is a remote, not a room
+    light).
+  triggers:
+  - id: playing
+    target:
+      entity_id: media_player.lw_bio_apple_tv
+    trigger: media_player.started_playing
+  - id: stopped
+    note: 3 s so a quick pause/seek does not flash the lights.
+    options:
+      for:
+        seconds: 3
+    target:
+      entity_id: media_player.lw_bio_apple_tv
+    trigger: media_player.paused_playing
+  - id: stopped
+    target:
+      entity_id: media_player.lw_bio_apple_tv
+    trigger: media_player.stopped_playing
+  conditions: []
+  actions:
+  - choose:
+    - conditions:
+      - condition: trigger
+        id: playing
+      sequence:
+      - action: light.turn_off
+        target:
+          entity_id:
+          - light.lw_bio_ceiling_light
+          - light.lw_bio_wall_1
+          - light.lw_bio_wall_2
+          - light.lw_bio_ticket_light_box
+      - action: light.turn_off
+        target:
+          entity_id:
+          - light.lw_basement_hallway_1
+          - light.lw_basement_hallway_2
+        note: Basement hallway goes dark on play too; it is not turned back on at
+          stop.
+    - conditions:
+      - condition: trigger
+        id: stopped
+      sequence:
+      - action: light.turn_on
+        data:
+          brightness_pct: 20
+        target:
+          entity_id:
+          - light.lw_bio_ceiling_light
+          - light.lw_bio_wall_1
+          - light.lw_bio_wall_2
+          - light.lw_bio_ticket_light_box
+  mode: restart
+- id: '1795893135410'
+  alias: LW-Bio-Remote Buttons
+  description: 'Cinema 4-button remote (Tuya), single click: 1 = wall lights as a
+    pair, decided by the most recently switched lamp (last on -> both off, last off
+    -> both on); LW-Bio-Wall Lights Keep In Sync keeps them paired otherwise, 2 =
+    ceiling light toggle, 3 = ticket light box toggle, 4 = air filter socket toggle.
+    Double-click/press unused.'
+  triggers:
+  - id: wall
+    options:
+      event_type:
+      - click
+    target:
+      entity_id: event.lw_bio_remote_button_1
+    trigger: event.received
+  - id: ceiling
+    options:
+      event_type:
+      - click
+    target:
+      entity_id: event.lw_bio_remote_button_2
+    trigger: event.received
+  - id: light_box
+    options:
+      event_type:
+      - click
+    target:
+      entity_id: event.lw_bio_remote_button_3
+    trigger: event.received
+  - id: air_filter
+    options:
+      event_type:
+      - click
+    target:
+      entity_id: event.lw_bio_remote_button_4
+    trigger: event.received
+  conditions: []
+  actions:
+  - choose:
+    - conditions:
+      - condition: trigger
+        id: wall
+      sequence:
+      - else:
+        - action: light.turn_on
+          target:
+            entity_id:
+            - light.lw_bio_wall_1
+            - light.lw_bio_wall_2
+        if:
+        - condition: template
+          alias: Most recently switched wall light is on
+          value_template: '{{ (expand(''light.lw_bio_wall_1'', ''light.lw_bio_wall_2'')
+            | rejectattr(''state'', ''in'', [''unavailable'', ''unknown'']) | sort(attribute=''last_changed'')
+            | map(attribute=''state'') | list | last | default(''off'')) == ''on''
+            }}'
+        then:
+        - action: light.turn_off
+          target:
+            entity_id:
+            - light.lw_bio_wall_1
+            - light.lw_bio_wall_2
+    - conditions:
+      - condition: trigger
+        id: ceiling
+      sequence:
+      - action: light.toggle
+        target:
+          entity_id: light.lw_bio_ceiling_light
+    - conditions:
+      - condition: trigger
+        id: light_box
+      sequence:
+      - action: light.toggle
+        target:
+          entity_id: light.lw_bio_ticket_light_box
+    - conditions:
+      - condition: trigger
+        id: air_filter
+      sequence:
+      - action: switch.toggle
+        target:
+          entity_id: switch.lw_bio_air_filter_socket_1
+  max: 5
+  mode: queued
+- id: '1795893276519'
+  alias: LW-Bio-Wall Lights Keep In Sync
+  description: 'Cinema wall lights 1 and 2 work as a pair: whenever one is switched
+    on or off (remote, Hue wall switch, Apple TV automation, app, voice), the other
+    follows the last command. Changes coming back from unavailable are ignored so
+    a reconnect doesn''t flip the other lamp.'
+  triggers:
+  - entity_id: light.lw_bio_wall_1
+    id: wall_1_on
+    not_from:
+    - unavailable
+    - unknown
+    to: 'on'
+    trigger: state
+  - entity_id: light.lw_bio_wall_1
+    id: wall_1_off
+    not_from:
+    - unavailable
+    - unknown
+    to: 'off'
+    trigger: state
+  - entity_id: light.lw_bio_wall_2
+    id: wall_2_on
+    not_from:
+    - unavailable
+    - unknown
+    to: 'on'
+    trigger: state
+  - entity_id: light.lw_bio_wall_2
+    id: wall_2_off
+    not_from:
+    - unavailable
+    - unknown
+    to: 'off'
+    trigger: state
+  conditions: []
+  actions:
+  - choose:
+    - conditions:
+      - condition: trigger
+        id: wall_1_on
+      - condition: state
+        entity_id: light.lw_bio_wall_2
+        state: 'off'
+      sequence:
+      - action: light.turn_on
+        target:
+          entity_id: light.lw_bio_wall_2
+    - conditions:
+      - condition: trigger
+        id: wall_1_off
+      - condition: state
+        entity_id: light.lw_bio_wall_2
+        state: 'on'
+      sequence:
+      - action: light.turn_off
+        target:
+          entity_id: light.lw_bio_wall_2
+    - conditions:
+      - condition: trigger
+        id: wall_2_on
+      - condition: state
+        entity_id: light.lw_bio_wall_1
+        state: 'off'
+      sequence:
+      - action: light.turn_on
+        target:
+          entity_id: light.lw_bio_wall_1
+    - conditions:
+      - condition: trigger
+        id: wall_2_off
+      - condition: state
+        entity_id: light.lw_bio_wall_1
+        state: 'on'
+      sequence:
+      - action: light.turn_off
+        target:
+          entity_id: light.lw_bio_wall_1
+  max: 5
+  mode: queued
+- id: '1795894087228'
+  alias: LW-Bio-Air Filter Follow Apple TV
+  description: Cinema Apple TV turns on -> Bio air filter off (quiet while watching).
+    Apple TV turns off -> air filter on. Replaces LW-Bio-Air Filter Schedule (disabled).
+    Remote button 4 can still override.
+  triggers:
+  - id: tv_on
+    target:
+      entity_id: media_player.lw_bio_apple_tv
+    trigger: media_player.turned_on
+  - id: tv_off
+    target:
+      entity_id: media_player.lw_bio_apple_tv
+    trigger: media_player.turned_off
+  conditions: []
+  actions:
+  - choose:
+    - conditions:
+      - condition: trigger
+        id: tv_on
+      sequence:
+      - action: switch.turn_off
+        target:
+          entity_id: switch.lw_bio_air_filter_socket_1
+    - conditions:
+      - condition: trigger
+        id: tv_off
+      sequence:
+      - action: switch.turn_on
+        target:
+          entity_id: switch.lw_bio_air_filter_socket_1
+  mode: restart
+- id: '1795895070958'
+  alias: LW-Gym-Apple TV OFF When Empty
+  description: Nobody detected in the gym for 15 min (mmWave presence sensor) -> gym
+    Apple TV and gym LG TV off. Runs only if at least one of them is on. Sauna TV
+    is left alone.
+  triggers:
+  - options:
+      for:
+        minutes: 15
+    target:
+      entity_id: binary_sensor.lw_gym_human_presence_sensor_motion
+    trigger: occupancy.cleared
+  conditions:
+  - condition: or
+    conditions:
+    - condition: not
+      conditions:
+      - condition: state
+        entity_id: media_player.lw_gym_apple_tv_2
+        state:
+        - 'off'
+        - standby
+        - unavailable
+    - condition: state
+      entity_id: media_player.lw_gym_lg_tv
+      state: 'on'
+  actions:
+  - action: media_player.turn_off
+    continue_on_error: true
+    target:
+      entity_id: media_player.lw_gym_apple_tv_2
+  - action: media_player.turn_off
+    continue_on_error: true
+    note: Direct off for the LG; HDMI-CEC from the Apple TV is the backup.
+    target:
+      entity_id: media_player.lw_gym_lg_tv
+  mode: single
+- id: '1795933313501'
+  alias: LW-BG-Lights OFF After Sunrise
+  description: Ground floor (LW-BG) lights off 2 hours after sunrise, but never before
+    08:30. Kitchen and BG hallway are excluded and stay as they are. Covers dining,
+    living, WC, deck, driveway, garden and garden shed. Runs once a day.
+  triggers:
+  - event: sunrise
+    id: sunrise_plus_2h
+    offset: 02:00:00
+    trigger: sun
+  - at: 08:30:00
+    id: half_eight
+    trigger: time
+  conditions:
+  - after: 08:30:00
+    before: '14:00:00'
+    condition: time
+  - after: sunrise
+    after_offset: 02:00:00
+    condition: sun
+    note: Skips the 08:30 trigger on days when sunrise + 2 h is later.
+  actions:
+  - action: light.turn_off
+    continue_on_error: true
+    note: Every LW-BG area except kitchen and BG hallway. Living is targeted through
+      LW-Living-Group instead of the area so the Xmas tree is left alone. Turning
+      off lights that are already off is a no-op.
+    target:
+      area_id:
+      - dining_room
+      - wc
+      - deck
+      - driveway
+      - garden
+      - garden_shed
+      entity_id:
+      - light.lw_living_group
+  mode: single
+- id: '1795936855105'
+  alias: Gym LED strip – workout mood by time of day
+  description: Turns the gym LED strip on in a time-of-day colour when presence is
+    detected (cyan 06–12, red/magenta 12–18, deep purple 18–06), shifts colour at
+    period boundaries while occupied, and turns it off after 10 min without presence.
+  triggers:
+  - id: occupied
+    target:
+      entity_id: binary_sensor.lw_gym_human_presence_sensor_motion
+    trigger: occupancy.detected
+  - entity_id: binary_sensor.lw_gym_human_presence_sensor_motion
+    for:
+      minutes: 10
+    id: vacant
+    to: 'off'
+    trigger: state
+  - at: 06:00:00
+    id: period
+    trigger: time
+  - at: '12:00:00'
+    id: period
+    trigger: time
+  - at: '18:00:00'
+    id: period
+    trigger: time
+  conditions: []
+  actions:
+  - choose:
+    - conditions:
+      - condition: trigger
+        id: vacant
+      sequence:
+      - action: light.turn_off
+        data:
+          transition: 3
+        target:
+          entity_id: light.lw_gym_led_strip
+      - stop: Gym vacant - strip off
+    - conditions:
+      - condition: trigger
+        id: period
+      - condition: state
+        entity_id: binary_sensor.lw_gym_human_presence_sensor_motion
+        state: 'off'
+      sequence:
+      - stop: Gym not occupied – skip colour change
+  - choose:
+    - conditions:
+      - after: 06:00:00
+        before: '12:00:00'
+        condition: time
+      sequence:
+      - action: light.turn_on
+        data:
+          brightness_pct: 100
+          hs_color:
+          - 185
+          - 100
+          transition: 3
+        target:
+          entity_id: light.lw_gym_led_strip
+    - conditions:
+      - after: '12:00:00'
+        before: '18:00:00'
+        condition: time
+      sequence:
+      - action: light.turn_on
+        data:
+          brightness_pct: 100
+          hs_color:
+          - 340
+          - 100
+          transition: 3
+        target:
+          entity_id: light.lw_gym_led_strip
+    default:
+    - action: light.turn_on
+      data:
+        brightness_pct: 70
+        hs_color:
+        - 275
+        - 100
+        transition: 3
+      target:
+        entity_id: light.lw_gym_led_strip
+  mode: restart
+- id: '1796157109032'
+  alias: LW-Kitchen-Wall Panel Info Auto Off
+  description: Returns the wall panel to photos 10 minutes after the info view was
+    switched on manually.
+  triggers:
+  - entity_id: input_boolean.wall_panel_show_info
+    for:
+      minutes: 10
+    to: 'on'
+    trigger: state
+  actions:
+  - action: input_boolean.turn_off
+    target:
+      entity_id: input_boolean.wall_panel_show_info
+  mode: restart
+- id: '1796159638396'
+  alias: LW-Kitchen-Wall Panel Photos Override Auto Off
+  description: Ends the 'show photos' override on the wall panel 10 minutes after
+    it was switched on, so the morning info screen returns during its hours.
+  triggers:
+  - entity_id: input_boolean.wall_panel_show_photos
+    for:
+      minutes: 10
+    to: 'on'
+    trigger: state
+  actions:
+  - action: input_boolean.turn_off
+    target:
+      entity_id: input_boolean.wall_panel_show_photos
+  mode: restart
+- id: '1796160408003'
+  alias: LW-Kitchen-Wall Panel Night Brightness
+  description: Dims the kitchen wall tablet (SM-T580) to near-minimum brightness when
+    the night schedule starts. When it ends, sets a fixed daytime brightness (auto-brightness
+    off, so the screen no longer dims as the room gets darker) and keeps the screen
+    on. Uses Companion app commands; the app needs 'Modify system settings' permission
+    on the tablet.
+  triggers:
+  - entity_id: schedule.wall_panel_night
+    id: night
+    to: 'on'
+    trigger: state
+  - entity_id: schedule.wall_panel_night
+    id: day
+    to: 'off'
+    trigger: state
+  actions:
+  - choose:
+    - conditions:
+      - condition: trigger
+        id: night
+      sequence:
+      - action: notify.mobile_app_kitchen_wall
+        data:
+          data:
+            command: turn_off
+          message: command_auto_screen_brightness
+      - action: notify.mobile_app_kitchen_wall
+        data:
+          data:
+            command: 8
+          message: command_screen_brightness_level
+    - conditions:
+      - condition: trigger
+        id: day
+      sequence:
+      - action: notify.mobile_app_kitchen_wall
+        data:
+          message: command_auto_screen_brightness
+          data:
+            command: turn_off
+      - action: notify.mobile_app_kitchen_wall
+        data:
+          message: command_screen_brightness_level
+          data:
+            command: 200
+      - action: notify.mobile_app_kitchen_wall
+        data:
+          message: command_screen_on
+          data:
+            command: keep_screen_on
+  mode: queued
+- id: '1796249317830'
+  alias: Cloudflare alert to phone
+  description: Receives Cloudflare notification webhooks (e.g. tunnel down) and pushes
+    them to Jose's phone and a persistent notification.
+  triggers:
+  - allowed_methods:
+    - POST
+    local_only: false
+    trigger: webhook
+    webhook_id: cloudflare-alerts-sn-IkAgCCk-suJ41g4OGQcdo
+  actions:
+  - variables:
+      msg: '{{ (trigger.json.text if trigger.json is defined and trigger.json.text
+        is defined else ''Cloudflare sent an alert'') | string | truncate(400) }}'
+  - alias: Notify household (cloudflare_alert)
+    action: script.notify_household
+    continue_on_error: true
+    data:
+      key: cloudflare_alert
+      title: Cloudflare alert
+      message: '{{ msg }}'
+      payload:
+        priority: high
+        push:
+          interruption-level: time-sensitive
+        ttl: 0
+  - action: persistent_notification.create
+    data:
+      message: '{{ msg }}'
+      notification_id: cloudflare_alert
+      title: Cloudflare alert
+  mode: queued
+- id: '1796278912559'
+  alias: Notify - Integration failure
+  description: Push to Jose's phone when any integration fails to load (setup error/retry)
+    for 5 minutes. Watches sensor.failing_integrations.
+  triggers:
+  - entity_id: sensor.failing_integrations
+    for:
+      minutes: 5
+    not_to:
+    - none
+    - unavailable
+    - unknown
+    trigger: state
+  conditions: []
+  actions:
+  - alias: Notify household (integration_failure)
+    action: script.notify_household
+    continue_on_error: true
+    data:
+      key: integration_failure
+      title: ⚠️ Home Assistant integration down
+      message: 'Failing: {{ trigger.to_state.state }}'
+      payload:
+        clickAction: /config/integrations/dashboard
+        tag: ha_integration_failure
+        url: /config/integrations/dashboard
+  mode: single
+- id: '1796280924699'
+  alias: Wall Panel - Alexa timer shows on panel
+  description: When an Alexa timer starts on the kitchen or living-room Echo, switch
+    the Wall Panel to info mode; the clock there turns into the countdown. Two minutes
+    after the last timer is gone, info mode is switched off again (the schedules take
+    over).
+  triggers:
+  - entity_id:
+    - sensor.lw_kitchen_echo_dot_next_timer
+    - sensor.lw_living_echo_dot_next_timer
+    id: started
+    not_to:
+    - unavailable
+    - unknown
+    trigger: state
+  - entity_id:
+    - sensor.lw_kitchen_echo_dot_next_timer
+    - sensor.lw_living_echo_dot_next_timer
+    for:
+      minutes: 2
+    id: ended
+    to:
+    - unavailable
+    - unknown
+    trigger: state
+  conditions: []
+  actions:
+  - choose:
+    - conditions:
+      - condition: trigger
+        id: started
+      sequence:
+      - action: input_boolean.turn_off
+        target:
+          entity_id: input_boolean.wall_panel_show_photos
+      - action: input_boolean.turn_on
+        target:
+          entity_id: input_boolean.wall_panel_show_info
+    - conditions:
+      - condition: trigger
+        id: ended
+      - condition: state
+        entity_id:
+        - sensor.lw_kitchen_echo_dot_next_timer
+        - sensor.lw_living_echo_dot_next_timer
+        state:
+        - unavailable
+        - unknown
+      sequence:
+      - action: input_boolean.turn_off
+        target:
+          entity_id: input_boolean.wall_panel_show_info
+  mode: queued
+- id: '1796366951061'
+  alias: LW-General-Movie Ready (Radarr)
+  description: 'Radarr calls this webhook (Settings > Connect > Webhook, On Import)
+    when a film has been downloaded and imported. Sends a ''film is ready'' notification
+    with the poster and a ''Watch in cinema'' button (handled by LW-Bio-Movie Time
+    Button) through script.notify_household (key: movie_ready). Upgrades of films
+    you already have are ignored. Radarr''s Test button sends a test notification.'
+  triggers:
+  - allowed_methods:
+    - POST
+    local_only: true
+    trigger: webhook
+    webhook_id: radarr-movie-ready-k7Qv3Xn9Lm2Rt8Wz
+  conditions: []
+  actions:
+  - alias: Read the Radarr message
+    variables:
+      event: '{{ trigger.json.eventType | default('''') }}'
+      movie_name: '{{ trigger.json.movie.title | default(''A film'') }}{{ '' ('' ~
+        trigger.json.movie.year ~ '')'' if trigger.json.movie is defined and trigger.json.movie.year
+        is defined else '''' }}'
+      poster: '{% set imgs = trigger.json.movie.images | default([]) if trigger.json.movie
+        is defined else [] %}{% set p = imgs | selectattr(''coverType'', ''eq'', ''poster'')
+        | list %}{{ p[0].remoteUrl if p and p[0].remoteUrl is defined else '''' }}'
+      quality: '{{ trigger.json.movieFile.quality | default('''') if trigger.json.movieFile
+        is defined else '''' }}'
+      size_gb: '{{ ((trigger.json.movieFile.size | default(0) | float(0)) / 1073741824)
+        | round(1) if trigger.json.movieFile is defined else 0 }}'
+      upgrade: '{{ trigger.json.isUpgrade | default(false) }}'
+  - choose:
+    - conditions:
+      - alias: Radarr test button
+        condition: template
+        value_template: '{{ event == ''Test'' }}'
+      sequence:
+      - action: script.notify_household
+        continue_on_error: true
+        data:
+          key: movie_ready
+          message: Test from Radarr worked. You'll get a message like this when a
+            film is ready to watch.
+          payload:
+            tag: movie-ready-test
+          title: "\U0001F3AC Radarr is connected"
+    - conditions:
+      - alias: A new film was imported (not an upgrade)
+        condition: template
+        value_template: '{{ event == ''Download'' and not upgrade }}'
+      sequence:
+      - alias: Build the notification
+        variables:
+          note_payload: '{% set btn = [dict(action=''CINEMA_MOVIE_TIME'', title=''Watch
+            in cinema'')] %}{{ dict(tag=''movie-ready'', group=''movies'', image=poster,
+            actions=btn) if poster else dict(tag=''movie-ready'', group=''movies'',
+            actions=btn) }}'
+      - action: script.notify_household
+        continue_on_error: true
+        data:
+          key: movie_ready
+          message: '{{ quality }}{{ '' · '' ~ size_gb ~ '' GB'' if size_gb | float(0)
+            > 0 else '''' }}. Ready to watch in Plex.'
+          payload: '{{ note_payload }}'
+          title: "\U0001F3AC {{ movie_name }} is ready"
+  max: 10
+  mode: queued
+- id: '1796366951880'
+  alias: LW-Bio-Movie Time Button
+  description: 'The ''Watch in cinema'' button on the ''film is ready'' notification
+    (any phone) runs script.lw_bio_movie_time: Apple TV on, Plex open, cinema lights
+    20%.'
+  triggers:
+  - event_data:
+      action: CINEMA_MOVIE_TIME
+    event_type: mobile_app_notification_action
+    trigger: event
+  conditions: []
+  actions:
+  - action: script.turn_on
+    target:
+      entity_id: script.lw_bio_movie_time
+  mode: single
+- id: '1796367763168'
+  alias: LW-General-Downloads Queue Refresh
+  description: 'Every minute (and when the Radarr or Sonarr queue count changes) reads
+    both download queues (radarr.get_queue, sonarr.get_queue) and stores a compact
+    summary in input_text.radarr_download_queue: ''Name|percent|ETA|status;...'',
+    soonest first, films and episodes (''Series S01E02'') mixed. Used by the Downloads
+    section in the Mobile dashboard''s Media pop-up. Clears the text when both queues
+    are empty.'
+  triggers:
+  - minutes: /1
+    trigger: time_pattern
+  - entity_id:
+    - sensor.radarr_queue
+    - sensor.sonarr_queue
+    trigger: state
+  conditions: []
+  actions:
+  - else:
+    - if:
+      - condition: not
+        conditions:
+        - condition: state
+          entity_id: input_text.radarr_download_queue
+          state: ''
+      then:
+      - action: input_text.set_value
+        data:
+          value: ''
+        target:
+          entity_id: input_text.radarr_download_queue
+    if:
+    - condition: or
+      conditions:
+      - above: 0
+        condition: numeric_state
+        entity_id: sensor.radarr_queue
+      - above: 0
+        condition: numeric_state
+        entity_id: sensor.sonarr_queue
+    then:
+    - action: radarr.get_queue
+      continue_on_error: true
+      data:
+        entry_id: 01M8ZXPERZF268G05367M5JNJD
+        max_items: 10
+      response_variable: rq
+    - action: sonarr.get_queue
+      continue_on_error: true
+      data:
+        entry_id: 01M8ZY6W71GKAHNYDKERDGME7V
+      response_variable: sq
+    - alias: Build the summary
+      variables:
+        summary: '{% set ns = namespace(rows=[]) %}{% for m in (rq.movies.values()
+          if rq is defined and rq.movies is defined else []) %}{% set ns.rows = ns.rows
+          + [dict(name=m.title | default(''Film''), pct=m.progress | default(''0''),
+          tl=m.time_left | default(''''), ect=m.estimated_completion_time | default(''9999'')
+          | string, st=m.status | default(''''))] %}{% endfor %}{% for k, m in (sq.shows.items()
+          if sq is defined and sq.shows is defined else []) %}{% set sn = m.get(''series_title'')
+          or m.get(''series'') or m.get(''title'') or k %}{% set sn = sn if sn is
+          string else (sn.title if sn.title is defined else k) %}{% set se = m.get(''season_number'')
+          %}{% set ep = m.get(''episode_number'') %}{% set code = ('' S%02dE%02d''
+          | format(se | int(0), ep | int(0))) if se is not none and ep is not none
+          else '''' %}{% set ns.rows = ns.rows + [dict(name=sn ~ code, pct=m.get(''progress'',
+          ''0''), tl=m.get(''time_left'', ''''), ect=(m.get(''estimated_completion_time'')
+          or ''9999'') | string, st=m.get(''status'', ''''))] %}{% endfor %}{% set
+          out = namespace(l=[]) %}{% for r in ns.rows | sort(attribute=''ect'') %}{%
+          set t = r.tl | string %}{% set ns2 = namespace(d=0, t=t) %}{% if ''.'' in
+          t.split('':'')[0] %}{% set ns2.d = t.split(''.'')[0] | int(0) %}{% set ns2.t
+          = t.split(''.'', 1)[1] %}{% endif %}{% set p = ns2.t.split('':'') %}{% set
+          mins = ns2.d * 1440 + (p[0] | int(0)) * 60 + (p[1] | int(0)) if p | length
+          == 3 else -1 %}{% set eta = ''unknown'' if mins < 0 else (''under 1 min''
+          if mins < 1 else (mins ~ '' min'' if mins < 60 else ((mins // 60) ~ ''h
+          '' ~ (mins % 60) ~ ''m'' if mins < 1440 else (mins // 1440) ~ ''d '' ~ ((mins
+          % 1440) // 60) ~ ''h''))) %}{% set out.l = out.l + [(r.name | replace(''|'',
+          ''/'') | replace('';'', '','')) ~ ''|'' ~ (r.pct | string | replace(''%'',
+          '''') | float(0) | round(0) | int) ~ ''|'' ~ eta ~ ''|'' ~ r.st] %}{% endfor
+          %}{{ out.l | join('';'') | truncate(255, true, '''') }}'
+    - if:
+      - alias: Only write when it changed
+        condition: template
+        value_template: '{{ summary != states(''input_text.radarr_download_queue'')
+          }}'
+      then:
+      - action: input_text.set_value
+        data:
+          value: '{{ summary }}'
+        target:
+          entity_id: input_text.radarr_download_queue
+  max_exceeded: silent
+  mode: single
+- id: '1796367921531'
+  alias: LW-General-Downloads Watchdog
+  description: 'Alerts (key integration_failure, via script.notify_household) when
+    Transmission has been unreachable for 5 minutes (its sensors go unavailable while
+    the HA integration itself stays loaded, so the Integration failure alert misses
+    it) or when Radarr reports a health problem. Clears the alert when Transmission
+    is reachable again. Typical cause: gluetun restarted and Transmission lost its
+    shared network; restart the Transmission container.'
+  triggers:
+  - entity_id: sensor.general_transmission_status
+    for:
+      minutes: 5
+    id: transmission_down
+    to: unavailable
+    trigger: state
+  - entity_id: sensor.general_transmission_status
+    from: unavailable
+    id: transmission_up
+    trigger: state
+  - entity_id: binary_sensor.radarr_health
+    for:
+      minutes: 10
+    id: radarr_problem
+    to: 'on'
+    trigger: state
+  conditions: []
+  actions:
+  - choose:
+    - conditions:
+      - condition: trigger
+        id: transmission_down
+      sequence:
+      - action: script.notify_household
+        continue_on_error: true
+        data:
+          key: integration_failure
+          message: 'No contact with Transmission for 5 minutes, so downloads have
+            stopped. Usually the VPN container (gluetun) restarted and Transmission
+            lost its network: restart the Transmission container in Portainer.'
+          payload:
+            tag: transmission-down
+            url: https://portainer.salvadohome.com
+          title: ⬇️ Transmission is unreachable
+    - conditions:
+      - condition: trigger
+        id: transmission_up
+      sequence:
+      - action: script.notify_household
+        continue_on_error: true
+        data:
+          key: integration_failure
+          message: clear_notification
+          payload:
+            tag: transmission-down
+    - conditions:
+      - condition: trigger
+        id: radarr_problem
+      sequence:
+      - action: script.notify_household
+        continue_on_error: true
+        data:
+          key: integration_failure
+          message: Radarr's health check has failed for 10 minutes (indexer, download
+            client or disk). Check Radarr → System → Status.
+          payload:
+            tag: radarr-health
+          title: "\U0001F3AC Radarr reports a problem"
+  mode: queued
+- id: '1796398717765'
+  alias: LW-Kitchen-Wall Announcement Expired
+  description: When the announcement timer runs out, clears the announcement so the
+    wall tablet returns to its normal screen.
+  triggers:
+  - target:
+      entity_id: timer.wall_announcement
+    trigger: timer.finished
+  actions:
+  - action: input_text.set_value
+    data:
+      value: ''
+    target:
+      entity_id: input_text.wall_announcement
+  - action: input_text.set_value
+    data:
+      value: ''
+    target:
+      entity_id: input_text.wall_announcement_from
+  mode: single
+- id: '1796399429896'
+  alias: LW-Kitchen-Stijn Capoeira Announcement
+  description: Mondays at 17:45, on ISH school days only, announces 'Stijn, time for
+    Capoeira' on the kitchen wall tablet and all Echos. Skipped when the Family Wall
+    Calendar has any 'ISH:' event that day (holidays, study days, Whit/Easter Monday).
+  triggers:
+  - at: '17:45:00'
+    trigger: time
+  conditions:
+  - condition: time
+    weekday:
+    - mon
+  actions:
+  - action: calendar.get_events
+    data:
+      duration:
+        hours: 24
+      start_date_time: '{{ today_at(''00:00'') }}'
+    response_variable: cal
+    target:
+      entity_id: calendar.family_wall_calendar
+  - alias: Only on ISH school days
+    condition: template
+    value_template: '{{ cal[''calendar.family_wall_calendar''].events | selectattr(''summary'',
+      ''match'', ''ISH:'') | list | count == 0 }}'
+  - action: script.wall_announce
+    data:
+      message: Stijn, time for Capoeira
+      minutes: 15
+      read_aloud: true
+  mode: single
+- id: '1796399503272'
+  alias: LW-Kitchen-Stijn Fencing Announcement
+  description: Thursdays at 17:45, on ISH school days only, announces 'Stijn, time
+    for fencing' on the kitchen wall tablet and all Echos. Skipped when the Family
+    Wall Calendar has any 'ISH:' event that day (holidays, study days).
+  triggers:
+  - at: '17:45:00'
+    trigger: time
+  conditions:
+  - condition: time
+    weekday:
+    - thu
+  actions:
+  - action: calendar.get_events
+    data:
+      duration:
+        hours: 24
+      start_date_time: '{{ today_at(''00:00'') }}'
+    response_variable: cal
+    target:
+      entity_id: calendar.family_wall_calendar
+  - alias: Only on ISH school days
+    condition: template
+    value_template: '{{ cal[''calendar.family_wall_calendar''].events | selectattr(''summary'',
+      ''match'', ''ISH:'') | list | count == 0 }}'
+  - action: script.wall_announce
+    data:
+      message: Stijn, time for fencing
+      minutes: 15
+      read_aloud: true
+  mode: single
+- id: '1796399504111'
+  alias: LW-Kitchen-Wall Reminder Read Aloud
+  description: When a Family Wall Reminders calendar event starts (the full-screen
+    reminder on the kitchen tablet, e.g. Sebastian's school reminder), it is also
+    announced on all Echos.
+  triggers:
+  - entity_id: calendar.family_wall_reminders
+    event: start
+    offset: 0:0:0
+    trigger: calendar
+  actions:
+  - action: notify.send_message
+    continue_on_error: true
+    data:
+      message: '{{ trigger.calendar_event.summary }}'
+    target:
+      entity_id: notify.lw_general_alexa_everywhere_announce
+  mode: queued
+- id: '1796399663829'
+  alias: LW-General-Bin Day Announcement
+  description: At 08:00 on a GAD collection day, announces which bin (kliko) goes
+    out on the kitchen wall tablet (30 minutes) and on all Echos. Uses the Afvalbeheer
+    'Vandaag' sensor.
+  triggers:
+  - at: 08:00:00
+    trigger: time
+  conditions:
+  - condition: not
+    conditions:
+    - condition: state
+      entity_id: sensor.afvalbeheer_gad_vandaag
+      state:
+      - Geen
+      - unknown
+      - unavailable
+      - ''
+  actions:
+  - variables:
+      bins: '{% set names = {''gft'': ''the GFT bin'', ''papier'': ''the paper bin'',
+        ''pmd-restafval'': ''the rest and PMD bin'', ''restafval'': ''the rest bin'',
+        ''pmd'': ''the PMD bin''} %}{% set ns = namespace(out=[]) %}{% for t in states(''sensor.afvalbeheer_gad_vandaag'').split('','')
+        %}{% set k = t | trim | lower %}{% set ns.out = ns.out + [names.get(k, ''the
+        '' ~ (t | trim) ~ '' bin'')] %}{% endfor %}{{ ns.out | join('' and '') }}'
+  - action: script.wall_announce
+    data:
+      from: Kliko
+      message: Bin day! Put {{ bins }} out
+      minutes: 30
+      read_aloud: true
+  mode: single
+- id: '1796456295043'
+  alias: LW-Gym-Sauna Led Strip Follows Sauna
+  description: 'Migrated from the Tuya automations ''LW-Gym-Sauna Lights ON/OFF'':
+    when the sauna plug switches on or off, the sauna LED strip follows.'
+  triggers:
+  - entity_id: switch.lw_gym_sauna_socket_1
+    id: sauna_on
+    to: 'on'
+    trigger: state
+  - entity_id: switch.lw_gym_sauna_socket_1
+    id: sauna_off
+    to: 'off'
+    trigger: state
+  conditions: []
+  actions:
+  - choose:
+    - conditions:
+      - condition: trigger
+        id: sauna_on
+      sequence:
+      - action: light.turn_on
+        target:
+          entity_id: light.lw_sauna_led_strip
+    - conditions:
+      - condition: trigger
+        id: sauna_off
+      sequence:
+      - action: light.turn_off
+        target:
+          entity_id: light.lw_sauna_led_strip
+  mode: restart
+- id: '1796490168834'
+  alias: LW-Boy's Room-Lights Default Settings On Turn On
+  description: 'Whenever a boys'' room light turns on (wall switch, Alexa, app, dashboard),
+    it is set to its default: string light 2700K full brightness, LED strip 2200K
+    full brightness, floor lamp 2225K minimum brightness, Neon Strip 1 white at full
+    brightness. Settings captured 2026-12-05. Floor lamp default only applies before
+    18:00, so it does not override Aurora in the evening.'
+  triggers:
+  - id: string_light
+    target:
+      entity_id: light.lw_boy_s_room_string_light
+    trigger: light.turned_on
+  - id: led_strip
+    target:
+      entity_id: light.lw_boy_s_room_led_strip_10m
+    trigger: light.turned_on
+  - id: floor_lamp
+    target:
+      entity_id: light.lw_boy_s_room_floor_lamp
+    trigger: light.turned_on
+  - id: neon_strip_1
+    target:
+      entity_id: light.lw_boy_s_room_led_strip_2
+    trigger: light.turned_on
+  conditions: []
+  actions:
+  - choose:
+    - conditions:
+      - condition: trigger
+        id: string_light
+      sequence:
+      - action: light.turn_on
+        data:
+          brightness: 255
+          color_temp_kelvin: 2700
+        target:
+          entity_id: light.lw_boy_s_room_string_light
+    - conditions:
+      - condition: trigger
+        id: led_strip
+      sequence:
+      - action: light.turn_on
+        data:
+          brightness: 255
+          color_temp_kelvin: 2200
+        target:
+          entity_id: light.lw_boy_s_room_led_strip_10m
+    - conditions:
+      - condition: trigger
+        id: floor_lamp
+      - condition: time
+        before: '18:00:00'
+      sequence:
+      - action: light.turn_on
+        data:
+          brightness: 1
+          color_temp_kelvin: 2225
+        target:
+          entity_id: light.lw_boy_s_room_floor_lamp
+    - conditions:
+      - condition: trigger
+        id: neon_strip_1
+      sequence:
+      - action: light.turn_on
+        data:
+          white: 255
+        target:
+          entity_id: light.lw_boy_s_room_led_strip_2
+  mode: parallel
+- id: '1796492141743'
+  alias: LW-Boy's Room-Floor Lamp Aurora Schedule
+  description: 'Floor lamp Aurora (Smart Life Tap-to-Run scenes), driven by the other
+    boys'' room lights (string light, Neon Strip 1, LED strip). Before 18:00: when
+    the first of them turns on, Aurora off. At 18:00: Aurora on. After 18:00: when
+    the first of them turns on, Aurora on. Any time: when all of them are off, Aurora
+    off.'
+  triggers:
+  - id: lights_on
+    options:
+      behavior: first
+    target:
+      entity_id:
+      - light.lw_boy_s_room_string_light
+      - light.lw_boy_s_room_led_strip_2
+      - light.lw_boy_s_room_led_strip_10m
+    trigger: light.turned_on
+  - id: all_off
+    options:
+      behavior: all
+    target:
+      entity_id:
+      - light.lw_boy_s_room_string_light
+      - light.lw_boy_s_room_led_strip_2
+      - light.lw_boy_s_room_led_strip_10m
+    trigger: light.turned_off
+  - at: '18:00:00'
+    id: evening
+    trigger: time
+  conditions: []
+  actions:
+  - choose:
+    - conditions:
+      - condition: trigger
+        id: all_off
+      sequence:
+      - action: scene.turn_on
+        target:
+          entity_id: scene.lw_boys_aurora_off
+    - conditions:
+      - condition: trigger
+        id: lights_on
+      - before: '18:00:00'
+        condition: time
+      sequence:
+      - action: scene.turn_on
+        target:
+          entity_id: scene.lw_boys_aurora_off
+    - conditions:
+      - condition: or
+        conditions:
+        - condition: trigger
+          id: evening
+        - condition: and
+          conditions:
+          - condition: trigger
+            id: lights_on
+          - after: '18:00:00'
+            condition: time
+      sequence:
+      - action: scene.turn_on
+        target:
+          entity_id: scene.lw_boys_aurora_on
+  max: 3
+  mode: queued
+- id: '1796496853348'
+  alias: LW-Boy's Room-Scene Switch Button 2
+  description: 'Boys'' room scene switch, button 2. Single click: toggles all boys''
+    room lights (via LW-Boy''s Room-Alexa Group). Long press: turns off both night
+    lights (Night Light 1 and 2 sockets).'
+  triggers:
+  - id: click
+    options:
+      event_type:
+      - click
+    target:
+      entity_id: event.lw_boy_s_room_scene_switch_button_2
+    trigger: event.received
+  - id: long_press
+    options:
+      event_type:
+      - press
+    target:
+      entity_id: event.lw_boy_s_room_scene_switch_button_2
+    trigger: event.received
+  conditions: []
+  actions:
+  - choose:
+    - conditions:
+      - condition: trigger
+        id: click
+      sequence:
+      - action: light.toggle
+        target:
+          entity_id: light.lw_boy_s_room_alexa_group
+    - conditions:
+      - condition: trigger
+        id: long_press
+      sequence:
+      - action: switch.turn_off
+        continue_on_error: true
+        target:
+          entity_id:
+          - switch.lw_boy_s_room_night_light_1_socket
+          - switch.lw_boy_s_room_night_light_2_socket
+  mode: single
+- id: '1796497565207'
+  alias: LW-Living-Candles Auto Off After 4 Hours
+  description: 'Turns the living room candles (IR via universal remote) off once they
+    have been on for 4 hours. Note: the 4-hour clock restarts if Home Assistant restarts.'
+  triggers:
+  - options:
+      for: 04:00:00
+    target:
+      entity_id: switch.lw_living_candles
+    trigger: switch.turned_on
+  conditions: []
+  actions:
+  - action: switch.turn_off
+    target:
+      entity_id: switch.lw_living_candles
+  mode: single
+- id: '1796500663422'
+  alias: LW-Boy's Room-Night Light Switches
+  description: 'IKEA TRADFRI on/off switches (Matter) control the boys'' room night
+    light plugs: Night Light 1 Switch I/O -> Night Light 1 socket on/off; Night Light
+    2 Switch I/O -> Night Light 2 socket on/off.'
+  triggers:
+  - id: nl1_on
+    options:
+      event_type:
+      - initial_press
+    target:
+      entity_id: event.lw_boy_s_room_night_light_1_switch_on
+    trigger: event.received
+  - id: nl1_off
+    options:
+      event_type:
+      - initial_press
+    target:
+      entity_id: event.lw_boy_s_room_night_light_1_switch_off
+    trigger: event.received
+  - id: nl2_on
+    options:
+      event_type:
+      - initial_press
+    target:
+      entity_id: event.lw_boy_s_room_night_light_2_switch_on
+    trigger: event.received
+  - id: nl2_off
+    options:
+      event_type:
+      - initial_press
+    target:
+      entity_id: event.lw_boy_s_room_night_light_2_switch_off
+    trigger: event.received
+  conditions: []
+  actions:
+  - choose:
+    - conditions:
+      - condition: trigger
+        id: nl1_on
+      sequence:
+      - action: switch.turn_on
+        target:
+          entity_id: switch.lw_boy_s_room_night_light_1_socket
+    - conditions:
+      - condition: trigger
+        id: nl1_off
+      sequence:
+      - action: switch.turn_off
+        target:
+          entity_id: switch.lw_boy_s_room_night_light_1_socket
+    - conditions:
+      - condition: trigger
+        id: nl2_on
+      sequence:
+      - action: switch.turn_on
+        target:
+          entity_id: switch.lw_boy_s_room_night_light_2_socket
+    - conditions:
+      - condition: trigger
+        id: nl2_off
+      sequence:
+      - action: switch.turn_off
+        target:
+          entity_id: switch.lw_boy_s_room_night_light_2_socket
+  max: 5
+  mode: queued
+- id: '1796507450165'
+  alias: LW-Bathroom-Mirror Lights Switch
+  description: Hue dimmer switch at the sink (LW-Bathroom-Mirror Lights Switch) controls
+    both mirror lights. Button 1 (on) cycles low (20%) -> medium (60%) -> bright (100%)
+    -> low. Button 2/3 dim up/down in 10% steps (hold to keep dimming). Button 4 turns
+    both off. Hue app button actions are disabled; HA owns the logic. Replaces the
+    broken LW-Bathroom-Mirror Lights ON/OFF automations.
+  triggers:
+  - id: cycle
+    options:
+      event_type:
+      - short_release
+    target:
+      entity_id: event.lw_bathroom_mirror_lights_switch_button_1
+    trigger: event.received
+  - id: dim_up
+    options:
+      event_type:
+      - initial_press
+      - repeat
+    target:
+      entity_id: event.lw_bathroom_mirror_lights_switch_button_2
+    trigger: event.received
+  - id: dim_down
+    options:
+      event_type:
+      - initial_press
+      - repeat
+    target:
+      entity_id: event.lw_bathroom_mirror_lights_switch_button_3
+    trigger: event.received
+  - id: 'off'
+    options:
+      event_type:
+      - short_release
+    target:
+      entity_id: event.lw_bathroom_mirror_lights_switch_button_4
+    trigger: event.received
+  conditions: []
+  actions:
+  - choose:
+    - conditions:
+      - condition: trigger
+        id: cycle
+      sequence:
+      - choose:
+        - alias: Off -> low
+          conditions:
+          - condition: state
+            entity_id: light.lw_bathroom_mirror_1
+            state: 'off'
+          sequence:
+          - action: light.turn_on
+            data:
+              brightness_pct: 20
+            target:
+              entity_id:
+              - light.lw_bathroom_mirror_1
+              - light.lw_bathroom_mirror_2
+        - alias: Low -> medium
+          conditions:
+          - attribute: brightness
+            below: 102
+            condition: numeric_state
+            entity_id: light.lw_bathroom_mirror_1
+          sequence:
+          - action: light.turn_on
+            data:
+              brightness_pct: 60
+            target:
+              entity_id:
+              - light.lw_bathroom_mirror_1
+              - light.lw_bathroom_mirror_2
+        - alias: Medium -> bright
+          conditions:
+          - attribute: brightness
+            below: 204
+            condition: numeric_state
+            entity_id: light.lw_bathroom_mirror_1
+          sequence:
+          - action: light.turn_on
+            data:
+              brightness_pct: 100
+            target:
+              entity_id:
+              - light.lw_bathroom_mirror_1
+              - light.lw_bathroom_mirror_2
+        default:
+        - action: light.turn_on
+          alias: Bright -> low
+          data:
+            brightness_pct: 20
+          target:
+            entity_id:
+            - light.lw_bathroom_mirror_1
+            - light.lw_bathroom_mirror_2
+    - conditions:
+      - condition: trigger
+        id: dim_up
+      sequence:
+      - action: light.turn_on
+        data:
+          brightness_step_pct: 10
+          transition: 0.4
+        target:
+          entity_id:
+          - light.lw_bathroom_mirror_1
+          - light.lw_bathroom_mirror_2
+    - conditions:
+      - condition: trigger
+        id: dim_down
+      - condition: state
+        entity_id: light.lw_bathroom_mirror_1
+        state: 'on'
+      sequence:
+      - action: light.turn_on
+        data:
+          brightness_step_pct: -10
+          transition: 0.4
+        target:
+          entity_id:
+          - light.lw_bathroom_mirror_1
+          - light.lw_bathroom_mirror_2
+    - conditions:
+      - condition: trigger
+        id: 'off'
+      sequence:
+      - action: light.turn_off
+        target:
+          entity_id:
+          - light.lw_bathroom_mirror_1
+          - light.lw_bathroom_mirror_2
+  max: 10
+  mode: queued
+- id: '1796510509958'
+  alias: LW-Living-Chinese Lamp On Night Motion
+  description: 'At night, once the downstairs lights are off, motion at the bike shed
+    (Hue outdoor sensor), the front-door movement sensor or the front-door camera
+    (eufy doorbell) turns on the Chinese lamp in the living room. It goes off again
+    once the driveway lights are back to normal: all sensors clear for 2 minutes and
+    the LW-Driveway-Motion Light automation has finished putting the pedestals back
+    on Fire.'
+  triggers:
+  - target:
+      entity_id:
+      - binary_sensor.lw_driveway_bike_shed_sensor_motion
+      - binary_sensor.lw_bg_hallway_doorbell_motion_detected
+      - binary_sensor.lw_bg_hallway_doorbell_person_detected
+      - binary_sensor.lw_bg_hallway_motion_sensor_motion
+    trigger: motion.detected
+  conditions:
+  - condition: state
+    entity_id: sun.sun
+    state: below_horizon
+  - condition: or
+    conditions:
+    - condition: state
+      entity_id: light.lw_downstairs_light_group
+      note: Downstairs lights are off for the night.
+      state: 'off'
+    - condition: numeric_state
+      entity_id: automation.lw_living_chinese_lamp_on_night_motion
+      attribute: current
+      above: 0
+      note: 'Already running (the lamp we turned on makes the downstairs group ''on''):
+        let new motion restart the timer.'
+  actions:
+  - action: light.turn_on
+    target:
+      entity_id: light.lw_living_chinese_lamp
+  - delay:
+      minutes: 2
+  - continue_on_timeout: true
+    note: Wait until all motion has cleared.
+    timeout:
+      minutes: 10
+    wait_template: '{{ is_state(''binary_sensor.lw_driveway_bike_shed_sensor_motion'',
+      ''off'') and is_state(''binary_sensor.lw_bg_hallway_motion_sensor_motion'',
+      ''off'') and is_state(''binary_sensor.lw_bg_hallway_doorbell_motion_detected'',
+      ''off'') and is_state(''binary_sensor.lw_bg_hallway_doorbell_person_detected'',
+      ''off'') }}'
+  - continue_on_timeout: true
+    note: Wait until the driveway motion light has put the pedestals back to normal.
+    timeout:
+      minutes: 10
+    wait_template: '{{ state_attr(''automation.lw_driveway_doorbell_motion_light'',
+      ''current'') | int(0) == 0 }}'
+  - action: light.turn_off
+    target:
+      entity_id: light.lw_living_chinese_lamp
+  mode: restart
+- id: '1796550719601'
+  alias: LW-Driveway-Xmas Lights Schedule
+  description: 'Balcony Xmas lights over the driveway: on at sunset, off at 23:00;
+    on again at 06:30, off at sunrise. Morning on only if sunrise is still ahead.'
+  triggers:
+  - event: sunset
+    id: evening_on
+    trigger: sun
+  - at: '23:00:00'
+    id: evening_off
+    trigger: time
+  - at: 06:30:00
+    id: morning_on
+    trigger: time
+  - event: sunrise
+    id: morning_off
+    trigger: sun
+  conditions: []
+  actions:
+  - choose:
+    - conditions:
+      - condition: trigger
+        id:
+        - evening_on
+      sequence:
+      - action: light.turn_on
+        target:
+          entity_id: light.lw_driveway_xmas_lights
+    - conditions:
+      - condition: trigger
+        id: morning_on
+      - before: sunrise
+        condition: sun
+      sequence:
+      - action: light.turn_on
+        target:
+          entity_id: light.lw_driveway_xmas_lights
+    - conditions:
+      - condition: trigger
+        id:
+        - evening_off
+        - morning_off
+      sequence:
+      - action: light.turn_off
+        target:
+          entity_id: light.lw_driveway_xmas_lights
+  mode: queued
+- id: '1796662975682'
+  alias: LW-Kitchen-Sebastian Clayclub Pickup Announcement
+  description: Mondays at 16:20, on IPS school days only, announces 'Pick up Sebastian
+    from Clayclub' on the kitchen wall tablet and all Echos. Skipped when the Family
+    Wall Calendar has any 'IPS:' event that day (holidays, study days, Whit/Easter
+    Monday).
+  triggers:
+  - at: '16:20:00'
+    trigger: time
+    weekday:
+    - mon
+  conditions: []
+  actions:
+  - action: calendar.get_events
+    data:
+      duration:
+        hours: 24
+      start_date_time: '{{ today_at(''00:00'') }}'
+    response_variable: cal
+    target:
+      entity_id: calendar.family_wall_calendar
+  - alias: Only on IPS school days
+    condition: template
+    value_template: '{{ cal[''calendar.family_wall_calendar''].events | selectattr(''summary'',
+      ''match'', ''IPS:'') | list | count == 0 }}'
+  - action: script.wall_announce
+    data:
+      message: Pick up Sebastian from Clayclub
+      minutes: 15
+      read_aloud: true
+  mode: single
+- id: '1796939603755'
+  alias: LW-Living-Xmas Tree Bright White
+  description: Whenever the Xmas tree lights turn on (or come back online while on),
+    switch them to white mode at full brightness. A colour picked afterwards is kept
+    until the next time they are turned on.
+  triggers:
+  - entity_id: light.lw_living_xmas_tree
+    to: 'on'
+    trigger: state
+  conditions: []
+  actions:
+  - action: light.turn_on
+    data:
+      white: 255
+    target:
+      entity_id: light.lw_living_xmas_tree
+  mode: single
+- id: '1797237646561'
+  alias: LW-General-Xmas Lights ON/OFF
+  description: 'All Xmas lights (LW-General-Xmas Lights group: living room tree and
+    master bedroom light chain) on at 17:00 and off at 10:00 every day. Add new Xmas
+    lights to that group.'
+  triggers:
+  - at: '17:00:00'
+    id: 'on'
+    trigger: time
+  - at: '10:00:00'
+    id: 'off'
+    trigger: time
+  conditions: []
+  actions:
+  - choose:
+    - conditions:
+      - condition: trigger
+        id: 'on'
+      sequence:
+      - action: light.turn_on
+        target:
+          entity_id: light.lw_general_xmas_lights
+    - conditions:
+      - condition: trigger
+        id: 'off'
+      sequence:
+      - action: light.turn_off
+        target:
+          entity_id: light.lw_general_xmas_lights
+  mode: single
+- id: '1797800599794'
+  alias: Assist - Custom sentences (temperature, timers, alarms)
+  description: 'Local Assist sentences answered without the LLM: room/home temperature
+    from sensors and the Honeywell, an Assist timer (timer.assist_timer, notifies
+    the phone that set it), and Echo alarm/timer status. Runs before built-in intents
+    when the pipeline prefers local commands.'
+  triggers:
+  - command:
+    - (what is|what's) the temperature
+    - (what is|what's) the temperature {place}
+    - (what is|what's) the temp {place}
+    - temperature {place}
+    - how (warm|cold|hot) is it
+    - how (warm|cold|hot) is it {place}
+    - how (warm|cold|hot) is the {place}
+    id: temp
+    trigger: conversation
+  - command:
+    - set [a] timer (for|of) {duration}
+    - start [a] timer (for|of) {duration}
+    - set [a] {duration} timer
+    - start [a] {duration} timer
+    - timer (for|of) {duration}
+    id: timer_set
+    trigger: conversation
+  - command:
+    - (cancel|stop|delete|remove) [the|my] (timer|timers)
+    - (cancel|stop) all [the] timers
+    id: timer_cancel
+    trigger: conversation
+  - command:
+    - how (much time|long) is left [on the timer|on my timer]
+    - how long [is] left [on the timer|on my timer]
+    - time left [on the timer]
+    - how long until the timer (is done|ends|goes off)
+    - (what|which) timers are (running|set|on)
+    - (is there|are there) [a|any] (timer|timers) [running|set]
+    id: timer_status
+    trigger: conversation
+  - command:
+    - when is [my|the] next alarm
+    - what time is [my|the] [next] alarm
+    - (what|which) alarms are set
+    - (is there|do i have|have i got) [an|any] (alarm|alarms) [set]
+    id: alarm_status
+    trigger: conversation
+  - command:
+    - set [an|the|my] alarm
+    - set [an|the|my] alarm (for|at) {time}
+    - wake me [up] at {time}
+    id: alarm_set
+    trigger: conversation
+  conditions: []
+  actions:
+  - choose:
+    - alias: Temperature
+      conditions:
+      - condition: trigger
+        id: temp
+      sequence:
+      - variables:
+          speech: '{% set raw = (trigger.slots.place | default('''')) | lower | trim
+            %}{% set raw = raw | regex_replace(''[?.!,]'', '''') %}{% set p = raw
+            | regex_replace(''^((in|at|of|for|inside|the|my|our)\\s+)+'', '''') |
+            trim %}{% set inside = state_attr(''climate.lw_general_honeywell_thermostat'',
+            ''current_temperature'') %}{% set outside = states(''sensor.lw_general_honeywell_thermostat_outdoor_temperature'')
+            %}{% set home_words = ['''', ''home'', ''house'', ''inside'', ''indoors'',
+            ''hilversum'', ''here'', ''at home'', ''the house''] %}{% set out_words
+            = [''outside'', ''outdoors'', ''out'', ''garden'', ''outside temperature'']
+            %}{% set aliases = {''cinema'': ''bio'', ''movie room'': ''bio'', ''home
+            cinema'': ''bio'', ''bio'': ''bio'', ''office'': ''jose_office'', "jose''s
+            office": ''jose_office'', ''joses office'': ''jose_office'', ''jose office'':
+            ''jose_office'', ''study'': ''jose_office'', ''gym'': ''gym'', ''garage'':
+            ''garage'', ''basement'': ''basement_hallway'', ''basement hallway'':
+            ''basement_hallway'', ''hallway'': ''bg_hallway'', ''entrance'': ''bg_hallway'',
+            ''downstairs'': ''bg_hallway'', ''ground floor'': ''bg_hallway'', ''bedroom'':
+            ''master'', ''master bedroom'': ''master'', ''master'': ''master'', ''bike
+            shed'': ''driveway'', ''driveway'': ''driveway''} %}{% if p in home_words
+            %}It''s {{ inside }} degrees inside and {{ outside }} outside.{% elif
+            p in out_words %}It''s {{ outside }} degrees outside.{% elif ''ouddorp''
+            in p %}Ouddorp is at {{ states(''sensor.ou_living_room_thermostat_temperature'')
+            }} degrees inside.{% elif ''sauna'' in p %}The sauna is at {{ states(''sensor.lw_gym_sauna_sensor_temperature'')
+            }} degrees.{% else %}{% set ns = namespace(area='''') %}{% if p in aliases
+            %}{% set ns.area = aliases[p] %}{% else %}{% for a in areas() %}{% if
+            ns.area == '''' and ((area_name(a) | lower) == p or a == (p | replace(''
+            '', ''_'') | replace("''", ''''))) %}{% set ns.area = a %}{% endif %}{%
+            endfor %}{% endif %}{% if ns.area == '''' %}Sorry, I don''t know a room
+            called {{ p }}.{% else %}{% set sensors = area_entities(ns.area) | select(''match'',
+            ''sensor\\.'') | select(''is_state_attr'', ''device_class'', ''temperature'')
+            | select(''has_value'') | reject(''search'', ''quatt|unraid'') | list
+            %}{% if sensors | count == 0 %}There''s no temperature sensor in the {{
+            area_name(ns.area) }}.{% else %}{% set label = ''the cinema'' if ns.area
+            == ''bio'' else ''the '' ~ area_name(ns.area) %}It''s {{ states(sensors[0])
+            | float | round(1) }} degrees in {{ label }}.{% endif %}{% endif %}{%
+            endif %}'
+      - set_conversation_response: '{{ speech }}'
+    - alias: Start Assist timer
+      conditions:
+      - condition: trigger
+        id: timer_set
+      sequence:
+      - variables:
+          notify_target: '{% set d = trigger.device_id | default(none) %}{% set n
+            = (device_entities(d) | select(''match'', ''notify\\.'') | list) if d
+            else [] %}{{ n | first if n else '''' }}'
+          seconds: '{% set t = (trigger.slots.duration | default('''')) | lower |
+            replace(''-'', '' '') | regex_replace(''[?.!,]'', '''') %}{% set t = t
+            | replace(''half an hour'', ''30 minutes'') | replace(''a half hour'',
+            ''30 minutes'') | replace(''quarter of an hour'', ''15 minutes'') | replace(''a
+            quarter hour'', ''15 minutes'') %}{% set words = {''a'': 1, ''an'': 1,
+            ''one'': 1, ''two'': 2, ''three'': 3, ''four'': 4, ''five'': 5, ''six'':
+            6, ''seven'': 7, ''eight'': 8, ''nine'': 9, ''ten'': 10, ''eleven'': 11,
+            ''twelve'': 12, ''thirteen'': 13, ''fourteen'': 14, ''fifteen'': 15, ''sixteen'':
+            16, ''seventeen'': 17, ''eighteen'': 18, ''nineteen'': 19, ''twenty'':
+            20, ''thirty'': 30, ''forty'': 40, ''fifty'': 50, ''sixty'': 60, ''ninety'':
+            90} %}{% set ns = namespace(out=[]) %}{% for w in t.split() %}{% set ns.out
+            = ns.out + [(words[w] | string) if w in words else w] %}{% endfor %}{%
+            set t = ns.out | join('' '') | regex_replace(''\\b([2-9])0 ([1-9])\\b'',
+            ''\\1\\2'') %}{% set ns2 = namespace(s=0) %}{% for n, u in t | regex_findall(''(\\d+)\\s*(hour|hr|minute|min|second|sec)'')
+            %}{% set mult = 3600 if u in [''hour'', ''hr''] else (60 if u in [''minute'',
+            ''min''] else 1) %}{% set ns2.s = ns2.s + (n | int) * mult %}{% endfor
+            %}{{ ns2.s }}'
+      - variables:
+          label: '{% set s = seconds | int %}{% set h = s // 3600 %}{% set m = (s
+            % 3600) // 60 %}{% set sec = s % 60 %}{% set parts = [] %}{% if h %}{%
+            set parts = parts + [h ~ ('' hour'' if h == 1 else '' hours'')] %}{% endif
+            %}{% if m %}{% set parts = parts + [m ~ ('' minute'' if m == 1 else ''
+            minutes'')] %}{% endif %}{% if sec %}{% set parts = parts + [sec ~ (''
+            second'' if sec == 1 else '' seconds'')] %}{% endif %}{{ parts | join(''
+            and '') }}'
+      - if:
+        - condition: template
+          value_template: '{{ seconds | int == 0 }}'
+        then:
+        - set_conversation_response: Sorry, I didn't catch how long the timer should
+            be.
+        - stop: No duration recognised
+      - action: input_text.set_value
+        data:
+          value: '{{ notify_target }}'
+        target:
+          entity_id: input_text.assist_timer_notify_target
+      - action: timer.start
+        data:
+          duration: '{{ seconds | int }}'
+        target:
+          entity_id: timer.assist_timer
+      - set_conversation_response: Timer set for {{ label }}.
+    - alias: Cancel Assist timer
+      conditions:
+      - condition: trigger
+        id: timer_cancel
+      sequence:
+      - else:
+        - set_conversation_response: There's no timer running.
+        if:
+        - condition: state
+          entity_id: timer.assist_timer
+          state:
+          - active
+          - paused
+        then:
+        - action: timer.cancel
+          target:
+            entity_id: timer.assist_timer
+        - set_conversation_response: Timer cancelled.
+    - alias: Timer status (Assist + Echo)
+      conditions:
+      - condition: trigger
+        id: timer_status
+      sequence:
+      - set_conversation_response: '{% set ns = namespace(parts=[]) %}{% set t = states.timer.assist_timer
+          %}{% if t.state == ''active'' and t.attributes.finishes_at is defined %}{%
+          set r = ((as_datetime(t.attributes.finishes_at) - now()).total_seconds())
+          | int %}{% set ns.parts = ns.parts + [''Your timer has '' ~ ((r // 60) ~
+          '' minutes and '' if r >= 60 else '''') ~ (r % 60) ~ '' seconds left'']
+          %}{% elif t.state == ''paused'' %}{% set ns.parts = ns.parts + [''Your timer
+          is paused with '' ~ t.attributes.remaining ~ '' left''] %}{% endif %}{%
+          for s in states.sensor | selectattr(''entity_id'', ''search'', ''echo.*_next_timer$'')
+          %}{% set dt = as_datetime(s.state) %}{% if dt and dt > now() %}{% set mins
+          = ((dt - now()).total_seconds() / 60) | round(0) | int %}{% set ns.parts
+          = ns.parts + [''the '' ~ (area_name(s.entity_id) or ''Echo'') ~ '' Echo
+          timer ends in '' ~ mins ~ ('' minute'' if mins == 1 else '' minutes'')]
+          %}{% endif %}{% endfor %}{% if ns.parts %}{{ (ns.parts | join('', and ''))
+          | capitalize }}.{% else %}There are no timers running.{% endif %}'
+    - alias: Alarm status (Echos + Garmin)
+      conditions:
+      - condition: trigger
+        id: alarm_status
+      sequence:
+      - set_conversation_response: '{% set ns = namespace(items=[]) %}{% for s in
+          states.sensor | selectattr(''entity_id'', ''search'', ''(echo.*_next_alarm|jose_garmin_next_alarm)$'')
+          %}{% set dt = as_datetime(s.state) %}{% if dt and dt > now() %}{% set ns.items
+          = ns.items + [{''dt'': dt, ''where'': (''your Garmin'' if ''garmin'' in
+          s.entity_id else ''the '' ~ (area_name(s.entity_id) or ''Echo'') ~ '' Echo'')}]
+          %}{% endif %}{% endfor %}{% if ns.items %}{% set first = (ns.items | sort(attribute=''dt''))[0]
+          %}{% set d = as_local(first.dt) %}The next alarm is {{ ''today'' if d.date()
+          == now().date() else (''tomorrow'' if d.date() == (now() + timedelta(days=1)).date()
+          else d.strftime(''%A'')) }} at {{ d.strftime(''%H:%M'') }} on {{ first.where
+          }}{% if ns.items | count > 1 %}, and {{ ns.items | count - 1 }} more {{
+          ''alarm is'' if ns.items | count == 2 else ''alarms are'' }} set{% endif
+          %}.{% else %}There are no alarms set on the Echos or your Garmin.{% endif
+          %}'
+    - alias: Set alarm (not supported)
+      conditions:
+      - condition: trigger
+        id: alarm_set
+      sequence:
+      - set_conversation_response: I can't set alarms yet. Ask Alexa, or set it on
+          your phone. I can set a timer though.
+  mode: parallel
+- id: '1797800610903'
+  alias: Assist - Timer finished notification
+  description: When the Assist timer (set by voice) finishes, notify the phone that
+    set it; falls back to the kitchen tablet when the request came without a device.
+  triggers:
+  - event_data:
+      entity_id: timer.assist_timer
+    event_type: timer.finished
+    trigger: event
+  conditions: []
+  actions:
+  - variables:
+      target: '{% set t = states(''input_text.assist_timer_notify_target'') %}{{ t
+        if t.startswith(''notify.'') else ''notify.lw_kitchen_tablet'' }}'
+  - action: notify.send_message
+    continue_on_error: true
+    data:
+      message: Your timer is done.
+      title: Timer
+    target:
+      entity_id: '{{ target }}'
+  mode: queued

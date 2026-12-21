@@ -1,0 +1,240 @@
+{
+  "version": 1,
+  "minor_version": 1,
+  "key": "lovelace.wall_panel",
+  "data": {
+    "config": {
+      "kiosk_mode": {
+        "kiosk": true
+      },
+      "views": [
+        {
+          "max_columns": 3,
+          "path": "wall",
+          "sections": [
+            {
+              "cards": [
+                {
+                  "type": "custom:wall-alert-card",
+                  "calendar": "calendar.family_wall_reminders",
+                  "camera": "camera.album_slideshow_wall_panel",
+                  "fullscreen": true,
+                  "grid_options": {
+                    "columns": "full"
+                  }
+                }
+              ],
+              "column_span": 3,
+              "type": "grid",
+              "visibility": [
+                {
+                  "condition": "state",
+                  "entity": "binary_sensor.wall_panel_alert_showing",
+                  "state": "on"
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "column_span": 3,
+              "visibility": [
+                {
+                  "condition": "state",
+                  "entity": "binary_sensor.wall_panel_alert_showing",
+                  "state_not": "on"
+                },
+                {
+                  "condition": "state",
+                  "entity": "schedule.wall_panel_night",
+                  "state": "on"
+                },
+                {
+                  "condition": "state",
+                  "entity": "input_boolean.wall_panel_show_info",
+                  "state_not": "on"
+                },
+                {
+                  "condition": "state",
+                  "entity": "input_boolean.wall_panel_show_photos",
+                  "state_not": "on"
+                },
+                {
+                  "condition": "state",
+                  "entity": "timer.wall_announcement",
+                  "state_not": "active"
+                }
+              ],
+              "cards": [
+                {
+                  "type": "custom:wall-night-card",
+                  "info_entity": "input_boolean.wall_panel_show_info",
+                  "opacity": 0.32,
+                  "fullscreen": true,
+                  "grid_options": {
+                    "columns": "full"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "column_span": 3,
+              "visibility": [
+                {
+                  "condition": "state",
+                  "entity": "binary_sensor.wall_panel_alert_showing",
+                  "state_not": "on"
+                },
+                {
+                  "condition": "or",
+                  "conditions": [
+                    {
+                      "condition": "state",
+                      "entity": "timer.wall_announcement",
+                      "state": "active"
+                    },
+                    {
+                      "condition": "and",
+                      "conditions": [
+                        {
+                          "condition": "or",
+                          "conditions": [
+                            {
+                              "condition": "state",
+                              "entity": "schedule.wall_panel_info_time",
+                              "state": "on"
+                            },
+                            {
+                              "condition": "state",
+                              "entity": "input_boolean.wall_panel_show_info",
+                              "state": "on"
+                            }
+                          ]
+                        },
+                        {
+                          "condition": "state",
+                          "entity": "input_boolean.wall_panel_show_photos",
+                          "state_not": "on"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "cards": [
+                {
+                  "type": "custom:wall-morning-card",
+                  "calendars": [
+                    "calendar.family_wall_calendar",
+                    "calendar.family_wall_reminders",
+                    "calendar.afvalbeheer_gad"
+                  ],
+                  "weather": "weather.weather_forecast_home",
+                  "weather_name": "Hilversum",
+                  "camera": "camera.album_slideshow_wall_panel",
+                  "sun": "sun.sun",
+                  "max_events": 4,
+                  "dismiss_entity": "input_boolean.wall_panel_show_info",
+                  "fullscreen": true,
+                  "grid_options": {
+                    "columns": "full"
+                  },
+                  "today_only": true,
+                  "days": 2,
+                  "photos_entity": "input_boolean.wall_panel_show_photos",
+                  "next_button": "button.album_slideshow_wall_panel_next_slide",
+                  "sheet_days": 7,
+                  "timers": [
+                    {
+                      "entity": "sensor.lw_kitchen_echo_dot_next_timer",
+                      "name": "Kitchen"
+                    },
+                    {
+                      "entity": "sensor.lw_living_echo_dot_next_timer",
+                      "name": "Living"
+                    }
+                  ],
+                  "announce_entity": "input_text.wall_announcement",
+                  "announce_from_entity": "input_text.wall_announcement_from",
+                  "announce_timer": "timer.wall_announcement",
+                  "announce_clear": "script.wall_announce_clear"
+                }
+              ]
+            },
+            {
+              "cards": [
+                {
+                  "type": "custom:wall-photo-card",
+                  "camera": "camera.album_slideshow_wall_panel",
+                  "calendars": [
+                    "calendar.family_wall_calendar"
+                  ],
+                  "pill_calendars": [
+                    "calendar.family_wall_calendar"
+                  ],
+                  "left_button": "button.album_slideshow_wall_panel_previous_slide",
+                  "right_button": "button.album_slideshow_wall_panel_next_slide",
+                  "photos_entity": "input_boolean.wall_panel_show_photos",
+                  "info_entity": "input_boolean.wall_panel_show_info",
+                  "edge": 0.25,
+                  "fullscreen": true,
+                  "grid_options": {
+                    "columns": "full"
+                  },
+                  "show_clock": false
+                }
+              ],
+              "column_span": 3,
+              "type": "grid",
+              "visibility": [
+                {
+                  "condition": "state",
+                  "entity": "binary_sensor.wall_panel_alert_showing",
+                  "state_not": "on"
+                },
+                {
+                  "condition": "or",
+                  "conditions": [
+                    {
+                      "condition": "state",
+                      "entity": "input_boolean.wall_panel_show_photos",
+                      "state": "on"
+                    },
+                    {
+                      "condition": "and",
+                      "conditions": [
+                        {
+                          "condition": "state",
+                          "entity": "schedule.wall_panel_info_time",
+                          "state_not": "on"
+                        },
+                        {
+                          "condition": "state",
+                          "entity": "input_boolean.wall_panel_show_info",
+                          "state_not": "on"
+                        },
+                        {
+                          "condition": "state",
+                          "entity": "schedule.wall_panel_night",
+                          "state_not": "on"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "condition": "state",
+                  "entity": "timer.wall_announcement",
+                  "state_not": "active"
+                }
+              ]
+            }
+          ],
+          "theme": "ios-dark-mode-dark-blue",
+          "title": "Wall",
+          "type": "sections"
+        }
+      ]
+    }
+  }
+}

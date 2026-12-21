@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "minor_version": 2,
+  "key": "assist_pipeline.pipelines",
+  "data": {
+    "items": [
+      {
+        "conversation_engine": "conversation.home_assistant",
+        "conversation_language": "en",
+        "id": "01hb9kncmkmszayy67m7q9g90p",
+        "language": "en",
+        "name": "Home Assistant",
+        "stt_engine": null,
+        "stt_language": null,
+        "tts_engine": null,
+        "tts_language": null,
+        "tts_voice": null,
+        "wake_word_entity": null,
+        "wake_word_id": null,
+        "prefer_local_intents": false
+      },
+      {
+        "conversation_engine": "conversation.home_assistant",
+        "conversation_language": "en",
+        "id": "01hdksv7kygfs1ezmtra8nm89j",
+        "language": "en",
+        "name": "Home Assistant Link",
+        "stt_engine": "stt.home_assistant_cloud",
+        "stt_language": "en-AU",
+        "tts_engine": "tts.home_assistant_cloud",
+        "tts_language": "en-AU",
+        "tts_voice": "NatashaNeural",
+        "wake_word_entity": null,
+        "wake_word_id": null,
+        "prefer_local_intents": false
+      },
+      {
+        "conversation_engine": "conversation.general_qwen_qwen4_35b_a3b",
+        "conversation_language": "*",
+        "id": "01maag9a5j63a8xrjyy2fcr8mz",
+        "language": "en",
+        "name": "Local Voice (test)",
+        "stt_engine": "stt.faster_whisper",
+        "stt_language": "en",
+        "tts_engine": "tts.piper",
+        "tts_language": "en_GB",
+        "tts_voice": "en_GB-jenny_dioco-medium",
+        "wake_word_entity": null,
+        "wake_word_id": null,
+        "prefer_local_intents": true
+      }
+    ],
+    "preferred_item": "01hdksv7kygfs1ezmtra8nm89j"
+  }
+}

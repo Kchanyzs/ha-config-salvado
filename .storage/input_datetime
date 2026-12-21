@@ -1,0 +1,65 @@
+{
+  "version": 1,
+  "minor_version": 1,
+  "key": "input_datetime",
+  "data": {
+    "items": [
+      {
+        "id": "notify_jose_quiet_start",
+        "name": "Notify Jose - Quiet Start",
+        "icon": "mdi:weather-night",
+        "has_date": false,
+        "has_time": true
+      },
+      {
+        "id": "notify_jose_quiet_end",
+        "name": "Notify Jose - Quiet End",
+        "icon": "mdi:weather-sunny",
+        "has_date": false,
+        "has_time": true
+      },
+      {
+        "id": "notify_meike_quiet_start",
+        "name": "Notify Meike - Quiet Start",
+        "icon": "mdi:weather-night",
+        "has_date": false,
+        "has_time": true
+      },
+      {
+        "id": "notify_meike_quiet_end",
+        "name": "Notify Meike - Quiet End",
+        "icon": "mdi:weather-sunny",
+        "has_date": false,
+        "has_time": true
+      },
+      {
+        "id": "notify_ella_quiet_start",
+        "name": "Notify Ella - Quiet Start",
+        "icon": "mdi:weather-night",
+        "has_date": false,
+        "has_time": true
+      },
+      {
+        "id": "notify_ella_quiet_end",
+        "name": "Notify Ella - Quiet End",
+        "icon": "mdi:weather-sunny",
+        "has_date": false,
+        "has_time": true
+      },
+      {
+        "id": "notify_stijn_quiet_start",
+        "name": "Notify Stijn - Quiet Start",
+        "icon": "mdi:weather-night",
+        "has_date": false,
+        "has_time": true
+      },
+      {
+        "id": "notify_stijn_quiet_end",
+        "name": "Notify Stijn - Quiet End",
+        "icon": "mdi:weather-sunny",
+        "has_date": false,
+        "has_time": true
+      }
+    ]
+  }
+}

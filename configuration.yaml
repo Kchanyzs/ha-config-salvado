@@ -1,0 +1,68 @@
+# Loads default set of integrations. Do not remove.
+default_config:
+
+# Login: normal passwords for everyone, plus password-free access for the
+# Mac screensaver over Tailscale (only from 100.100.10.17, only as Jose ScreenSaver)
+homeassistant:
+  auth_providers:
+    - type: trusted_networks
+      trusted_networks:
+        - 100.100.10.17/32
+      trusted_users:
+        100.100.10.17/32: b67fd927d4bb48279bbbde4961d968ce
+      allow_bypass_login: true
+    - type: homeassistant
+
+# Load frontend themes from the themes folder
+frontend:
+  themes: !include_dir_merge_named themes
+
+automation: !include automations.yaml
+script: !include scripts.yaml
+scene: !include scenes.yaml
+
+#add phython scripts for HACS
+python_script:
+
+logger:
+  default: warning
+
+recorder:
+  purge_keep_days: 30
+
+#Graphite Dasboard
+#graphite:
+
+#IP of VM Server, for access through domain
+#http:
+#  use_x_forwarded_for: true
+#  trusted_proxies:
+#    - 192.168.2.200
+#    - 192.168.2.185
+#    - 100.88.162.108
+#    - 100.109.111.35
+    
+# Notifications configuration for REST (alexa notify.me)
+notify:
+  - name: notify_alexa
+    platform: rest
+    message_param_name: notification
+    resource: https://api.notifymyecho.com/v1/NotifyMe
+    data:
+      accessCode: !secret notify_me_accessCode
+      
+shell_command:
+  doorbell_cleanup: "find /media/doorbell -type f -name '*.jpg' -mtime +30 -delete; find /media/doorbell_recordings -type f -name '*.mp4' -mtime +7 -delete"
+
+command_line:
+  - binary_sensor:
+      name: "LW-General-Eufy Push Connection"
+      unique_id: lw_general_eufy_push_connection
+      device_class: connectivity
+      scan_interval: 300
+      command: >-
+        L=$(curl -s -m 20 -H "Authorization: Bearer $SUPERVISOR_TOKEN"
+        -H "Range: entries=:-2000:"
+        http://supervisor/addons/d46014bf_eufy_security_ws_fix/logs
+        | grep -E "Push notification connection (closed|successfully established)"
+        | tail -n 1); case "$L" in *closed*) echo OFF;; *) echo ON;; esac

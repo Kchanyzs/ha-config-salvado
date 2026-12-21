@@ -1,0 +1,1217 @@
+{
+  "version": 1,
+  "minor_version": 2,
+  "key": "input_select",
+  "data": {
+    "items": [
+      {
+        "id": "lw_security_camera_view",
+        "name": "LW-Security-Camera View",
+        "icon": "mdi:cctv",
+        "initial": "Doorbell",
+        "options": [
+          "Doorbell",
+          "Back garden",
+          "Driveway",
+          "Ground floor"
+        ]
+      },
+      {
+        "id": "notify_cloudflare_alert",
+        "name": "Jose - Cloudflare Alert",
+        "icon": "mdi:bell-cog",
+        "options": [
+          "Always",
+          "Only home",
+          "Only away",
+          "Only away NL",
+          "Only abroad",
+          "Never"
+        ]
+      },
+      {
+        "id": "notify_doorbell",
+        "name": "Jose - Doorbell",
+        "icon": "mdi:bell-cog",
+        "options": [
+          "Always",
+          "Only home",
+          "Only away",
+          "Only away NL",
+          "Only abroad",
+          "Never"
+        ]
+      },
+      {
+        "id": "notify_cinema_humidity",
+        "name": "Jose - Cinema Humidity",
+        "icon": "mdi:bell-cog",
+        "options": [
+          "Always",
+          "Only home",
+          "Only away",
+          "Only away NL",
+          "Only abroad",
+          "Never"
+        ]
+      },
+      {
+        "id": "notify_garage_2h_mode",
+        "name": "Jose - Garage 2h Mode",
+        "icon": "mdi:bell-cog",
+        "options": [
+          "Always",
+          "Only home",
+          "Only away",
+          "Only away NL",
+          "Only abroad",
+          "Never"
+        ]
+      },
+      {
+        "id": "notify_garage_door_left_open",
+        "name": "Jose - Garage Door Left Open",
+        "icon": "mdi:bell-cog",
+        "options": [
+          "Always",
+          "Only home",
+          "Only away",
+          "Only away NL",
+          "Only abroad",
+          "Never"
+        ]
+      },
+      {
+        "id": "notify_alarm_arming_check",
+        "name": "Jose - Alarm Arming Check",
+        "icon": "mdi:bell-cog",
+        "options": [
+          "Always",
+          "Only home",
+          "Only away",
+          "Only away NL",
+          "Only abroad",
+          "Never"
+        ]
+      },
+      {
+        "id": "notify_alarm_opened_while_armed",
+        "name": "Jose - Alarm Opened While Armed",
+        "icon": "mdi:bell-cog",
+        "options": [
+          "Always",
+          "Only home",
+          "Only away",
+          "Only away NL",
+          "Only abroad",
+          "Never"
+        ]
+      },
+      {
+        "id": "notify_alarm_triggered",
+        "name": "Jose - Alarm Triggered",
+        "icon": "mdi:bell-cog",
+        "options": [
+          "Always",
+          "Only home",
+          "Only away",
+          "Only away NL",
+          "Only abroad",
+          "Never"
+        ]
+      },
+      {
+        "id": "notify_cold_night_forecast",
+        "name": "Jose - Cold Night Forecast",
+        "icon": "mdi:bell-cog",
+        "options": [
+          "Always",
+          "Only home",
+          "Only away",
+          "Only away NL",
+          "Only abroad",
+          "Never"
+        ]
+      },
+      {
+        "id": "notify_eufy_watchdog",
+        "name": "Jose - Eufy Watchdog",
+        "icon": "mdi:bell-cog",
+        "options": [
+          "Always",
+          "Only home",
+          "Only away",
+          "Only away NL",
+          "Only abroad",
+          "Never"
+        ]
+      },
+      {
+        "id": "notify_gas_boiler_running",
+        "name": "Jose - Gas Boiler Running",
+        "icon": "mdi:bell-cog",
+        "options": [
+          "Always",
+          "Only home",
+          "Only away",
+          "Only away NL",
+          "Only abroad",
+          "Never"
+        ]
+      },
+      {
+        "id": "notify_heat_pump_health",
+        "name": "Jose - Heat Pump Health",
+        "icon": "mdi:bell-cog",
+        "options": [
+          "Always",
+          "Only home",
+          "Only away",
+          "Only away NL",
+          "Only abroad",
+          "Never"
+        ]
+      },
+      {
+        "id": "notify_low_battery_report",
+        "name": "Jose - Low Battery Report",
+        "icon": "mdi:bell-cog",
+        "options": [
+          "Always",
+          "Only home",
+          "Only away",
+          "Only away NL",
+          "Only abroad",
+          "Never"
+        ]
+      },
+      {
+        "id": "notify_torrent_added",
+        "name": "Jose - Torrent Added",
+        "icon": "mdi:bell-cog",
+        "options": [
+          "Always",
+          "Only home",
+          "Only away",
+          "Only away NL",
+          "Only abroad",
+          "Never"
+        ]
+      },
+      {
+        "id": "notify_torrent_completed",
+        "name": "Jose - Torrent Completed",
+        "icon": "mdi:bell-cog",
+        "options": [
+          "Always",
+          "Only home",
+          "Only away",
+          "Only away NL",
+          "Only abroad",
+          "Never"
+        ]
+      },
+      {
+        "id": "notify_server_health",
+        "name": "Jose - Server Health",
+        "icon": "mdi:bell-cog",
+        "options": [
+          "Always",
+          "Only home",
+          "Only away",
+          "Only away NL",
+          "Only abroad",
+          "Never"
+        ]
+      },
+      {
+        "id": "notify_weekly_heating_report",
+        "name": "Jose - Weekly Heating Report",
+        "icon": "mdi:bell-cog",
+        "options": [
+          "Always",
+          "Only home",
+          "Only away",
+          "Only away NL",
+          "Only abroad",
+          "Never"
+        ]
+      },
+      {
+        "id": "notify_dryer_finished",
+        "name": "Jose - Dryer Finished",
+        "icon": "mdi:bell-cog",
+        "options": [
+          "Always",
+          "Only home",
+          "Only away",
+          "Only away NL",
+          "Only abroad",
+          "Never"
+        ]
+      },
+      {
+        "id": "notify_washer_needs_emptying",
+        "name": "Jose - Washer Needs Emptying",
+        "icon": "mdi:bell-cog",
+        "options": [
+          "Always",
+          "Only home",
+          "Only away",
+          "Only away NL",
+          "Only abroad",
+          "Never"
+        ]
+      },
+      {
+        "id": "notify_washing_machine_off",
+        "name": "Jose - Washing Machine Off",
+        "icon": "mdi:bell-cog",
+        "options": [
+          "Always",
+          "Only home",
+          "Only away",
+          "Only away NL",
+          "Only abroad",
+          "Never"
+        ]
+      },
+      {
+        "id": "notify_washing_machine_on",
+        "name": "Jose - Washing Machine On",
+        "icon": "mdi:bell-cog",
+        "options": [
+          "Always",
+          "Only home",
+          "Only away",
+          "Only away NL",
+          "Only abroad",
+          "Never"
+        ]
+      },
+      {
+        "id": "notify_integration_failure",
+        "name": "Jose - Integration Failure",
+        "icon": "mdi:bell-cog",
+        "options": [
+          "Always",
+          "Only home",
+          "Only away",
+          "Only away NL",
+          "Only abroad",
+          "Never"
+        ]
+      },
+      {
+        "id": "notify_meike_cloudflare_alert",
+        "name": "Notify Meike - Cloudflare Alert",
+        "icon": "mdi:bell-cog",
+        "options": [
+          "Always",
+          "Only home",
+          "Only away",
+          "Only away NL",
+          "Only abroad",
+          "Never"
+        ]
+      },
+      {
+        "id": "notify_meike_doorbell",
+        "name": "Notify Meike - Doorbell",
+        "icon": "mdi:bell-cog",
+        "options": [
+          "Always",
+          "Only home",
+          "Only away",
+          "Only away NL",
+          "Only abroad",
+          "Never"
+        ]
+      },
+      {
+        "id": "notify_meike_cinema_humidity",
+        "name": "Notify Meike - Cinema Humidity",
+        "icon": "mdi:bell-cog",
+        "options": [
+          "Always",
+          "Only home",
+          "Only away",
+          "Only away NL",
+          "Only abroad",
+          "Never"
+        ]
+      },
+      {
+        "id": "notify_meike_garage_2h_mode",
+        "name": "Notify Meike - Garage 2h Mode",
+        "icon": "mdi:bell-cog",
+        "options": [
+          "Always",
+          "Only home",
+          "Only away",
+          "Only away NL",
+          "Only abroad",
+          "Never"
+        ]
+      },
+      {
+        "id": "notify_meike_garage_door_left_open",
+        "name": "Notify Meike - Garage Door Left Open",
+        "icon": "mdi:bell-cog",
+        "options": [
+          "Always",
+          "Only home",
+          "Only away",
+          "Only away NL",
+          "Only abroad",
+          "Never"
+        ]
+      },
+      {
+        "id": "notify_meike_alarm_arming_check",
+        "name": "Notify Meike - Alarm Arming Check",
+        "icon": "mdi:bell-cog",
+        "options": [
+          "Always",
+          "Only home",
+          "Only away",
+          "Only away NL",
+          "Only abroad",
+          "Never"
+        ]
+      },
+      {
+        "id": "notify_meike_alarm_opened_while_armed",
+        "name": "Notify Meike - Alarm Opened While Armed",
+        "icon": "mdi:bell-cog",
+        "options": [
+          "Always",
+          "Only home",
+          "Only away",
+          "Only away NL",
+          "Only abroad",
+          "Never"
+        ]
+      },
+      {
+        "id": "notify_meike_alarm_triggered",
+        "name": "Notify Meike - Alarm Triggered",
+        "icon": "mdi:bell-cog",
+        "options": [
+          "Always",
+          "Only home",
+          "Only away",
+          "Only away NL",
+          "Only abroad",
+          "Never"
+        ]
+      },
+      {
+        "id": "notify_meike_cold_night_forecast",
+        "name": "Notify Meike - Cold Night Forecast",
+        "icon": "mdi:bell-cog",
+        "options": [
+          "Always",
+          "Only home",
+          "Only away",
+          "Only away NL",
+          "Only abroad",
+          "Never"
+        ]
+      },
+      {
+        "id": "notify_meike_eufy_watchdog",
+        "name": "Notify Meike - Eufy Watchdog",
+        "icon": "mdi:bell-cog",
+        "options": [
+          "Always",
+          "Only home",
+          "Only away",
+          "Only away NL",
+          "Only abroad",
+          "Never"
+        ]
+      },
+      {
+        "id": "notify_meike_gas_boiler_running",
+        "name": "Notify Meike - Gas Boiler Running",
+        "icon": "mdi:bell-cog",
+        "options": [
+          "Always",
+          "Only home",
+          "Only away",
+          "Only away NL",
+          "Only abroad",
+          "Never"
+        ]
+      },
+      {
+        "id": "notify_meike_heat_pump_health",
+        "name": "Notify Meike - Heat Pump Health",
+        "icon": "mdi:bell-cog",
+        "options": [
+          "Always",
+          "Only home",
+          "Only away",
+          "Only away NL",
+          "Only abroad",
+          "Never"
+        ]
+      },
+      {
+        "id": "notify_meike_low_battery_report",
+        "name": "Notify Meike - Low Battery Report",
+        "icon": "mdi:bell-cog",
+        "options": [
+          "Always",
+          "Only home",
+          "Only away",
+          "Only away NL",
+          "Only abroad",
+          "Never"
+        ]
+      },
+      {
+        "id": "notify_meike_torrent_added",
+        "name": "Notify Meike - Torrent Added",
+        "icon": "mdi:bell-cog",
+        "options": [
+          "Always",
+          "Only home",
+          "Only away",
+          "Only away NL",
+          "Only abroad",
+          "Never"
+        ]
+      },
+      {
+        "id": "notify_meike_torrent_completed",
+        "name": "Notify Meike - Torrent Completed",
+        "icon": "mdi:bell-cog",
+        "options": [
+          "Always",
+          "Only home",
+          "Only away",
+          "Only away NL",
+          "Only abroad",
+          "Never"
+        ]
+      },
+      {
+        "id": "notify_meike_server_health",
+        "name": "Notify Meike - Server Health",
+        "icon": "mdi:bell-cog",
+        "options": [
+          "Always",
+          "Only home",
+          "Only away",
+          "Only away NL",
+          "Only abroad",
+          "Never"
+        ]
+      },
+      {
+        "id": "notify_meike_weekly_heating_report",
+        "name": "Notify Meike - Weekly Heating Report",
+        "icon": "mdi:bell-cog",
+        "options": [
+          "Always",
+          "Only home",
+          "Only away",
+          "Only away NL",
+          "Only abroad",
+          "Never"
+        ]
+      },
+      {
+        "id": "notify_meike_dryer_finished",
+        "name": "Notify Meike - Dryer Finished",
+        "icon": "mdi:bell-cog",
+        "options": [
+          "Always",
+          "Only home",
+          "Only away",
+          "Only away NL",
+          "Only abroad",
+          "Never"
+        ]
+      },
+      {
+        "id": "notify_meike_washer_needs_emptying",
+        "name": "Notify Meike - Washer Needs Emptying",
+        "icon": "mdi:bell-cog",
+        "options": [
+          "Always",
+          "Only home",
+          "Only away",
+          "Only away NL",
+          "Only abroad",
+          "Never"
+        ]
+      },
+      {
+        "id": "notify_meike_washing_machine_off",
+        "name": "Notify Meike - Washing Machine Off",
+        "icon": "mdi:bell-cog",
+        "options": [
+          "Always",
+          "Only home",
+          "Only away",
+          "Only away NL",
+          "Only abroad",
+          "Never"
+        ]
+      },
+      {
+        "id": "notify_meike_washing_machine_on",
+        "name": "Notify Meike - Washing Machine On",
+        "icon": "mdi:bell-cog",
+        "options": [
+          "Always",
+          "Only home",
+          "Only away",
+          "Only away NL",
+          "Only abroad",
+          "Never"
+        ]
+      },
+      {
+        "id": "notify_meike_integration_failure",
+        "name": "Notify Meike - Integration Failure",
+        "icon": "mdi:bell-cog",
+        "options": [
+          "Always",
+          "Only home",
+          "Only away",
+          "Only away NL",
+          "Only abroad",
+          "Never"
+        ]
+      },
+      {
+        "id": "notify_ella_cloudflare_alert",
+        "name": "Notify Ella - Cloudflare Alert",
+        "icon": "mdi:bell-cog",
+        "options": [
+          "Always",
+          "Only home",
+          "Only away",
+          "Only away NL",
+          "Only abroad",
+          "Never"
+        ]
+      },
+      {
+        "id": "notify_ella_doorbell",
+        "name": "Notify Ella - Doorbell",
+        "icon": "mdi:bell-cog",
+        "options": [
+          "Always",
+          "Only home",
+          "Only away",
+          "Only away NL",
+          "Only abroad",
+          "Never"
+        ]
+      },
+      {
+        "id": "notify_ella_cinema_humidity",
+        "name": "Notify Ella - Cinema Humidity",
+        "icon": "mdi:bell-cog",
+        "options": [
+          "Always",
+          "Only home",
+          "Only away",
+          "Only away NL",
+          "Only abroad",
+          "Never"
+        ]
+      },
+      {
+        "id": "notify_ella_garage_2h_mode",
+        "name": "Notify Ella - Garage 2h Mode",
+        "icon": "mdi:bell-cog",
+        "options": [
+          "Always",
+          "Only home",
+          "Only away",
+          "Only away NL",
+          "Only abroad",
+          "Never"
+        ]
+      },
+      {
+        "id": "notify_ella_garage_door_left_open",
+        "name": "Notify Ella - Garage Door Left Open",
+        "icon": "mdi:bell-cog",
+        "options": [
+          "Always",
+          "Only home",
+          "Only away",
+          "Only away NL",
+          "Only abroad",
+          "Never"
+        ]
+      },
+      {
+        "id": "notify_ella_alarm_arming_check",
+        "name": "Notify Ella - Alarm Arming Check",
+        "icon": "mdi:bell-cog",
+        "options": [
+          "Always",
+          "Only home",
+          "Only away",
+          "Only away NL",
+          "Only abroad",
+          "Never"
+        ]
+      },
+      {
+        "id": "notify_ella_alarm_opened_while_armed",
+        "name": "Notify Ella - Alarm Opened While Armed",
+        "icon": "mdi:bell-cog",
+        "options": [
+          "Always",
+          "Only home",
+          "Only away",
+          "Only away NL",
+          "Only abroad",
+          "Never"
+        ]
+      },
+      {
+        "id": "notify_ella_alarm_triggered",
+        "name": "Notify Ella - Alarm Triggered",
+        "icon": "mdi:bell-cog",
+        "options": [
+          "Always",
+          "Only home",
+          "Only away",
+          "Only away NL",
+          "Only abroad",
+          "Never"
+        ]
+      },
+      {
+        "id": "notify_ella_cold_night_forecast",
+        "name": "Notify Ella - Cold Night Forecast",
+        "icon": "mdi:bell-cog",
+        "options": [
+          "Always",
+          "Only home",
+          "Only away",
+          "Only away NL",
+          "Only abroad",
+          "Never"
+        ]
+      },
+      {
+        "id": "notify_ella_eufy_watchdog",
+        "name": "Notify Ella - Eufy Watchdog",
+        "icon": "mdi:bell-cog",
+        "options": [
+          "Always",
+          "Only home",
+          "Only away",
+          "Only away NL",
+          "Only abroad",
+          "Never"
+        ]
+      },
+      {
+        "id": "notify_ella_gas_boiler_running",
+        "name": "Notify Ella - Gas Boiler Running",
+        "icon": "mdi:bell-cog",
+        "options": [
+          "Always",
+          "Only home",
+          "Only away",
+          "Only away NL",
+          "Only abroad",
+          "Never"
+        ]
+      },
+      {
+        "id": "notify_ella_heat_pump_health",
+        "name": "Notify Ella - Heat Pump Health",
+        "icon": "mdi:bell-cog",
+        "options": [
+          "Always",
+          "Only home",
+          "Only away",
+          "Only away NL",
+          "Only abroad",
+          "Never"
+        ]
+      },
+      {
+        "id": "notify_ella_low_battery_report",
+        "name": "Notify Ella - Low Battery Report",
+        "icon": "mdi:bell-cog",
+        "options": [
+          "Always",
+          "Only home",
+          "Only away",
+          "Only away NL",
+          "Only abroad",
+          "Never"
+        ]
+      },
+      {
+        "id": "notify_ella_torrent_added",
+        "name": "Notify Ella - Torrent Added",
+        "icon": "mdi:bell-cog",
+        "options": [
+          "Always",
+          "Only home",
+          "Only away",
+          "Only away NL",
+          "Only abroad",
+          "Never"
+        ]
+      },
+      {
+        "id": "notify_ella_torrent_completed",
+        "name": "Notify Ella - Torrent Completed",
+        "icon": "mdi:bell-cog",
+        "options": [
+          "Always",
+          "Only home",
+          "Only away",
+          "Only away NL",
+          "Only abroad",
+          "Never"
+        ]
+      },
+      {
+        "id": "notify_ella_server_health",
+        "name": "Notify Ella - Server Health",
+        "icon": "mdi:bell-cog",
+        "options": [
+          "Always",
+          "Only home",
+          "Only away",
+          "Only away NL",
+          "Only abroad",
+          "Never"
+        ]
+      },
+      {
+        "id": "notify_ella_weekly_heating_report",
+        "name": "Notify Ella - Weekly Heating Report",
+        "icon": "mdi:bell-cog",
+        "options": [
+          "Always",
+          "Only home",
+          "Only away",
+          "Only away NL",
+          "Only abroad",
+          "Never"
+        ]
+      },
+      {
+        "id": "notify_ella_dryer_finished",
+        "name": "Notify Ella - Dryer Finished",
+        "icon": "mdi:bell-cog",
+        "options": [
+          "Always",
+          "Only home",
+          "Only away",
+          "Only away NL",
+          "Only abroad",
+          "Never"
+        ]
+      },
+      {
+        "id": "notify_ella_washer_needs_emptying",
+        "name": "Notify Ella - Washer Needs Emptying",
+        "icon": "mdi:bell-cog",
+        "options": [
+          "Always",
+          "Only home",
+          "Only away",
+          "Only away NL",
+          "Only abroad",
+          "Never"
+        ]
+      },
+      {
+        "id": "notify_ella_washing_machine_off",
+        "name": "Notify Ella - Washing Machine Off",
+        "icon": "mdi:bell-cog",
+        "options": [
+          "Always",
+          "Only home",
+          "Only away",
+          "Only away NL",
+          "Only abroad",
+          "Never"
+        ]
+      },
+      {
+        "id": "notify_ella_washing_machine_on",
+        "name": "Notify Ella - Washing Machine On",
+        "icon": "mdi:bell-cog",
+        "options": [
+          "Always",
+          "Only home",
+          "Only away",
+          "Only away NL",
+          "Only abroad",
+          "Never"
+        ]
+      },
+      {
+        "id": "notify_ella_integration_failure",
+        "name": "Notify Ella - Integration Failure",
+        "icon": "mdi:bell-cog",
+        "options": [
+          "Always",
+          "Only home",
+          "Only away",
+          "Only away NL",
+          "Only abroad",
+          "Never"
+        ]
+      },
+      {
+        "id": "notify_jose_movie_ready",
+        "name": "Notify Jose - Movie Ready",
+        "icon": "mdi:bell-cog",
+        "options": [
+          "Always",
+          "Only home",
+          "Only away",
+          "Only away NL",
+          "Only abroad",
+          "Never"
+        ]
+      },
+      {
+        "id": "notify_meike_movie_ready",
+        "name": "Notify Meike - Movie Ready",
+        "icon": "mdi:bell-cog",
+        "options": [
+          "Always",
+          "Only home",
+          "Only away",
+          "Only away NL",
+          "Only abroad",
+          "Never"
+        ]
+      },
+      {
+        "id": "notify_ella_movie_ready",
+        "name": "Notify Ella - Movie Ready",
+        "icon": "mdi:bell-cog",
+        "options": [
+          "Always",
+          "Only home",
+          "Only away",
+          "Only away NL",
+          "Only abroad",
+          "Never"
+        ]
+      },
+      {
+        "id": "notify_stijn_doorbell",
+        "name": "Notify Stijn - Doorbell",
+        "icon": "mdi:bell-cog",
+        "options": [
+          "Always",
+          "Only home",
+          "Only away",
+          "Only away NL",
+          "Only abroad",
+          "Never"
+        ]
+      },
+      {
+        "id": "notify_stijn_alarm_triggered",
+        "name": "Notify Stijn - Alarm Triggered",
+        "icon": "mdi:bell-cog",
+        "options": [
+          "Always",
+          "Only home",
+          "Only away",
+          "Only away NL",
+          "Only abroad",
+          "Never"
+        ]
+      },
+      {
+        "id": "notify_stijn_alarm_opened_while_armed",
+        "name": "Notify Stijn - Alarm Opened While Armed",
+        "icon": "mdi:bell-cog",
+        "options": [
+          "Always",
+          "Only home",
+          "Only away",
+          "Only away NL",
+          "Only abroad",
+          "Never"
+        ]
+      },
+      {
+        "id": "notify_stijn_alarm_arming_check",
+        "name": "Notify Stijn - Alarm Arming Check",
+        "icon": "mdi:bell-cog",
+        "options": [
+          "Always",
+          "Only home",
+          "Only away",
+          "Only away NL",
+          "Only abroad",
+          "Never"
+        ]
+      },
+      {
+        "id": "notify_stijn_garage_door_left_open",
+        "name": "Notify Stijn - Garage Door Left Open",
+        "icon": "mdi:bell-cog",
+        "options": [
+          "Always",
+          "Only home",
+          "Only away",
+          "Only away NL",
+          "Only abroad",
+          "Never"
+        ]
+      },
+      {
+        "id": "notify_stijn_garage_2h_mode",
+        "name": "Notify Stijn - Garage 2h Mode",
+        "icon": "mdi:bell-cog",
+        "options": [
+          "Always",
+          "Only home",
+          "Only away",
+          "Only away NL",
+          "Only abroad",
+          "Never"
+        ]
+      },
+      {
+        "id": "notify_stijn_eufy_watchdog",
+        "name": "Notify Stijn - Eufy Watchdog",
+        "icon": "mdi:bell-cog",
+        "options": [
+          "Always",
+          "Only home",
+          "Only away",
+          "Only away NL",
+          "Only abroad",
+          "Never"
+        ]
+      },
+      {
+        "id": "notify_stijn_washer_needs_emptying",
+        "name": "Notify Stijn - Washer Needs Emptying",
+        "icon": "mdi:bell-cog",
+        "options": [
+          "Always",
+          "Only home",
+          "Only away",
+          "Only away NL",
+          "Only abroad",
+          "Never"
+        ]
+      },
+      {
+        "id": "notify_stijn_washing_machine_on",
+        "name": "Notify Stijn - Washing Machine On",
+        "icon": "mdi:bell-cog",
+        "options": [
+          "Always",
+          "Only home",
+          "Only away",
+          "Only away NL",
+          "Only abroad",
+          "Never"
+        ]
+      },
+      {
+        "id": "notify_stijn_washing_machine_off",
+        "name": "Notify Stijn - Washing Machine Off",
+        "icon": "mdi:bell-cog",
+        "options": [
+          "Always",
+          "Only home",
+          "Only away",
+          "Only away NL",
+          "Only abroad",
+          "Never"
+        ]
+      },
+      {
+        "id": "notify_stijn_dryer_finished",
+        "name": "Notify Stijn - Dryer Finished",
+        "icon": "mdi:bell-cog",
+        "options": [
+          "Always",
+          "Only home",
+          "Only away",
+          "Only away NL",
+          "Only abroad",
+          "Never"
+        ]
+      },
+      {
+        "id": "notify_stijn_cold_night_forecast",
+        "name": "Notify Stijn - Cold Night Forecast",
+        "icon": "mdi:bell-cog",
+        "options": [
+          "Always",
+          "Only home",
+          "Only away",
+          "Only away NL",
+          "Only abroad",
+          "Never"
+        ]
+      },
+      {
+        "id": "notify_stijn_gas_boiler_running",
+        "name": "Notify Stijn - Gas Boiler Running",
+        "icon": "mdi:bell-cog",
+        "options": [
+          "Always",
+          "Only home",
+          "Only away",
+          "Only away NL",
+          "Only abroad",
+          "Never"
+        ]
+      },
+      {
+        "id": "notify_stijn_heat_pump_health",
+        "name": "Notify Stijn - Heat Pump Health",
+        "icon": "mdi:bell-cog",
+        "options": [
+          "Always",
+          "Only home",
+          "Only away",
+          "Only away NL",
+          "Only abroad",
+          "Never"
+        ]
+      },
+      {
+        "id": "notify_stijn_weekly_heating_report",
+        "name": "Notify Stijn - Weekly Heating Report",
+        "icon": "mdi:bell-cog",
+        "options": [
+          "Always",
+          "Only home",
+          "Only away",
+          "Only away NL",
+          "Only abroad",
+          "Never"
+        ]
+      },
+      {
+        "id": "notify_stijn_cinema_humidity",
+        "name": "Notify Stijn - Cinema Humidity",
+        "icon": "mdi:bell-cog",
+        "options": [
+          "Always",
+          "Only home",
+          "Only away",
+          "Only away NL",
+          "Only abroad",
+          "Never"
+        ]
+      },
+      {
+        "id": "notify_stijn_low_battery_report",
+        "name": "Notify Stijn - Low Battery Report",
+        "icon": "mdi:bell-cog",
+        "options": [
+          "Always",
+          "Only home",
+          "Only away",
+          "Only away NL",
+          "Only abroad",
+          "Never"
+        ]
+      },
+      {
+        "id": "notify_stijn_movie_ready",
+        "name": "Notify Stijn - Movie Ready",
+        "icon": "mdi:bell-cog",
+        "options": [
+          "Always",
+          "Only home",
+          "Only away",
+          "Only away NL",
+          "Only abroad",
+          "Never"
+        ]
+      },
+      {
+        "id": "notify_stijn_integration_failure",
+        "name": "Notify Stijn - Integration Failure",
+        "icon": "mdi:bell-cog",
+        "options": [
+          "Always",
+          "Only home",
+          "Only away",
+          "Only away NL",
+          "Only abroad",
+          "Never"
+        ]
+      },
+      {
+        "id": "notify_stijn_server_health",
+        "name": "Notify Stijn - Server Health",
+        "icon": "mdi:bell-cog",
+        "options": [
+          "Always",
+          "Only home",
+          "Only away",
+          "Only away NL",
+          "Only abroad",
+          "Never"
+        ]
+      },
+      {
+        "id": "notify_stijn_cloudflare_alert",
+        "name": "Notify Stijn - Cloudflare Alert",
+        "icon": "mdi:bell-cog",
+        "options": [
+          "Always",
+          "Only home",
+          "Only away",
+          "Only away NL",
+          "Only abroad",
+          "Never"
+        ]
+      },
+      {
+        "id": "notify_stijn_torrent_added",
+        "name": "Notify Stijn - Torrent Added",
+        "icon": "mdi:bell-cog",
+        "options": [
+          "Always",
+          "Only home",
+          "Only away",
+          "Only away NL",
+          "Only abroad",
+          "Never"
+        ]
+      },
+      {
+        "id": "notify_stijn_torrent_completed",
+        "name": "Notify Stijn - Torrent Completed",
+        "icon": "mdi:bell-cog",
+        "options": [
+          "Always",
+          "Only home",
+          "Only away",
+          "Only away NL",
+          "Only abroad",
+          "Never"
+        ]
+      }
+    ]
+  }
+}

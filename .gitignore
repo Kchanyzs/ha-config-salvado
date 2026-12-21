@@ -1,0 +1,61 @@
+# --- Secrets and credentials: never commit ---
+secrets.yaml
+.ssh/
+*.pem
+*.key
+.cloud/
+ip_bans.yaml
+# --- Runtime, databases, logs, caches ---
+*.db
+*.db-shm
+*.db-wal
+*.log
+*.log.*
+home-assistant.log*
+.ha_run.lock
+.cache/
+.ha_mcp/
+deps/
+tts/
+backups/
+image/
+*.jpg
+*.png
+__pycache__/
+go2rtc-*/
+nest/
+# --- Third-party code installed by the Marketplace (reinstallable) ---
+custom_components/
+www/community/
+# --- ESPHome build output and its secrets ---
+esphome/.esphome/
+esphome/secrets.yaml
+# --- Zigbee2MQTT state and keys ---
+zigbee2mqtt/coordinator_backup.json
+zigbee2mqtt/database.db*
+zigbee2mqtt/state.json
+zigbee2mqtt/configuration.yaml
+# --- .storage: ignore all, then allow only files without credentials ---
+.storage/*
+!.storage/lovelace*
+!.storage/core.entity_registry
+!.storage/core.device_registry
+!.storage/core.area_registry
+!.storage/core.floor_registry
+!.storage/core.label_registry
+!.storage/core.category_registry
+!.storage/input_*
+!.storage/timer
+!.storage/counter
+!.storage/schedule
+!.storage/zone
+!.storage/energy
+!.storage/assist_pipeline.pipelines
+!.storage/homeassistant.exposed_entities
+# --- Own git repo / binaries / Zigbee keys ---
+esphome/
+go2rtc-*
+zigbee2mqtt/
+go2rtc.yaml
+www/gym
+www/Ouddorp Living

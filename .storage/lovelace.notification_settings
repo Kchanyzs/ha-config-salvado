@@ -1,0 +1,2363 @@
+{
+  "version": 1,
+  "minor_version": 1,
+  "key": "lovelace.notification_settings",
+  "data": {
+    "config": {
+      "views": [
+        {
+          "title": "Jose",
+          "path": "jose",
+          "icon": "mdi:account",
+          "type": "sections",
+          "max_columns": 2,
+          "sections": [
+            {
+              "type": "grid",
+              "column_span": 2,
+              "cards": [
+                {
+                  "type": "heading",
+                  "heading": "Jose's notifications",
+                  "heading_style": "title",
+                  "icon": "mdi:bell-cog",
+                  "badges": [
+                    {
+                      "type": "button",
+                      "icon": "mdi:bell-ring",
+                      "text": "All on",
+                      "tap_action": {
+                        "action": "perform-action",
+                        "perform_action": "input_select.select_option",
+                        "target": {
+                          "entity_id": [
+                            "input_select.notify_jose_doorbell",
+                            "input_select.notify_jose_alarm_triggered",
+                            "input_select.notify_jose_alarm_opened_while_armed",
+                            "input_select.notify_jose_alarm_arming_check",
+                            "input_select.notify_jose_garage_door_left_open",
+                            "input_select.notify_jose_garage_2h_mode",
+                            "input_select.notify_jose_eufy_watchdog",
+                            "input_select.notify_jose_washer_needs_emptying",
+                            "input_select.notify_jose_washing_machine_on",
+                            "input_select.notify_jose_washing_machine_off",
+                            "input_select.notify_jose_dryer_finished",
+                            "input_select.notify_jose_cold_night_forecast",
+                            "input_select.notify_jose_gas_boiler_running",
+                            "input_select.notify_jose_heat_pump_health",
+                            "input_select.notify_jose_weekly_heating_report",
+                            "input_select.notify_jose_cinema_humidity",
+                            "input_select.notify_jose_low_battery_report",
+                            "input_select.notify_jose_integration_failure",
+                            "input_select.notify_jose_server_health",
+                            "input_select.notify_jose_cloudflare_alert",
+                            "input_select.notify_jose_torrent_added",
+                            "input_select.notify_jose_torrent_completed"
+                          ]
+                        },
+                        "data": {
+                          "option": "Always"
+                        },
+                        "confirmation": {
+                          "text": "Set all of Jose's notifications to Always?"
+                        }
+                      }
+                    },
+                    {
+                      "type": "button",
+                      "icon": "mdi:bell-off",
+                      "text": "Mute all",
+                      "tap_action": {
+                        "action": "perform-action",
+                        "perform_action": "input_select.select_option",
+                        "target": {
+                          "entity_id": [
+                            "input_select.notify_jose_doorbell",
+                            "input_select.notify_jose_alarm_triggered",
+                            "input_select.notify_jose_alarm_opened_while_armed",
+                            "input_select.notify_jose_alarm_arming_check",
+                            "input_select.notify_jose_garage_door_left_open",
+                            "input_select.notify_jose_garage_2h_mode",
+                            "input_select.notify_jose_eufy_watchdog",
+                            "input_select.notify_jose_washer_needs_emptying",
+                            "input_select.notify_jose_washing_machine_on",
+                            "input_select.notify_jose_washing_machine_off",
+                            "input_select.notify_jose_dryer_finished",
+                            "input_select.notify_jose_cold_night_forecast",
+                            "input_select.notify_jose_gas_boiler_running",
+                            "input_select.notify_jose_heat_pump_health",
+                            "input_select.notify_jose_weekly_heating_report",
+                            "input_select.notify_jose_cinema_humidity",
+                            "input_select.notify_jose_low_battery_report",
+                            "input_select.notify_jose_integration_failure",
+                            "input_select.notify_jose_server_health",
+                            "input_select.notify_jose_cloudflare_alert",
+                            "input_select.notify_jose_torrent_added",
+                            "input_select.notify_jose_torrent_completed"
+                          ]
+                        },
+                        "data": {
+                          "option": "Never"
+                        },
+                        "confirmation": {
+                          "text": "Set all of Jose's notifications to Never?"
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "tile",
+                  "entity": "person.jose",
+                  "name": "Jose",
+                  "grid_options": {
+                    "columns": 6
+                  }
+                },
+                {
+                  "type": "tile",
+                  "entity": "sensor.jose_location_context",
+                  "name": "Counts as",
+                  "icon": "mdi:map-marker-radius",
+                  "grid_options": {
+                    "columns": 6
+                  }
+                },
+                {
+                  "type": "markdown",
+                  "text_only": true,
+                  "content": "Per notification: **Always**, **Only home**, **Only away** (anywhere outside the house), **Only away NL**, **Only abroad** or **Never**. During quiet hours only security alerts come through. A possible break-in always reaches at least one adult."
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "heading",
+                  "heading": "Quiet hours",
+                  "heading_style": "subtitle",
+                  "icon": "mdi:sleep"
+                },
+                {
+                  "type": "tile",
+                  "entity": "input_boolean.notify_jose_quiet_hours",
+                  "name": "Quiet hours",
+                  "icon": "mdi:sleep",
+                  "features": [
+                    {
+                      "type": "toggle"
+                    }
+                  ],
+                  "features_position": "inline",
+                  "grid_options": {
+                    "columns": 12
+                  }
+                },
+                {
+                  "type": "tile",
+                  "entity": "input_datetime.notify_jose_quiet_start",
+                  "name": "From",
+                  "icon": "mdi:weather-night",
+                  "grid_options": {
+                    "columns": 6
+                  }
+                },
+                {
+                  "type": "tile",
+                  "entity": "input_datetime.notify_jose_quiet_end",
+                  "name": "Until",
+                  "icon": "mdi:weather-sunny",
+                  "grid_options": {
+                    "columns": 6
+                  }
+                },
+                {
+                  "type": "markdown",
+                  "text_only": true,
+                  "content": "Times are Dutch time (Home Assistant time). Alarm alerts ignore quiet hours."
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "heading",
+                  "heading": "Security",
+                  "heading_style": "subtitle",
+                  "icon": "mdi:shield-home"
+                },
+                {
+                  "type": "tile",
+                  "entity": "input_select.notify_jose_doorbell",
+                  "name": "Doorbell & front door motion",
+                  "icon": "mdi:doorbell-video",
+                  "vertical": false,
+                  "features_position": "inline",
+                  "features": [
+                    {
+                      "type": "select-options"
+                    }
+                  ],
+                  "grid_options": {
+                    "columns": 12
+                  }
+                },
+                {
+                  "type": "tile",
+                  "entity": "input_select.notify_jose_alarm_triggered",
+                  "name": "Alarm: possible break-in",
+                  "icon": "mdi:alarm-light",
+                  "vertical": false,
+                  "features_position": "inline",
+                  "features": [
+                    {
+                      "type": "select-options"
+                    }
+                  ],
+                  "grid_options": {
+                    "columns": 12
+                  }
+                },
+                {
+                  "type": "tile",
+                  "entity": "input_select.notify_jose_alarm_opened_while_armed",
+                  "name": "Alarm: opened while armed",
+                  "icon": "mdi:door-open",
+                  "vertical": false,
+                  "features_position": "inline",
+                  "features": [
+                    {
+                      "type": "select-options"
+                    }
+                  ],
+                  "grid_options": {
+                    "columns": 12
+                  }
+                },
+                {
+                  "type": "tile",
+                  "entity": "input_select.notify_jose_alarm_arming_check",
+                  "name": "Alarm armed, something open",
+                  "icon": "mdi:shield-alert",
+                  "vertical": false,
+                  "features_position": "inline",
+                  "features": [
+                    {
+                      "type": "select-options"
+                    }
+                  ],
+                  "grid_options": {
+                    "columns": 12
+                  }
+                },
+                {
+                  "type": "tile",
+                  "entity": "input_select.notify_jose_garage_door_left_open",
+                  "name": "Garage door left open",
+                  "icon": "mdi:garage-open",
+                  "vertical": false,
+                  "features_position": "inline",
+                  "features": [
+                    {
+                      "type": "select-options"
+                    }
+                  ],
+                  "grid_options": {
+                    "columns": 12
+                  }
+                },
+                {
+                  "type": "tile",
+                  "entity": "input_select.notify_jose_garage_2h_mode",
+                  "name": "Garage 2-hour light mode",
+                  "icon": "mdi:garage",
+                  "vertical": false,
+                  "features_position": "inline",
+                  "features": [
+                    {
+                      "type": "select-options"
+                    }
+                  ],
+                  "grid_options": {
+                    "columns": 12
+                  }
+                },
+                {
+                  "type": "tile",
+                  "entity": "input_select.notify_jose_eufy_watchdog",
+                  "name": "Doorbell problem",
+                  "icon": "mdi:cctv-off",
+                  "vertical": false,
+                  "features_position": "inline",
+                  "features": [
+                    {
+                      "type": "select-options"
+                    }
+                  ],
+                  "grid_options": {
+                    "columns": 12
+                  }
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "heading",
+                  "heading": "Laundry",
+                  "heading_style": "subtitle",
+                  "icon": "mdi:washing-machine"
+                },
+                {
+                  "type": "tile",
+                  "entity": "input_select.notify_jose_washer_needs_emptying",
+                  "name": "Washer needs emptying",
+                  "icon": "mdi:washing-machine-alert",
+                  "vertical": false,
+                  "features_position": "inline",
+                  "features": [
+                    {
+                      "type": "select-options"
+                    }
+                  ],
+                  "grid_options": {
+                    "columns": 12
+                  }
+                },
+                {
+                  "type": "tile",
+                  "entity": "input_select.notify_jose_washing_machine_on",
+                  "name": "Washing machine started",
+                  "icon": "mdi:washing-machine",
+                  "vertical": false,
+                  "features_position": "inline",
+                  "features": [
+                    {
+                      "type": "select-options"
+                    }
+                  ],
+                  "grid_options": {
+                    "columns": 12
+                  }
+                },
+                {
+                  "type": "tile",
+                  "entity": "input_select.notify_jose_washing_machine_off",
+                  "name": "Washing machine stopped",
+                  "icon": "mdi:washing-machine-off",
+                  "vertical": false,
+                  "features_position": "inline",
+                  "features": [
+                    {
+                      "type": "select-options"
+                    }
+                  ],
+                  "grid_options": {
+                    "columns": 12
+                  }
+                },
+                {
+                  "type": "tile",
+                  "entity": "input_select.notify_jose_dryer_finished",
+                  "name": "Dryer finished",
+                  "icon": "mdi:tumble-dryer",
+                  "vertical": false,
+                  "features_position": "inline",
+                  "features": [
+                    {
+                      "type": "select-options"
+                    }
+                  ],
+                  "grid_options": {
+                    "columns": 12
+                  }
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "heading",
+                  "heading": "Heating & home",
+                  "heading_style": "subtitle",
+                  "icon": "mdi:home-thermometer"
+                },
+                {
+                  "type": "tile",
+                  "entity": "input_select.notify_jose_cold_night_forecast",
+                  "name": "Cold night ahead",
+                  "icon": "mdi:snowflake-thermometer",
+                  "vertical": false,
+                  "features_position": "inline",
+                  "features": [
+                    {
+                      "type": "select-options"
+                    }
+                  ],
+                  "grid_options": {
+                    "columns": 12
+                  }
+                },
+                {
+                  "type": "tile",
+                  "entity": "input_select.notify_jose_gas_boiler_running",
+                  "name": "Gas boiler running",
+                  "icon": "mdi:fire",
+                  "vertical": false,
+                  "features_position": "inline",
+                  "features": [
+                    {
+                      "type": "select-options"
+                    }
+                  ],
+                  "grid_options": {
+                    "columns": 12
+                  }
+                },
+                {
+                  "type": "tile",
+                  "entity": "input_select.notify_jose_heat_pump_health",
+                  "name": "Heat pump problem",
+                  "icon": "mdi:heat-pump",
+                  "vertical": false,
+                  "features_position": "inline",
+                  "features": [
+                    {
+                      "type": "select-options"
+                    }
+                  ],
+                  "grid_options": {
+                    "columns": 12
+                  }
+                },
+                {
+                  "type": "tile",
+                  "entity": "input_select.notify_jose_weekly_heating_report",
+                  "name": "Weekly heating report",
+                  "icon": "mdi:chart-bar",
+                  "vertical": false,
+                  "features_position": "inline",
+                  "features": [
+                    {
+                      "type": "select-options"
+                    }
+                  ],
+                  "grid_options": {
+                    "columns": 12
+                  }
+                },
+                {
+                  "type": "tile",
+                  "entity": "input_select.notify_jose_cinema_humidity",
+                  "name": "Cinema humidity high",
+                  "icon": "mdi:water-percent-alert",
+                  "vertical": false,
+                  "features_position": "inline",
+                  "features": [
+                    {
+                      "type": "select-options"
+                    }
+                  ],
+                  "grid_options": {
+                    "columns": 12
+                  }
+                },
+                {
+                  "type": "tile",
+                  "entity": "input_select.notify_jose_low_battery_report",
+                  "name": "Batteries to replace",
+                  "icon": "mdi:battery-alert",
+                  "vertical": false,
+                  "features_position": "inline",
+                  "features": [
+                    {
+                      "type": "select-options"
+                    }
+                  ],
+                  "grid_options": {
+                    "columns": 12
+                  }
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "heading",
+                  "heading": "System & media",
+                  "heading_style": "subtitle",
+                  "icon": "mdi:server"
+                },
+                {
+                  "type": "tile",
+                  "entity": "input_select.notify_jose_movie_ready",
+                  "name": "Film ready to watch",
+                  "icon": "mdi:movie-open-check",
+                  "vertical": false,
+                  "features_position": "inline",
+                  "features": [
+                    {
+                      "type": "select-options"
+                    }
+                  ],
+                  "grid_options": {
+                    "columns": 12
+                  }
+                },
+                {
+                  "type": "tile",
+                  "entity": "input_select.notify_jose_integration_failure",
+                  "name": "Integration down",
+                  "icon": "mdi:puzzle-remove",
+                  "vertical": false,
+                  "features_position": "inline",
+                  "features": [
+                    {
+                      "type": "select-options"
+                    }
+                  ],
+                  "grid_options": {
+                    "columns": 12
+                  }
+                },
+                {
+                  "type": "tile",
+                  "entity": "input_select.notify_jose_server_health",
+                  "name": "Server / NAS health",
+                  "icon": "mdi:server-network-off",
+                  "vertical": false,
+                  "features_position": "inline",
+                  "features": [
+                    {
+                      "type": "select-options"
+                    }
+                  ],
+                  "grid_options": {
+                    "columns": 12
+                  }
+                },
+                {
+                  "type": "tile",
+                  "entity": "input_select.notify_jose_cloudflare_alert",
+                  "name": "Cloudflare alert",
+                  "icon": "mdi:cloud-alert",
+                  "vertical": false,
+                  "features_position": "inline",
+                  "features": [
+                    {
+                      "type": "select-options"
+                    }
+                  ],
+                  "grid_options": {
+                    "columns": 12
+                  }
+                },
+                {
+                  "type": "tile",
+                  "entity": "input_select.notify_jose_torrent_added",
+                  "name": "Torrent added",
+                  "icon": "mdi:download",
+                  "vertical": false,
+                  "features_position": "inline",
+                  "features": [
+                    {
+                      "type": "select-options"
+                    }
+                  ],
+                  "grid_options": {
+                    "columns": 12
+                  }
+                },
+                {
+                  "type": "tile",
+                  "entity": "input_select.notify_jose_torrent_completed",
+                  "name": "Torrent completed",
+                  "icon": "mdi:download-circle",
+                  "vertical": false,
+                  "features_position": "inline",
+                  "features": [
+                    {
+                      "type": "select-options"
+                    }
+                  ],
+                  "grid_options": {
+                    "columns": 12
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Meike",
+          "path": "meike",
+          "icon": "mdi:account-heart",
+          "type": "sections",
+          "max_columns": 2,
+          "sections": [
+            {
+              "type": "grid",
+              "column_span": 2,
+              "cards": [
+                {
+                  "type": "heading",
+                  "heading": "Meike's notifications",
+                  "heading_style": "title",
+                  "icon": "mdi:bell-cog",
+                  "badges": [
+                    {
+                      "type": "button",
+                      "icon": "mdi:bell-ring",
+                      "text": "All on",
+                      "tap_action": {
+                        "action": "perform-action",
+                        "perform_action": "input_select.select_option",
+                        "target": {
+                          "entity_id": [
+                            "input_select.notify_meike_doorbell",
+                            "input_select.notify_meike_alarm_triggered",
+                            "input_select.notify_meike_alarm_opened_while_armed",
+                            "input_select.notify_meike_alarm_arming_check",
+                            "input_select.notify_meike_garage_door_left_open",
+                            "input_select.notify_meike_garage_2h_mode",
+                            "input_select.notify_meike_eufy_watchdog",
+                            "input_select.notify_meike_washer_needs_emptying",
+                            "input_select.notify_meike_washing_machine_on",
+                            "input_select.notify_meike_washing_machine_off",
+                            "input_select.notify_meike_dryer_finished",
+                            "input_select.notify_meike_cold_night_forecast",
+                            "input_select.notify_meike_gas_boiler_running",
+                            "input_select.notify_meike_heat_pump_health",
+                            "input_select.notify_meike_weekly_heating_report",
+                            "input_select.notify_meike_cinema_humidity",
+                            "input_select.notify_meike_low_battery_report",
+                            "input_select.notify_meike_integration_failure",
+                            "input_select.notify_meike_server_health",
+                            "input_select.notify_meike_cloudflare_alert",
+                            "input_select.notify_meike_torrent_added",
+                            "input_select.notify_meike_torrent_completed"
+                          ]
+                        },
+                        "data": {
+                          "option": "Always"
+                        },
+                        "confirmation": {
+                          "text": "Set all of Meike's notifications to Always?"
+                        }
+                      }
+                    },
+                    {
+                      "type": "button",
+                      "icon": "mdi:bell-off",
+                      "text": "Mute all",
+                      "tap_action": {
+                        "action": "perform-action",
+                        "perform_action": "input_select.select_option",
+                        "target": {
+                          "entity_id": [
+                            "input_select.notify_meike_doorbell",
+                            "input_select.notify_meike_alarm_triggered",
+                            "input_select.notify_meike_alarm_opened_while_armed",
+                            "input_select.notify_meike_alarm_arming_check",
+                            "input_select.notify_meike_garage_door_left_open",
+                            "input_select.notify_meike_garage_2h_mode",
+                            "input_select.notify_meike_eufy_watchdog",
+                            "input_select.notify_meike_washer_needs_emptying",
+                            "input_select.notify_meike_washing_machine_on",
+                            "input_select.notify_meike_washing_machine_off",
+                            "input_select.notify_meike_dryer_finished",
+                            "input_select.notify_meike_cold_night_forecast",
+                            "input_select.notify_meike_gas_boiler_running",
+                            "input_select.notify_meike_heat_pump_health",
+                            "input_select.notify_meike_weekly_heating_report",
+                            "input_select.notify_meike_cinema_humidity",
+                            "input_select.notify_meike_low_battery_report",
+                            "input_select.notify_meike_integration_failure",
+                            "input_select.notify_meike_server_health",
+                            "input_select.notify_meike_cloudflare_alert",
+                            "input_select.notify_meike_torrent_added",
+                            "input_select.notify_meike_torrent_completed"
+                          ]
+                        },
+                        "data": {
+                          "option": "Never"
+                        },
+                        "confirmation": {
+                          "text": "Set all of Meike's notifications to Never?"
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "tile",
+                  "entity": "person.meike",
+                  "name": "Meike",
+                  "grid_options": {
+                    "columns": 6
+                  }
+                },
+                {
+                  "type": "tile",
+                  "entity": "sensor.meike_location_context",
+                  "name": "Counts as",
+                  "icon": "mdi:map-marker-radius",
+                  "grid_options": {
+                    "columns": 6
+                  }
+                },
+                {
+                  "type": "markdown",
+                  "text_only": true,
+                  "content": "Per notification: **Always**, **Only home**, **Only away** (anywhere outside the house), **Only away NL**, **Only abroad** or **Never**. During quiet hours only security alerts come through. A possible break-in always reaches at least one adult."
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "heading",
+                  "heading": "Quiet hours",
+                  "heading_style": "subtitle",
+                  "icon": "mdi:sleep"
+                },
+                {
+                  "type": "tile",
+                  "entity": "input_boolean.notify_meike_quiet_hours",
+                  "name": "Quiet hours",
+                  "icon": "mdi:sleep",
+                  "features": [
+                    {
+                      "type": "toggle"
+                    }
+                  ],
+                  "features_position": "inline",
+                  "grid_options": {
+                    "columns": 12
+                  }
+                },
+                {
+                  "type": "tile",
+                  "entity": "input_datetime.notify_meike_quiet_start",
+                  "name": "From",
+                  "icon": "mdi:weather-night",
+                  "grid_options": {
+                    "columns": 6
+                  }
+                },
+                {
+                  "type": "tile",
+                  "entity": "input_datetime.notify_meike_quiet_end",
+                  "name": "Until",
+                  "icon": "mdi:weather-sunny",
+                  "grid_options": {
+                    "columns": 6
+                  }
+                },
+                {
+                  "type": "markdown",
+                  "text_only": true,
+                  "content": "Times are Dutch time (Home Assistant time). Alarm alerts ignore quiet hours."
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "heading",
+                  "heading": "Security",
+                  "heading_style": "subtitle",
+                  "icon": "mdi:shield-home"
+                },
+                {
+                  "type": "tile",
+                  "entity": "input_select.notify_meike_doorbell",
+                  "name": "Doorbell & front door motion",
+                  "icon": "mdi:doorbell-video",
+                  "vertical": false,
+                  "features_position": "inline",
+                  "features": [
+                    {
+                      "type": "select-options"
+                    }
+                  ],
+                  "grid_options": {
+                    "columns": 12
+                  }
+                },
+                {
+                  "type": "tile",
+                  "entity": "input_select.notify_meike_alarm_triggered",
+                  "name": "Alarm: possible break-in",
+                  "icon": "mdi:alarm-light",
+                  "vertical": false,
+                  "features_position": "inline",
+                  "features": [
+                    {
+                      "type": "select-options"
+                    }
+                  ],
+                  "grid_options": {
+                    "columns": 12
+                  }
+                },
+                {
+                  "type": "tile",
+                  "entity": "input_select.notify_meike_alarm_opened_while_armed",
+                  "name": "Alarm: opened while armed",
+                  "icon": "mdi:door-open",
+                  "vertical": false,
+                  "features_position": "inline",
+                  "features": [
+                    {
+                      "type": "select-options"
+                    }
+                  ],
+                  "grid_options": {
+                    "columns": 12
+                  }
+                },
+                {
+                  "type": "tile",
+                  "entity": "input_select.notify_meike_alarm_arming_check",
+                  "name": "Alarm armed, something open",
+                  "icon": "mdi:shield-alert",
+                  "vertical": false,
+                  "features_position": "inline",
+                  "features": [
+                    {
+                      "type": "select-options"
+                    }
+                  ],
+                  "grid_options": {
+                    "columns": 12
+                  }
+                },
+                {
+                  "type": "tile",
+                  "entity": "input_select.notify_meike_garage_door_left_open",
+                  "name": "Garage door left open",
+                  "icon": "mdi:garage-open",
+                  "vertical": false,
+                  "features_position": "inline",
+                  "features": [
+                    {
+                      "type": "select-options"
+                    }
+                  ],
+                  "grid_options": {
+                    "columns": 12
+                  }
+                },
+                {
+                  "type": "tile",
+                  "entity": "input_select.notify_meike_garage_2h_mode",
+                  "name": "Garage 2-hour light mode",
+                  "icon": "mdi:garage",
+                  "vertical": false,
+                  "features_position": "inline",
+                  "features": [
+                    {
+                      "type": "select-options"
+                    }
+                  ],
+                  "grid_options": {
+                    "columns": 12
+                  }
+                },
+                {
+                  "type": "tile",
+                  "entity": "input_select.notify_meike_eufy_watchdog",
+                  "name": "Doorbell problem",
+                  "icon": "mdi:cctv-off",
+                  "vertical": false,
+                  "features_position": "inline",
+                  "features": [
+                    {
+                      "type": "select-options"
+                    }
+                  ],
+                  "grid_options": {
+                    "columns": 12
+                  }
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "heading",
+                  "heading": "Laundry",
+                  "heading_style": "subtitle",
+                  "icon": "mdi:washing-machine"
+                },
+                {
+                  "type": "tile",
+                  "entity": "input_select.notify_meike_washer_needs_emptying",
+                  "name": "Washer needs emptying",
+                  "icon": "mdi:washing-machine-alert",
+                  "vertical": false,
+                  "features_position": "inline",
+                  "features": [
+                    {
+                      "type": "select-options"
+                    }
+                  ],
+                  "grid_options": {
+                    "columns": 12
+                  }
+                },
+                {
+                  "type": "tile",
+                  "entity": "input_select.notify_meike_washing_machine_on",
+                  "name": "Washing machine started",
+                  "icon": "mdi:washing-machine",
+                  "vertical": false,
+                  "features_position": "inline",
+                  "features": [
+                    {
+                      "type": "select-options"
+                    }
+                  ],
+                  "grid_options": {
+                    "columns": 12
+                  }
+                },
+                {
+                  "type": "tile",
+                  "entity": "input_select.notify_meike_washing_machine_off",
+                  "name": "Washing machine stopped",
+                  "icon": "mdi:washing-machine-off",
+                  "vertical": false,
+                  "features_position": "inline",
+                  "features": [
+                    {
+                      "type": "select-options"
+                    }
+                  ],
+                  "grid_options": {
+                    "columns": 12
+                  }
+                },
+                {
+                  "type": "tile",
+                  "entity": "input_select.notify_meike_dryer_finished",
+                  "name": "Dryer finished",
+                  "icon": "mdi:tumble-dryer",
+                  "vertical": false,
+                  "features_position": "inline",
+                  "features": [
+                    {
+                      "type": "select-options"
+                    }
+                  ],
+                  "grid_options": {
+                    "columns": 12
+                  }
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "heading",
+                  "heading": "Heating & home",
+                  "heading_style": "subtitle",
+                  "icon": "mdi:home-thermometer"
+                },
+                {
+                  "type": "tile",
+                  "entity": "input_select.notify_meike_cold_night_forecast",
+                  "name": "Cold night ahead",
+                  "icon": "mdi:snowflake-thermometer",
+                  "vertical": false,
+                  "features_position": "inline",
+                  "features": [
+                    {
+                      "type": "select-options"
+                    }
+                  ],
+                  "grid_options": {
+                    "columns": 12
+                  }
+                },
+                {
+                  "type": "tile",
+                  "entity": "input_select.notify_meike_gas_boiler_running",
+                  "name": "Gas boiler running",
+                  "icon": "mdi:fire",
+                  "vertical": false,
+                  "features_position": "inline",
+                  "features": [
+                    {
+                      "type": "select-options"
+                    }
+                  ],
+                  "grid_options": {
+                    "columns": 12
+                  }
+                },
+                {
+                  "type": "tile",
+                  "entity": "input_select.notify_meike_heat_pump_health",
+                  "name": "Heat pump problem",
+                  "icon": "mdi:heat-pump",
+                  "vertical": false,
+                  "features_position": "inline",
+                  "features": [
+                    {
+                      "type": "select-options"
+                    }
+                  ],
+                  "grid_options": {
+                    "columns": 12
+                  }
+                },
+                {
+                  "type": "tile",
+                  "entity": "input_select.notify_meike_weekly_heating_report",
+                  "name": "Weekly heating report",
+                  "icon": "mdi:chart-bar",
+                  "vertical": false,
+                  "features_position": "inline",
+                  "features": [
+                    {
+                      "type": "select-options"
+                    }
+                  ],
+                  "grid_options": {
+                    "columns": 12
+                  }
+                },
+                {
+                  "type": "tile",
+                  "entity": "input_select.notify_meike_cinema_humidity",
+                  "name": "Cinema humidity high",
+                  "icon": "mdi:water-percent-alert",
+                  "vertical": false,
+                  "features_position": "inline",
+                  "features": [
+                    {
+                      "type": "select-options"
+                    }
+                  ],
+                  "grid_options": {
+                    "columns": 12
+                  }
+                },
+                {
+                  "type": "tile",
+                  "entity": "input_select.notify_meike_low_battery_report",
+                  "name": "Batteries to replace",
+                  "icon": "mdi:battery-alert",
+                  "vertical": false,
+                  "features_position": "inline",
+                  "features": [
+                    {
+                      "type": "select-options"
+                    }
+                  ],
+                  "grid_options": {
+                    "columns": 12
+                  }
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "heading",
+                  "heading": "System & media",
+                  "heading_style": "subtitle",
+                  "icon": "mdi:server"
+                },
+                {
+                  "type": "tile",
+                  "entity": "input_select.notify_meike_movie_ready",
+                  "name": "Film ready to watch",
+                  "icon": "mdi:movie-open-check",
+                  "vertical": false,
+                  "features_position": "inline",
+                  "features": [
+                    {
+                      "type": "select-options"
+                    }
+                  ],
+                  "grid_options": {
+                    "columns": 12
+                  }
+                },
+                {
+                  "type": "tile",
+                  "entity": "input_select.notify_meike_integration_failure",
+                  "name": "Integration down",
+                  "icon": "mdi:puzzle-remove",
+                  "vertical": false,
+                  "features_position": "inline",
+                  "features": [
+                    {
+                      "type": "select-options"
+                    }
+                  ],
+                  "grid_options": {
+                    "columns": 12
+                  }
+                },
+                {
+                  "type": "tile",
+                  "entity": "input_select.notify_meike_server_health",
+                  "name": "Server / NAS health",
+                  "icon": "mdi:server-network-off",
+                  "vertical": false,
+                  "features_position": "inline",
+                  "features": [
+                    {
+                      "type": "select-options"
+                    }
+                  ],
+                  "grid_options": {
+                    "columns": 12
+                  }
+                },
+                {
+                  "type": "tile",
+                  "entity": "input_select.notify_meike_cloudflare_alert",
+                  "name": "Cloudflare alert",
+                  "icon": "mdi:cloud-alert",
+                  "vertical": false,
+                  "features_position": "inline",
+                  "features": [
+                    {
+                      "type": "select-options"
+                    }
+                  ],
+                  "grid_options": {
+                    "columns": 12
+                  }
+                },
+                {
+                  "type": "tile",
+                  "entity": "input_select.notify_meike_torrent_added",
+                  "name": "Torrent added",
+                  "icon": "mdi:download",
+                  "vertical": false,
+                  "features_position": "inline",
+                  "features": [
+                    {
+                      "type": "select-options"
+                    }
+                  ],
+                  "grid_options": {
+                    "columns": 12
+                  }
+                },
+                {
+                  "type": "tile",
+                  "entity": "input_select.notify_meike_torrent_completed",
+                  "name": "Torrent completed",
+                  "icon": "mdi:download-circle",
+                  "vertical": false,
+                  "features_position": "inline",
+                  "features": [
+                    {
+                      "type": "select-options"
+                    }
+                  ],
+                  "grid_options": {
+                    "columns": 12
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Ella",
+          "path": "ella",
+          "icon": "mdi:account-star",
+          "type": "sections",
+          "max_columns": 2,
+          "sections": [
+            {
+              "type": "grid",
+              "column_span": 2,
+              "cards": [
+                {
+                  "type": "heading",
+                  "heading": "Ella's notifications",
+                  "heading_style": "title",
+                  "icon": "mdi:bell-cog",
+                  "badges": [
+                    {
+                      "type": "button",
+                      "icon": "mdi:bell-ring",
+                      "text": "All on",
+                      "tap_action": {
+                        "action": "perform-action",
+                        "perform_action": "input_select.select_option",
+                        "target": {
+                          "entity_id": [
+                            "input_select.notify_ella_doorbell",
+                            "input_select.notify_ella_alarm_triggered",
+                            "input_select.notify_ella_alarm_opened_while_armed",
+                            "input_select.notify_ella_alarm_arming_check",
+                            "input_select.notify_ella_garage_door_left_open",
+                            "input_select.notify_ella_garage_2h_mode",
+                            "input_select.notify_ella_eufy_watchdog",
+                            "input_select.notify_ella_washer_needs_emptying",
+                            "input_select.notify_ella_washing_machine_on",
+                            "input_select.notify_ella_washing_machine_off",
+                            "input_select.notify_ella_dryer_finished",
+                            "input_select.notify_ella_cold_night_forecast",
+                            "input_select.notify_ella_gas_boiler_running",
+                            "input_select.notify_ella_heat_pump_health",
+                            "input_select.notify_ella_weekly_heating_report",
+                            "input_select.notify_ella_cinema_humidity",
+                            "input_select.notify_ella_low_battery_report",
+                            "input_select.notify_ella_integration_failure",
+                            "input_select.notify_ella_server_health",
+                            "input_select.notify_ella_cloudflare_alert",
+                            "input_select.notify_ella_torrent_added",
+                            "input_select.notify_ella_torrent_completed"
+                          ]
+                        },
+                        "data": {
+                          "option": "Always"
+                        },
+                        "confirmation": {
+                          "text": "Set all of Ella's notifications to Always?"
+                        }
+                      }
+                    },
+                    {
+                      "type": "button",
+                      "icon": "mdi:bell-off",
+                      "text": "Mute all",
+                      "tap_action": {
+                        "action": "perform-action",
+                        "perform_action": "input_select.select_option",
+                        "target": {
+                          "entity_id": [
+                            "input_select.notify_ella_doorbell",
+                            "input_select.notify_ella_alarm_triggered",
+                            "input_select.notify_ella_alarm_opened_while_armed",
+                            "input_select.notify_ella_alarm_arming_check",
+                            "input_select.notify_ella_garage_door_left_open",
+                            "input_select.notify_ella_garage_2h_mode",
+                            "input_select.notify_ella_eufy_watchdog",
+                            "input_select.notify_ella_washer_needs_emptying",
+                            "input_select.notify_ella_washing_machine_on",
+                            "input_select.notify_ella_washing_machine_off",
+                            "input_select.notify_ella_dryer_finished",
+                            "input_select.notify_ella_cold_night_forecast",
+                            "input_select.notify_ella_gas_boiler_running",
+                            "input_select.notify_ella_heat_pump_health",
+                            "input_select.notify_ella_weekly_heating_report",
+                            "input_select.notify_ella_cinema_humidity",
+                            "input_select.notify_ella_low_battery_report",
+                            "input_select.notify_ella_integration_failure",
+                            "input_select.notify_ella_server_health",
+                            "input_select.notify_ella_cloudflare_alert",
+                            "input_select.notify_ella_torrent_added",
+                            "input_select.notify_ella_torrent_completed"
+                          ]
+                        },
+                        "data": {
+                          "option": "Never"
+                        },
+                        "confirmation": {
+                          "text": "Set all of Ella's notifications to Never?"
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "tile",
+                  "entity": "person.ella",
+                  "name": "Ella",
+                  "grid_options": {
+                    "columns": 6
+                  }
+                },
+                {
+                  "type": "tile",
+                  "entity": "sensor.ella_location_context",
+                  "name": "Counts as",
+                  "icon": "mdi:map-marker-radius",
+                  "grid_options": {
+                    "columns": 6
+                  }
+                },
+                {
+                  "type": "markdown",
+                  "text_only": true,
+                  "content": "Per notification: **Always**, **Only home**, **Only away** (anywhere outside the house), **Only away NL**, **Only abroad** or **Never**. During quiet hours only security alerts come through. A possible break-in always reaches at least one adult."
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "heading",
+                  "heading": "Quiet hours",
+                  "heading_style": "subtitle",
+                  "icon": "mdi:sleep"
+                },
+                {
+                  "type": "tile",
+                  "entity": "input_boolean.notify_ella_quiet_hours",
+                  "name": "Quiet hours",
+                  "icon": "mdi:sleep",
+                  "features": [
+                    {
+                      "type": "toggle"
+                    }
+                  ],
+                  "features_position": "inline",
+                  "grid_options": {
+                    "columns": 12
+                  }
+                },
+                {
+                  "type": "tile",
+                  "entity": "input_datetime.notify_ella_quiet_start",
+                  "name": "From",
+                  "icon": "mdi:weather-night",
+                  "grid_options": {
+                    "columns": 6
+                  }
+                },
+                {
+                  "type": "tile",
+                  "entity": "input_datetime.notify_ella_quiet_end",
+                  "name": "Until",
+                  "icon": "mdi:weather-sunny",
+                  "grid_options": {
+                    "columns": 6
+                  }
+                },
+                {
+                  "type": "markdown",
+                  "text_only": true,
+                  "content": "Times are Dutch time (Home Assistant time). Alarm alerts ignore quiet hours."
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "heading",
+                  "heading": "Security",
+                  "heading_style": "subtitle",
+                  "icon": "mdi:shield-home"
+                },
+                {
+                  "type": "tile",
+                  "entity": "input_select.notify_ella_doorbell",
+                  "name": "Doorbell & front door motion",
+                  "icon": "mdi:doorbell-video",
+                  "vertical": false,
+                  "features_position": "inline",
+                  "features": [
+                    {
+                      "type": "select-options"
+                    }
+                  ],
+                  "grid_options": {
+                    "columns": 12
+                  }
+                },
+                {
+                  "type": "tile",
+                  "entity": "input_select.notify_ella_alarm_triggered",
+                  "name": "Alarm: possible break-in",
+                  "icon": "mdi:alarm-light",
+                  "vertical": false,
+                  "features_position": "inline",
+                  "features": [
+                    {
+                      "type": "select-options"
+                    }
+                  ],
+                  "grid_options": {
+                    "columns": 12
+                  }
+                },
+                {
+                  "type": "tile",
+                  "entity": "input_select.notify_ella_alarm_opened_while_armed",
+                  "name": "Alarm: opened while armed",
+                  "icon": "mdi:door-open",
+                  "vertical": false,
+                  "features_position": "inline",
+                  "features": [
+                    {
+                      "type": "select-options"
+                    }
+                  ],
+                  "grid_options": {
+                    "columns": 12
+                  }
+                },
+                {
+                  "type": "tile",
+                  "entity": "input_select.notify_ella_alarm_arming_check",
+                  "name": "Alarm armed, something open",
+                  "icon": "mdi:shield-alert",
+                  "vertical": false,
+                  "features_position": "inline",
+                  "features": [
+                    {
+                      "type": "select-options"
+                    }
+                  ],
+                  "grid_options": {
+                    "columns": 12
+                  }
+                },
+                {
+                  "type": "tile",
+                  "entity": "input_select.notify_ella_garage_door_left_open",
+                  "name": "Garage door left open",
+                  "icon": "mdi:garage-open",
+                  "vertical": false,
+                  "features_position": "inline",
+                  "features": [
+                    {
+                      "type": "select-options"
+                    }
+                  ],
+                  "grid_options": {
+                    "columns": 12
+                  }
+                },
+                {
+                  "type": "tile",
+                  "entity": "input_select.notify_ella_garage_2h_mode",
+                  "name": "Garage 2-hour light mode",
+                  "icon": "mdi:garage",
+                  "vertical": false,
+                  "features_position": "inline",
+                  "features": [
+                    {
+                      "type": "select-options"
+                    }
+                  ],
+                  "grid_options": {
+                    "columns": 12
+                  }
+                },
+                {
+                  "type": "tile",
+                  "entity": "input_select.notify_ella_eufy_watchdog",
+                  "name": "Doorbell problem",
+                  "icon": "mdi:cctv-off",
+                  "vertical": false,
+                  "features_position": "inline",
+                  "features": [
+                    {
+                      "type": "select-options"
+                    }
+                  ],
+                  "grid_options": {
+                    "columns": 12
+                  }
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "heading",
+                  "heading": "Laundry",
+                  "heading_style": "subtitle",
+                  "icon": "mdi:washing-machine"
+                },
+                {
+                  "type": "tile",
+                  "entity": "input_select.notify_ella_washer_needs_emptying",
+                  "name": "Washer needs emptying",
+                  "icon": "mdi:washing-machine-alert",
+                  "vertical": false,
+                  "features_position": "inline",
+                  "features": [
+                    {
+                      "type": "select-options"
+                    }
+                  ],
+                  "grid_options": {
+                    "columns": 12
+                  }
+                },
+                {
+                  "type": "tile",
+                  "entity": "input_select.notify_ella_washing_machine_on",
+                  "name": "Washing machine started",
+                  "icon": "mdi:washing-machine",
+                  "vertical": false,
+                  "features_position": "inline",
+                  "features": [
+                    {
+                      "type": "select-options"
+                    }
+                  ],
+                  "grid_options": {
+                    "columns": 12
+                  }
+                },
+                {
+                  "type": "tile",
+                  "entity": "input_select.notify_ella_washing_machine_off",
+                  "name": "Washing machine stopped",
+                  "icon": "mdi:washing-machine-off",
+                  "vertical": false,
+                  "features_position": "inline",
+                  "features": [
+                    {
+                      "type": "select-options"
+                    }
+                  ],
+                  "grid_options": {
+                    "columns": 12
+                  }
+                },
+                {
+                  "type": "tile",
+                  "entity": "input_select.notify_ella_dryer_finished",
+                  "name": "Dryer finished",
+                  "icon": "mdi:tumble-dryer",
+                  "vertical": false,
+                  "features_position": "inline",
+                  "features": [
+                    {
+                      "type": "select-options"
+                    }
+                  ],
+                  "grid_options": {
+                    "columns": 12
+                  }
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "heading",
+                  "heading": "Heating & home",
+                  "heading_style": "subtitle",
+                  "icon": "mdi:home-thermometer"
+                },
+                {
+                  "type": "tile",
+                  "entity": "input_select.notify_ella_cold_night_forecast",
+                  "name": "Cold night ahead",
+                  "icon": "mdi:snowflake-thermometer",
+                  "vertical": false,
+                  "features_position": "inline",
+                  "features": [
+                    {
+                      "type": "select-options"
+                    }
+                  ],
+                  "grid_options": {
+                    "columns": 12
+                  }
+                },
+                {
+                  "type": "tile",
+                  "entity": "input_select.notify_ella_gas_boiler_running",
+                  "name": "Gas boiler running",
+                  "icon": "mdi:fire",
+                  "vertical": false,
+                  "features_position": "inline",
+                  "features": [
+                    {
+                      "type": "select-options"
+                    }
+                  ],
+                  "grid_options": {
+                    "columns": 12
+                  }
+                },
+                {
+                  "type": "tile",
+                  "entity": "input_select.notify_ella_heat_pump_health",
+                  "name": "Heat pump problem",
+                  "icon": "mdi:heat-pump",
+                  "vertical": false,
+                  "features_position": "inline",
+                  "features": [
+                    {
+                      "type": "select-options"
+                    }
+                  ],
+                  "grid_options": {
+                    "columns": 12
+                  }
+                },
+                {
+                  "type": "tile",
+                  "entity": "input_select.notify_ella_weekly_heating_report",
+                  "name": "Weekly heating report",
+                  "icon": "mdi:chart-bar",
+                  "vertical": false,
+                  "features_position": "inline",
+                  "features": [
+                    {
+                      "type": "select-options"
+                    }
+                  ],
+                  "grid_options": {
+                    "columns": 12
+                  }
+                },
+                {
+                  "type": "tile",
+                  "entity": "input_select.notify_ella_cinema_humidity",
+                  "name": "Cinema humidity high",
+                  "icon": "mdi:water-percent-alert",
+                  "vertical": false,
+                  "features_position": "inline",
+                  "features": [
+                    {
+                      "type": "select-options"
+                    }
+                  ],
+                  "grid_options": {
+                    "columns": 12
+                  }
+                },
+                {
+                  "type": "tile",
+                  "entity": "input_select.notify_ella_low_battery_report",
+                  "name": "Batteries to replace",
+                  "icon": "mdi:battery-alert",
+                  "vertical": false,
+                  "features_position": "inline",
+                  "features": [
+                    {
+                      "type": "select-options"
+                    }
+                  ],
+                  "grid_options": {
+                    "columns": 12
+                  }
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "heading",
+                  "heading": "System & media",
+                  "heading_style": "subtitle",
+                  "icon": "mdi:server"
+                },
+                {
+                  "type": "tile",
+                  "entity": "input_select.notify_ella_movie_ready",
+                  "name": "Film ready to watch",
+                  "icon": "mdi:movie-open-check",
+                  "vertical": false,
+                  "features_position": "inline",
+                  "features": [
+                    {
+                      "type": "select-options"
+                    }
+                  ],
+                  "grid_options": {
+                    "columns": 12
+                  }
+                },
+                {
+                  "type": "tile",
+                  "entity": "input_select.notify_ella_integration_failure",
+                  "name": "Integration down",
+                  "icon": "mdi:puzzle-remove",
+                  "vertical": false,
+                  "features_position": "inline",
+                  "features": [
+                    {
+                      "type": "select-options"
+                    }
+                  ],
+                  "grid_options": {
+                    "columns": 12
+                  }
+                },
+                {
+                  "type": "tile",
+                  "entity": "input_select.notify_ella_server_health",
+                  "name": "Server / NAS health",
+                  "icon": "mdi:server-network-off",
+                  "vertical": false,
+                  "features_position": "inline",
+                  "features": [
+                    {
+                      "type": "select-options"
+                    }
+                  ],
+                  "grid_options": {
+                    "columns": 12
+                  }
+                },
+                {
+                  "type": "tile",
+                  "entity": "input_select.notify_ella_cloudflare_alert",
+                  "name": "Cloudflare alert",
+                  "icon": "mdi:cloud-alert",
+                  "vertical": false,
+                  "features_position": "inline",
+                  "features": [
+                    {
+                      "type": "select-options"
+                    }
+                  ],
+                  "grid_options": {
+                    "columns": 12
+                  }
+                },
+                {
+                  "type": "tile",
+                  "entity": "input_select.notify_ella_torrent_added",
+                  "name": "Torrent added",
+                  "icon": "mdi:download",
+                  "vertical": false,
+                  "features_position": "inline",
+                  "features": [
+                    {
+                      "type": "select-options"
+                    }
+                  ],
+                  "grid_options": {
+                    "columns": 12
+                  }
+                },
+                {
+                  "type": "tile",
+                  "entity": "input_select.notify_ella_torrent_completed",
+                  "name": "Torrent completed",
+                  "icon": "mdi:download-circle",
+                  "vertical": false,
+                  "features_position": "inline",
+                  "features": [
+                    {
+                      "type": "select-options"
+                    }
+                  ],
+                  "grid_options": {
+                    "columns": 12
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Stijn",
+          "path": "stijn",
+          "icon": "mdi:account-child",
+          "type": "sections",
+          "max_columns": 2,
+          "sections": [
+            {
+              "type": "grid",
+              "column_span": 2,
+              "cards": [
+                {
+                  "type": "heading",
+                  "heading": "Stijn's notifications",
+                  "heading_style": "title",
+                  "icon": "mdi:bell-cog",
+                  "badges": [
+                    {
+                      "type": "button",
+                      "icon": "mdi:bell-ring",
+                      "text": "All on",
+                      "tap_action": {
+                        "action": "perform-action",
+                        "perform_action": "input_select.select_option",
+                        "target": {
+                          "entity_id": [
+                            "input_select.notify_stijn_doorbell",
+                            "input_select.notify_stijn_alarm_triggered",
+                            "input_select.notify_stijn_alarm_opened_while_armed",
+                            "input_select.notify_stijn_alarm_arming_check",
+                            "input_select.notify_stijn_garage_door_left_open",
+                            "input_select.notify_stijn_garage_2h_mode",
+                            "input_select.notify_stijn_eufy_watchdog",
+                            "input_select.notify_stijn_washer_needs_emptying",
+                            "input_select.notify_stijn_washing_machine_on",
+                            "input_select.notify_stijn_washing_machine_off",
+                            "input_select.notify_stijn_dryer_finished",
+                            "input_select.notify_stijn_cold_night_forecast",
+                            "input_select.notify_stijn_gas_boiler_running",
+                            "input_select.notify_stijn_heat_pump_health",
+                            "input_select.notify_stijn_weekly_heating_report",
+                            "input_select.notify_stijn_cinema_humidity",
+                            "input_select.notify_stijn_low_battery_report",
+                            "input_select.notify_stijn_integration_failure",
+                            "input_select.notify_stijn_server_health",
+                            "input_select.notify_stijn_cloudflare_alert",
+                            "input_select.notify_stijn_torrent_added",
+                            "input_select.notify_stijn_torrent_completed"
+                          ]
+                        },
+                        "data": {
+                          "option": "Always"
+                        },
+                        "confirmation": {
+                          "text": "Set all of Stijn's notifications to Always?"
+                        }
+                      }
+                    },
+                    {
+                      "type": "button",
+                      "icon": "mdi:bell-off",
+                      "text": "Mute all",
+                      "tap_action": {
+                        "action": "perform-action",
+                        "perform_action": "input_select.select_option",
+                        "target": {
+                          "entity_id": [
+                            "input_select.notify_stijn_doorbell",
+                            "input_select.notify_stijn_alarm_triggered",
+                            "input_select.notify_stijn_alarm_opened_while_armed",
+                            "input_select.notify_stijn_alarm_arming_check",
+                            "input_select.notify_stijn_garage_door_left_open",
+                            "input_select.notify_stijn_garage_2h_mode",
+                            "input_select.notify_stijn_eufy_watchdog",
+                            "input_select.notify_stijn_washer_needs_emptying",
+                            "input_select.notify_stijn_washing_machine_on",
+                            "input_select.notify_stijn_washing_machine_off",
+                            "input_select.notify_stijn_dryer_finished",
+                            "input_select.notify_stijn_cold_night_forecast",
+                            "input_select.notify_stijn_gas_boiler_running",
+                            "input_select.notify_stijn_heat_pump_health",
+                            "input_select.notify_stijn_weekly_heating_report",
+                            "input_select.notify_stijn_cinema_humidity",
+                            "input_select.notify_stijn_low_battery_report",
+                            "input_select.notify_stijn_integration_failure",
+                            "input_select.notify_stijn_server_health",
+                            "input_select.notify_stijn_cloudflare_alert",
+                            "input_select.notify_stijn_torrent_added",
+                            "input_select.notify_stijn_torrent_completed"
+                          ]
+                        },
+                        "data": {
+                          "option": "Never"
+                        },
+                        "confirmation": {
+                          "text": "Set all of Stijn's notifications to Never?"
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "tile",
+                  "entity": "person.stijn",
+                  "name": "Stijn",
+                  "grid_options": {
+                    "columns": 6
+                  }
+                },
+                {
+                  "type": "tile",
+                  "entity": "sensor.stijn_location_context",
+                  "name": "Counts as",
+                  "icon": "mdi:map-marker-radius",
+                  "grid_options": {
+                    "columns": 6
+                  }
+                },
+                {
+                  "type": "markdown",
+                  "text_only": true,
+                  "content": "Per notification: **Always**, **Only home**, **Only away** (anywhere outside the house), **Only away NL**, **Only abroad** or **Never**. During quiet hours only security alerts come through. A possible break-in always reaches at least one adult."
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "heading",
+                  "heading": "Quiet hours",
+                  "heading_style": "subtitle",
+                  "icon": "mdi:sleep"
+                },
+                {
+                  "type": "tile",
+                  "entity": "input_boolean.notify_stijn_quiet_hours",
+                  "name": "Quiet hours",
+                  "icon": "mdi:sleep",
+                  "features": [
+                    {
+                      "type": "toggle"
+                    }
+                  ],
+                  "features_position": "inline",
+                  "grid_options": {
+                    "columns": 12
+                  }
+                },
+                {
+                  "type": "tile",
+                  "entity": "input_datetime.notify_stijn_quiet_start",
+                  "name": "From",
+                  "icon": "mdi:weather-night",
+                  "grid_options": {
+                    "columns": 6
+                  }
+                },
+                {
+                  "type": "tile",
+                  "entity": "input_datetime.notify_stijn_quiet_end",
+                  "name": "Until",
+                  "icon": "mdi:weather-sunny",
+                  "grid_options": {
+                    "columns": 6
+                  }
+                },
+                {
+                  "type": "markdown",
+                  "text_only": true,
+                  "content": "Times are Dutch time (Home Assistant time). Alarm alerts ignore quiet hours."
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "heading",
+                  "heading": "Security",
+                  "heading_style": "subtitle",
+                  "icon": "mdi:shield-home"
+                },
+                {
+                  "type": "tile",
+                  "entity": "input_select.notify_stijn_doorbell",
+                  "name": "Doorbell & front door motion",
+                  "icon": "mdi:doorbell-video",
+                  "vertical": false,
+                  "features_position": "inline",
+                  "features": [
+                    {
+                      "type": "select-options"
+                    }
+                  ],
+                  "grid_options": {
+                    "columns": 12
+                  }
+                },
+                {
+                  "type": "tile",
+                  "entity": "input_select.notify_stijn_alarm_triggered",
+                  "name": "Alarm: possible break-in",
+                  "icon": "mdi:alarm-light",
+                  "vertical": false,
+                  "features_position": "inline",
+                  "features": [
+                    {
+                      "type": "select-options"
+                    }
+                  ],
+                  "grid_options": {
+                    "columns": 12
+                  }
+                },
+                {
+                  "type": "tile",
+                  "entity": "input_select.notify_stijn_alarm_opened_while_armed",
+                  "name": "Alarm: opened while armed",
+                  "icon": "mdi:door-open",
+                  "vertical": false,
+                  "features_position": "inline",
+                  "features": [
+                    {
+                      "type": "select-options"
+                    }
+                  ],
+                  "grid_options": {
+                    "columns": 12
+                  }
+                },
+                {
+                  "type": "tile",
+                  "entity": "input_select.notify_stijn_alarm_arming_check",
+                  "name": "Alarm armed, something open",
+                  "icon": "mdi:shield-alert",
+                  "vertical": false,
+                  "features_position": "inline",
+                  "features": [
+                    {
+                      "type": "select-options"
+                    }
+                  ],
+                  "grid_options": {
+                    "columns": 12
+                  }
+                },
+                {
+                  "type": "tile",
+                  "entity": "input_select.notify_stijn_garage_door_left_open",
+                  "name": "Garage door left open",
+                  "icon": "mdi:garage-open",
+                  "vertical": false,
+                  "features_position": "inline",
+                  "features": [
+                    {
+                      "type": "select-options"
+                    }
+                  ],
+                  "grid_options": {
+                    "columns": 12
+                  }
+                },
+                {
+                  "type": "tile",
+                  "entity": "input_select.notify_stijn_garage_2h_mode",
+                  "name": "Garage 2-hour light mode",
+                  "icon": "mdi:garage",
+                  "vertical": false,
+                  "features_position": "inline",
+                  "features": [
+                    {
+                      "type": "select-options"
+                    }
+                  ],
+                  "grid_options": {
+                    "columns": 12
+                  }
+                },
+                {
+                  "type": "tile",
+                  "entity": "input_select.notify_stijn_eufy_watchdog",
+                  "name": "Doorbell problem",
+                  "icon": "mdi:cctv-off",
+                  "vertical": false,
+                  "features_position": "inline",
+                  "features": [
+                    {
+                      "type": "select-options"
+                    }
+                  ],
+                  "grid_options": {
+                    "columns": 12
+                  }
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "heading",
+                  "heading": "Laundry",
+                  "heading_style": "subtitle",
+                  "icon": "mdi:washing-machine"
+                },
+                {
+                  "type": "tile",
+                  "entity": "input_select.notify_stijn_washer_needs_emptying",
+                  "name": "Washer needs emptying",
+                  "icon": "mdi:washing-machine-alert",
+                  "vertical": false,
+                  "features_position": "inline",
+                  "features": [
+                    {
+                      "type": "select-options"
+                    }
+                  ],
+                  "grid_options": {
+                    "columns": 12
+                  }
+                },
+                {
+                  "type": "tile",
+                  "entity": "input_select.notify_stijn_washing_machine_on",
+                  "name": "Washing machine started",
+                  "icon": "mdi:washing-machine",
+                  "vertical": false,
+                  "features_position": "inline",
+                  "features": [
+                    {
+                      "type": "select-options"
+                    }
+                  ],
+                  "grid_options": {
+                    "columns": 12
+                  }
+                },
+                {
+                  "type": "tile",
+                  "entity": "input_select.notify_stijn_washing_machine_off",
+                  "name": "Washing machine stopped",
+                  "icon": "mdi:washing-machine-off",
+                  "vertical": false,
+                  "features_position": "inline",
+                  "features": [
+                    {
+                      "type": "select-options"
+                    }
+                  ],
+                  "grid_options": {
+                    "columns": 12
+                  }
+                },
+                {
+                  "type": "tile",
+                  "entity": "input_select.notify_stijn_dryer_finished",
+                  "name": "Dryer finished",
+                  "icon": "mdi:tumble-dryer",
+                  "vertical": false,
+                  "features_position": "inline",
+                  "features": [
+                    {
+                      "type": "select-options"
+                    }
+                  ],
+                  "grid_options": {
+                    "columns": 12
+                  }
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "heading",
+                  "heading": "Heating & home",
+                  "heading_style": "subtitle",
+                  "icon": "mdi:home-thermometer"
+                },
+                {
+                  "type": "tile",
+                  "entity": "input_select.notify_stijn_cold_night_forecast",
+                  "name": "Cold night ahead",
+                  "icon": "mdi:snowflake-thermometer",
+                  "vertical": false,
+                  "features_position": "inline",
+                  "features": [
+                    {
+                      "type": "select-options"
+                    }
+                  ],
+                  "grid_options": {
+                    "columns": 12
+                  }
+                },
+                {
+                  "type": "tile",
+                  "entity": "input_select.notify_stijn_gas_boiler_running",
+                  "name": "Gas boiler running",
+                  "icon": "mdi:fire",
+                  "vertical": false,
+                  "features_position": "inline",
+                  "features": [
+                    {
+                      "type": "select-options"
+                    }
+                  ],
+                  "grid_options": {
+                    "columns": 12
+                  }
+                },
+                {
+                  "type": "tile",
+                  "entity": "input_select.notify_stijn_heat_pump_health",
+                  "name": "Heat pump problem",
+                  "icon": "mdi:heat-pump",
+                  "vertical": false,
+                  "features_position": "inline",
+                  "features": [
+                    {
+                      "type": "select-options"
+                    }
+                  ],
+                  "grid_options": {
+                    "columns": 12
+                  }
+                },
+                {
+                  "type": "tile",
+                  "entity": "input_select.notify_stijn_weekly_heating_report",
+                  "name": "Weekly heating report",
+                  "icon": "mdi:chart-bar",
+                  "vertical": false,
+                  "features_position": "inline",
+                  "features": [
+                    {
+                      "type": "select-options"
+                    }
+                  ],
+                  "grid_options": {
+                    "columns": 12
+                  }
+                },
+                {
+                  "type": "tile",
+                  "entity": "input_select.notify_stijn_cinema_humidity",
+                  "name": "Cinema humidity high",
+                  "icon": "mdi:water-percent-alert",
+                  "vertical": false,
+                  "features_position": "inline",
+                  "features": [
+                    {
+                      "type": "select-options"
+                    }
+                  ],
+                  "grid_options": {
+                    "columns": 12
+                  }
+                },
+                {
+                  "type": "tile",
+                  "entity": "input_select.notify_stijn_low_battery_report",
+                  "name": "Batteries to replace",
+                  "icon": "mdi:battery-alert",
+                  "vertical": false,
+                  "features_position": "inline",
+                  "features": [
+                    {
+                      "type": "select-options"
+                    }
+                  ],
+                  "grid_options": {
+                    "columns": 12
+                  }
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "heading",
+                  "heading": "System & media",
+                  "heading_style": "subtitle",
+                  "icon": "mdi:server"
+                },
+                {
+                  "type": "tile",
+                  "entity": "input_select.notify_stijn_movie_ready",
+                  "name": "Film ready to watch",
+                  "icon": "mdi:movie-open-check",
+                  "vertical": false,
+                  "features_position": "inline",
+                  "features": [
+                    {
+                      "type": "select-options"
+                    }
+                  ],
+                  "grid_options": {
+                    "columns": 12
+                  }
+                },
+                {
+                  "type": "tile",
+                  "entity": "input_select.notify_stijn_integration_failure",
+                  "name": "Integration down",
+                  "icon": "mdi:puzzle-remove",
+                  "vertical": false,
+                  "features_position": "inline",
+                  "features": [
+                    {
+                      "type": "select-options"
+                    }
+                  ],
+                  "grid_options": {
+                    "columns": 12
+                  }
+                },
+                {
+                  "type": "tile",
+                  "entity": "input_select.notify_stijn_server_health",
+                  "name": "Server / NAS health",
+                  "icon": "mdi:server-network-off",
+                  "vertical": false,
+                  "features_position": "inline",
+                  "features": [
+                    {
+                      "type": "select-options"
+                    }
+                  ],
+                  "grid_options": {
+                    "columns": 12
+                  }
+                },
+                {
+                  "type": "tile",
+                  "entity": "input_select.notify_stijn_cloudflare_alert",
+                  "name": "Cloudflare alert",
+                  "icon": "mdi:cloud-alert",
+                  "vertical": false,
+                  "features_position": "inline",
+                  "features": [
+                    {
+                      "type": "select-options"
+                    }
+                  ],
+                  "grid_options": {
+                    "columns": 12
+                  }
+                },
+                {
+                  "type": "tile",
+                  "entity": "input_select.notify_stijn_torrent_added",
+                  "name": "Torrent added",
+                  "icon": "mdi:download",
+                  "vertical": false,
+                  "features_position": "inline",
+                  "features": [
+                    {
+                      "type": "select-options"
+                    }
+                  ],
+                  "grid_options": {
+                    "columns": 12
+                  }
+                },
+                {
+                  "type": "tile",
+                  "entity": "input_select.notify_stijn_torrent_completed",
+                  "name": "Torrent completed",
+                  "icon": "mdi:download-circle",
+                  "vertical": false,
+                  "features_position": "inline",
+                  "features": [
+                    {
+                      "type": "select-options"
+                    }
+                  ],
+                  "grid_options": {
+                    "columns": 12
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

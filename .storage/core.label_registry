@@ -1,0 +1,171 @@
+{
+  "version": 1,
+  "minor_version": 2,
+  "key": "core.label_registry",
+  "data": {
+    "labels": [
+      {
+        "color": "amber",
+        "description": null,
+        "icon": "mdi:lightbulb",
+        "label_id": "lights",
+        "name": "lights",
+        "created_at": "2025-11-10T21:43:27.240988+00:00",
+        "modified_at": "2025-11-10T21:43:27.240991+00:00"
+      },
+      {
+        "color": "orange",
+        "description": "Spots",
+        "icon": "mdi:lightbulb-spot",
+        "label_id": "spots",
+        "name": "Spots",
+        "created_at": "2025-11-10T21:45:16.823500+00:00",
+        "modified_at": "2025-11-10T21:45:16.823503+00:00"
+      },
+      {
+        "color": "blue",
+        "description": "Lights for TV Watching",
+        "icon": "mdi:television",
+        "label_id": "tv_lights",
+        "name": "TV Lights",
+        "created_at": "2025-11-10T21:47:50.104865+00:00",
+        "modified_at": "2025-11-10T21:47:50.104868+00:00"
+      },
+      {
+        "color": "green",
+        "description": null,
+        "icon": "mdi:light-switch",
+        "label_id": "switch",
+        "name": "Switch",
+        "created_at": "2025-11-10T21:48:42.997164+00:00",
+        "modified_at": "2025-11-10T21:48:42.997167+00:00"
+      },
+      {
+        "color": "deep-purple",
+        "description": null,
+        "icon": "mdi:video-box",
+        "label_id": "media",
+        "name": "Media",
+        "created_at": "2025-11-10T21:50:46.897500+00:00",
+        "modified_at": "2025-11-10T21:50:46.897503+00:00"
+      },
+      {
+        "color": "red",
+        "description": null,
+        "icon": "mdi:leak",
+        "label_id": "sensors",
+        "name": "Sensors",
+        "created_at": "2025-12-17T19:59:05.687040+00:00",
+        "modified_at": "2025-12-17T19:59:05.687044+00:00"
+      },
+      {
+        "color": "lime",
+        "description": "Self Hosted Apps",
+        "icon": "mdi:desktop-classic",
+        "label_id": "apps",
+        "name": "Apps",
+        "created_at": "2026-01-25T10:36:54.081010+00:00",
+        "modified_at": "2026-01-25T10:36:54.081013+00:00"
+      },
+      {
+        "color": "cyan",
+        "description": "Areas at the Ouddorp second home",
+        "icon": "mdi:beach",
+        "label_id": "home_ouddorp",
+        "name": "Home: Ouddorp",
+        "created_at": "2026-11-25T13:32:03.534533+00:00",
+        "modified_at": "2026-11-25T13:32:03.534535+00:00"
+      },
+      {
+        "color": "teal",
+        "description": "Device type: smart plugs and sockets",
+        "icon": "mdi:power-socket-eu",
+        "label_id": "plug",
+        "name": "Plug",
+        "created_at": "2026-12-10T19:56:36.623047+00:00",
+        "modified_at": "2026-12-10T19:56:36.623050+00:00"
+      },
+      {
+        "color": "blue-grey",
+        "description": "Device type: cameras and doorbells",
+        "icon": "mdi:cctv",
+        "label_id": "camera",
+        "name": "Camera",
+        "created_at": "2026-12-10T19:56:37.108183+00:00",
+        "modified_at": "2026-12-10T19:56:37.108185+00:00"
+      },
+      {
+        "color": "deep-orange",
+        "description": "Device type: thermostats, heat pumps, boiler",
+        "icon": "mdi:thermostat",
+        "label_id": "climate",
+        "name": "Climate",
+        "created_at": "2026-12-10T19:56:37.714633+00:00",
+        "modified_at": "2026-12-10T19:56:37.714635+00:00"
+      },
+      {
+        "color": "brown",
+        "description": "Device type: curtains and garage door",
+        "icon": "mdi:curtains",
+        "label_id": "cover",
+        "name": "Cover",
+        "created_at": "2026-12-10T19:56:38.157448+00:00",
+        "modified_at": "2026-12-10T19:56:38.157450+00:00"
+      },
+      {
+        "color": "indigo",
+        "description": "Device type: washer, dryer, vacuum, printer, toothbrush",
+        "icon": "mdi:washing-machine",
+        "label_id": "appliance",
+        "name": "Appliance",
+        "created_at": "2026-12-10T19:56:38.601983+00:00",
+        "modified_at": "2026-12-10T19:56:38.601986+00:00"
+      },
+      {
+        "color": "grey",
+        "description": "Device type: bridges, gateways and hubs",
+        "icon": "mdi:hub",
+        "label_id": "hub",
+        "name": "Hub",
+        "created_at": "2026-12-10T19:56:39.045199+00:00",
+        "modified_at": "2026-12-10T19:56:39.045201+00:00"
+      },
+      {
+        "color": "pink",
+        "description": "Device type: alarm, door/window sensors, locks",
+        "icon": "mdi:shield-home",
+        "label_id": "security",
+        "name": "Security",
+        "created_at": "2026-12-10T19:56:39.490930+00:00",
+        "modified_at": "2026-12-10T19:56:39.490933+00:00"
+      },
+      {
+        "color": "light-blue",
+        "description": "Device type: sprinklers and watering valves",
+        "icon": "mdi:sprinkler",
+        "label_id": "irrigation",
+        "name": "Irrigation",
+        "created_at": "2026-12-10T19:56:39.947001+00:00",
+        "modified_at": "2026-12-10T19:56:39.947004+00:00"
+      },
+      {
+        "color": "purple",
+        "description": "Device type: Echo / Alexa devices",
+        "icon": "mdi:microphone-message",
+        "label_id": "voice_assistant",
+        "name": "Voice Assistant",
+        "created_at": "2026-12-10T19:56:40.374044+00:00",
+        "modified_at": "2026-12-10T19:56:40.374046+00:00"
+      },
+      {
+        "color": "light-green",
+        "description": "Device type: phones, tablets, laptops",
+        "icon": "mdi:cellphone",
+        "label_id": "personal_device",
+        "name": "Personal Device",
+        "created_at": "2026-12-10T19:56:40.793267+00:00",
+        "modified_at": "2026-12-10T19:56:40.793270+00:00"
+      }
+    ]
+  }
+}

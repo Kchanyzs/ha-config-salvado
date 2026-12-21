@@ -1,0 +1,696 @@
+{
+  "version": 1,
+  "minor_version": 1,
+  "key": "lovelace.lw_floorplan",
+  "data": {
+    "config": {
+      "views": [
+        {
+          "cards": [
+            {
+              "elements": [
+                {
+                  "entity": "light.lw_living_alexa_group",
+                  "hold_action": {
+                    "action": "none"
+                  },
+                  "image": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='1' height='1'/>",
+                  "state_image": {
+                    "off": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='1' height='1'/>",
+                    "on": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='-94 -396 1598 1776' width='1598' height='1776'><path d='M4.3 209 L207.7 209 L207.7 1 L536.4 1 L567.5 38 L567.5 939 L4.3 939 Z' fill='%23ffb300' fill-opacity='.45'/></svg>"
+                  },
+                  "style": {
+                    "left": "50%",
+                    "pointer-events": "none",
+                    "top": "50%",
+                    "width": "100%"
+                  },
+                  "tap_action": {
+                    "action": "none"
+                  },
+                  "type": "image"
+                },
+                {
+                  "entity": "light.lw_dining_alexa_group",
+                  "hold_action": {
+                    "action": "none"
+                  },
+                  "image": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='1' height='1'/>",
+                  "state_image": {
+                    "off": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='1' height='1'/>",
+                    "on": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='-94 -396 1598 1776' width='1598' height='1776'><path d='M993.6 -196 L797.6 -196 L742 -231 L676.7 -245 L615.6 -228 L558.9 -177 L530 -114 L521.4 -35 L588.9 -35 L588.9 397 L713.1 397 C717.9 386 731 346 742 330 C753.2 313 764 307 780 298 C796.6 288 812 278 838 274 C864.7 270 915 279 939 273 C963.2 267 975 250 984 238 C993 226 992 206 994 200 Z' fill='%23ffb300' fill-opacity='.45'/></svg>"
+                  },
+                  "style": {
+                    "left": "50%",
+                    "pointer-events": "none",
+                    "top": "50%",
+                    "width": "100%"
+                  },
+                  "tap_action": {
+                    "action": "none"
+                  },
+                  "type": "image"
+                },
+                {
+                  "entity": "light.lw_kitchen_alexa_group",
+                  "hold_action": {
+                    "action": "none"
+                  },
+                  "image": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='1' height='1'/>",
+                  "state_image": {
+                    "off": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='1' height='1'/>",
+                    "on": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='-94 -396 1598 1776' width='1598' height='1776'><path d='M1013.9 -195 L1437.9 -195 L1437.9 444 L1013.9 444 Z' fill='%23ffb300' fill-opacity='.45'/></svg>"
+                  },
+                  "style": {
+                    "left": "50%",
+                    "pointer-events": "none",
+                    "top": "50%",
+                    "width": "100%"
+                  },
+                  "tap_action": {
+                    "action": "none"
+                  },
+                  "type": "image"
+                },
+                {
+                  "entity": "light.lw_bg_hallway_alexa_group",
+                  "hold_action": {
+                    "action": "none"
+                  },
+                  "image": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='1' height='1'/>",
+                  "state_image": {
+                    "off": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='1' height='1'/>",
+                    "on": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='-94 -396 1598 1776' width='1598' height='1776'><path d='M588.9 419 L721.6 419 L721.6 464 L1321.2 464 L1321.2 601 L588.9 601 Z' fill='%23ffb300' fill-opacity='.45'/></svg>"
+                  },
+                  "style": {
+                    "left": "50%",
+                    "pointer-events": "none",
+                    "top": "50%",
+                    "width": "100%"
+                  },
+                  "tap_action": {
+                    "action": "none"
+                  },
+                  "type": "image"
+                },
+                {
+                  "entity": "light.lw_bg_hallway_entrance_ceiling_light",
+                  "hold_action": {
+                    "action": "none"
+                  },
+                  "image": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='1' height='1'/>",
+                  "state_image": {
+                    "off": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='1' height='1'/>",
+                    "on": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='-94 -396 1598 1776' width='1598' height='1776'><path d='M1162.7 601 L1321.2 601 L1321.2 590 L1437.9 590 L1437.9 770 L1162.7 770 Z' fill='%23ffb300' fill-opacity='.45'/></svg>"
+                  },
+                  "style": {
+                    "left": "50%",
+                    "pointer-events": "none",
+                    "top": "50%",
+                    "width": "100%"
+                  },
+                  "tap_action": {
+                    "action": "none"
+                  },
+                  "type": "image"
+                },
+                {
+                  "entity": "light.lw_deck_group",
+                  "hold_action": {
+                    "action": "none"
+                  },
+                  "image": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='1' height='1'/>",
+                  "state_image": {
+                    "off": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='1' height='1'/>",
+                    "on": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='-94 -396 1598 1776' width='1598' height='1776'><path d='M599.6 632 L1129.6 632 L1129.6 799 L751.6 799 L751.6 1314 L-27 1314 L-27 969 L595.3 969 Z' fill='%23ffb300' fill-opacity='.45'/></svg>"
+                  },
+                  "style": {
+                    "left": "50%",
+                    "pointer-events": "none",
+                    "top": "50%",
+                    "width": "100%"
+                  },
+                  "tap_action": {
+                    "action": "none"
+                  },
+                  "type": "image"
+                },
+                {
+                  "entity": "light.lw_living_alexa_group",
+                  "hold_action": {
+                    "action": "more-info"
+                  },
+                  "icon": "mdi:sofa",
+                  "style": {
+                    "--mdc-icon-size": "34px",
+                    "left": "23.54%",
+                    "top": "52.16%"
+                  },
+                  "tap_action": {
+                    "action": "toggle"
+                  },
+                  "type": "state-icon"
+                },
+                {
+                  "entity": "light.lw_dining_alexa_group",
+                  "hold_action": {
+                    "action": "more-info"
+                  },
+                  "icon": "mdi:table-chair",
+                  "style": {
+                    "--mdc-icon-size": "34px",
+                    "left": "53.69%",
+                    "top": "30.46%"
+                  },
+                  "tap_action": {
+                    "action": "toggle"
+                  },
+                  "type": "state-icon"
+                },
+                {
+                  "entity": "light.lw_kitchen_alexa_group",
+                  "hold_action": {
+                    "action": "more-info"
+                  },
+                  "icon": "mdi:countertop",
+                  "style": {
+                    "--mdc-icon-size": "34px",
+                    "left": "82.56%",
+                    "top": "31.99%"
+                  },
+                  "tap_action": {
+                    "action": "toggle"
+                  },
+                  "type": "state-icon"
+                },
+                {
+                  "entity": "light.lw_bg_hallway_alexa_group",
+                  "hold_action": {
+                    "action": "more-info"
+                  },
+                  "icon": "mdi:door",
+                  "style": {
+                    "--mdc-icon-size": "34px",
+                    "left": "63.06%",
+                    "top": "55.17%"
+                  },
+                  "tap_action": {
+                    "action": "toggle"
+                  },
+                  "type": "state-icon"
+                },
+                {
+                  "entity": "light.lw_bg_hallway_entrance_ceiling_light",
+                  "hold_action": {
+                    "action": "more-info"
+                  },
+                  "icon": "mdi:door-open",
+                  "style": {
+                    "--mdc-icon-size": "34px",
+                    "left": "87.34%",
+                    "top": "63.42%"
+                  },
+                  "tap_action": {
+                    "action": "toggle"
+                  },
+                  "type": "state-icon"
+                },
+                {
+                  "entity": "light.lw_deck_group",
+                  "hold_action": {
+                    "action": "more-info"
+                  },
+                  "icon": "mdi:string-lights",
+                  "style": {
+                    "--mdc-icon-size": "34px",
+                    "left": "23.54%",
+                    "top": "89.54%"
+                  },
+                  "tap_action": {
+                    "action": "toggle"
+                  },
+                  "type": "state-icon"
+                }
+              ],
+              "image": "/local/floorplan/begane_grond.svg",
+              "type": "picture-elements"
+            }
+          ],
+          "icon": "mdi:home-floor-0",
+          "path": "bg",
+          "title": "Begane grond",
+          "type": "panel"
+        },
+        {
+          "cards": [
+            {
+              "elements": [
+                {
+                  "entity": "light.lw_jose_office_alexa_group",
+                  "hold_action": {
+                    "action": "none"
+                  },
+                  "image": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='1' height='1'/>",
+                  "state_image": {
+                    "off": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='1' height='1'/>",
+                    "on": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='-94 -396 1598 1776' width='1598' height='1776'><path d='M207.8 7 L507.8 7 L507.8 272 L568.6 272 L568.6 420 L111.8 420 L111.8 206 L207.8 206 Z' fill='%23ffb300' fill-opacity='.45'/></svg>"
+                  },
+                  "style": {
+                    "left": "50%",
+                    "pointer-events": "none",
+                    "top": "50%",
+                    "width": "100%"
+                  },
+                  "tap_action": {
+                    "action": "none"
+                  },
+                  "type": "image"
+                },
+                {
+                  "entity": "light.bathroom",
+                  "hold_action": {
+                    "action": "none"
+                  },
+                  "image": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='1' height='1'/>",
+                  "state_image": {
+                    "off": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='1' height='1'/>",
+                    "on": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='-94 -396 1598 1776' width='1598' height='1776'><path d='M509.8 6 L994.1 6 L994.1 254 L509.8 254 Z' fill='%23ffb300' fill-opacity='.45'/></svg>"
+                  },
+                  "style": {
+                    "left": "50%",
+                    "pointer-events": "none",
+                    "top": "50%",
+                    "width": "100%"
+                  },
+                  "tap_action": {
+                    "action": "none"
+                  },
+                  "type": "image"
+                },
+                {
+                  "entity": "light.1st_hallway",
+                  "hold_action": {
+                    "action": "none"
+                  },
+                  "image": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='1' height='1'/>",
+                  "state_image": {
+                    "off": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='1' height='1'/>",
+                    "on": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='-94 -396 1598 1776' width='1598' height='1776'><path d='M588.2 274 L710.8 274 L710.8 486 L992.2 486 L992.2 578 L588.2 578 Z' fill='%23ffb300' fill-opacity='.45'/></svg>"
+                  },
+                  "style": {
+                    "left": "50%",
+                    "pointer-events": "none",
+                    "top": "50%",
+                    "width": "100%"
+                  },
+                  "tap_action": {
+                    "action": "none"
+                  },
+                  "type": "image"
+                },
+                {
+                  "entity": "light.lw_master_alexa_group",
+                  "hold_action": {
+                    "action": "none"
+                  },
+                  "image": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='1' height='1'/>",
+                  "state_image": {
+                    "off": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='1' height='1'/>",
+                    "on": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='-94 -396 1598 1776' width='1598' height='1776'><path d='M845.1 -89 L1311.8 -89 L1311.8 580 L1012.7 580 L1012.7 -13 L845.1 -13 Z' fill='%23ffb300' fill-opacity='.45'/></svg>"
+                  },
+                  "style": {
+                    "left": "50%",
+                    "pointer-events": "none",
+                    "top": "50%",
+                    "width": "100%"
+                  },
+                  "tap_action": {
+                    "action": "none"
+                  },
+                  "type": "image"
+                },
+                {
+                  "entity": "light.lw_jose_office_alexa_group",
+                  "hold_action": {
+                    "action": "more-info"
+                  },
+                  "icon": "mdi:desk",
+                  "style": {
+                    "--mdc-icon-size": "34px",
+                    "left": "26.83%",
+                    "top": "43.30%"
+                  },
+                  "tap_action": {
+                    "action": "toggle"
+                  },
+                  "type": "state-icon"
+                },
+                {
+                  "entity": "light.bathroom",
+                  "hold_action": {
+                    "action": "more-info"
+                  },
+                  "icon": "mdi:bathtub",
+                  "style": {
+                    "--mdc-icon-size": "34px",
+                    "left": "52.90%",
+                    "top": "32.29%"
+                  },
+                  "tap_action": {
+                    "action": "toggle"
+                  },
+                  "type": "state-icon"
+                },
+                {
+                  "entity": "light.1st_hallway",
+                  "hold_action": {
+                    "action": "more-info"
+                  },
+                  "icon": "mdi:stairs",
+                  "style": {
+                    "--mdc-icon-size": "34px",
+                    "left": "55.05%",
+                    "top": "54.89%"
+                  },
+                  "tap_action": {
+                    "action": "toggle"
+                  },
+                  "type": "state-icon"
+                },
+                {
+                  "entity": "light.lw_master_alexa_group",
+                  "hold_action": {
+                    "action": "more-info"
+                  },
+                  "icon": "mdi:bed-king",
+                  "style": {
+                    "--mdc-icon-size": "34px",
+                    "left": "77.69%",
+                    "top": "37.79%"
+                  },
+                  "tap_action": {
+                    "action": "toggle"
+                  },
+                  "type": "state-icon"
+                }
+              ],
+              "image": "/local/floorplan/eerste_verdieping.svg",
+              "type": "picture-elements"
+            }
+          ],
+          "icon": "mdi:home-floor-1",
+          "path": "eerste",
+          "title": "1e verdieping",
+          "type": "panel"
+        },
+        {
+          "cards": [
+            {
+              "elements": [
+                {
+                  "entity": "light.ellas_room",
+                  "hold_action": {
+                    "action": "none"
+                  },
+                  "image": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='1' height='1'/>",
+                  "state_image": {
+                    "off": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='1' height='1'/>",
+                    "on": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='-58 -58 1144 762' width='1144' height='762'><path d='M109.3 111 L422 111 L422 577 L334.5 577 L334.5 536 L109.3 536 Z' fill='%23ffb300' fill-opacity='.45'/></svg>"
+                  },
+                  "style": {
+                    "left": "50%",
+                    "pointer-events": "none",
+                    "top": "50%",
+                    "width": "100%"
+                  },
+                  "tap_action": {
+                    "action": "none"
+                  },
+                  "type": "image"
+                },
+                {
+                  "entity": "light.attic",
+                  "hold_action": {
+                    "action": "none"
+                  },
+                  "image": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='1' height='1'/>",
+                  "state_image": {
+                    "off": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='1' height='1'/>",
+                    "on": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='-58 -58 1144 762' width='1144' height='762'><path d='M438.8 421 L688.8 421 L688.8 577 L438.8 577 Z' fill='%23ffb300' fill-opacity='.45'/></svg>"
+                  },
+                  "style": {
+                    "left": "50%",
+                    "pointer-events": "none",
+                    "top": "50%",
+                    "width": "100%"
+                  },
+                  "tap_action": {
+                    "action": "none"
+                  },
+                  "type": "image"
+                },
+                {
+                  "entity": "light.ellas_room",
+                  "hold_action": {
+                    "action": "more-info"
+                  },
+                  "icon": "mdi:bed",
+                  "style": {
+                    "--mdc-icon-size": "34px",
+                    "left": "28.57%",
+                    "top": "57.16%"
+                  },
+                  "tap_action": {
+                    "action": "toggle"
+                  },
+                  "type": "state-icon"
+                },
+                {
+                  "entity": "light.attic",
+                  "hold_action": {
+                    "action": "more-info"
+                  },
+                  "icon": "mdi:stairs",
+                  "style": {
+                    "--mdc-icon-size": "34px",
+                    "left": "54.37%",
+                    "top": "79.44%"
+                  },
+                  "tap_action": {
+                    "action": "toggle"
+                  },
+                  "type": "state-icon"
+                }
+              ],
+              "image": "/local/floorplan/tweede_verdieping.svg",
+              "type": "picture-elements"
+            }
+          ],
+          "icon": "mdi:home-floor-2",
+          "path": "zolder",
+          "title": "2e verdieping",
+          "type": "panel"
+        },
+        {
+          "cards": [
+            {
+              "elements": [
+                {
+                  "entity": "light.lw_gym_alexa_group",
+                  "hold_action": {
+                    "action": "none"
+                  },
+                  "image": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='1' height='1'/>",
+                  "state_image": {
+                    "off": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='1' height='1'/>",
+                    "on": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='-94 -396 1598 1776' width='1598' height='1776'><path d='M7.3 0 L517.7 0 L566.5 19 L566.5 754 L7.3 754 Z' fill='%23ffb300' fill-opacity='.45'/></svg>"
+                  },
+                  "style": {
+                    "left": "50%",
+                    "pointer-events": "none",
+                    "top": "50%",
+                    "width": "100%"
+                  },
+                  "tap_action": {
+                    "action": "none"
+                  },
+                  "type": "image"
+                },
+                {
+                  "entity": "light.lw_sauna_led_strip",
+                  "hold_action": {
+                    "action": "none"
+                  },
+                  "image": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='1' height='1'/>",
+                  "state_image": {
+                    "off": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='1' height='1'/>",
+                    "on": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='-94 -396 1598 1776' width='1598' height='1776'><path d='M7.3 774 L567.6 774 L567.6 934 L7.3 934 Z' fill='%23ffb300' fill-opacity='.45'/></svg>"
+                  },
+                  "style": {
+                    "left": "50%",
+                    "pointer-events": "none",
+                    "top": "50%",
+                    "width": "100%"
+                  },
+                  "tap_action": {
+                    "action": "none"
+                  },
+                  "type": "image"
+                },
+                {
+                  "entity": "light.lw_bio_light_group",
+                  "hold_action": {
+                    "action": "none"
+                  },
+                  "image": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='1' height='1'/>",
+                  "state_image": {
+                    "off": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='1' height='1'/>",
+                    "on": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='-94 -396 1598 1776' width='1598' height='1776'><path d='M587.3 419 L587.3 8 C539.3 -28 534 -49 533 -66 C532.7 -84 533 -106 537 -123 C541.6 -140 545 -154 558 -169 C571.6 -185 590 -206 618 -216 C644.5 -227 694 -233 720 -234 C746.9 -235 762 -227 776 -221 C790.9 -216 798 -209 807 -201 C815.3 -192 821 -187 828 -173 C836.3 -158 849 -124 853 -114 L990.6 -144 L990.6 265 L860.7 265 A152.8 153 0 0 0 709 419 Z' fill='%23ffb300' fill-opacity='.45'/></svg>"
+                  },
+                  "style": {
+                    "left": "50%",
+                    "pointer-events": "none",
+                    "top": "50%",
+                    "width": "100%"
+                  },
+                  "tap_action": {
+                    "action": "none"
+                  },
+                  "type": "image"
+                },
+                {
+                  "entity": "light.lw_basement_hallway_hue_group",
+                  "hold_action": {
+                    "action": "none"
+                  },
+                  "image": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='1' height='1'/>",
+                  "state_image": {
+                    "off": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='1' height='1'/>",
+                    "on": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='-94 -396 1598 1776' width='1598' height='1776'><path d='M587.3 440 L727.7 440 A133.1 133 0 0 1 861 286 L990.6 286 L990.6 585 L587.3 585 Z M803.5 -230 L888.8 -330 C897.8 -317 927 -286 943 -257 C958.4 -227 976 -170 982 -153 L863.8 -132 C857.9 -138 838 -152 828 -168 C818.4 -185 808 -220 804 -230 Z' fill='%23ffb300' fill-opacity='.45'/></svg>"
+                  },
+                  "style": {
+                    "left": "50%",
+                    "pointer-events": "none",
+                    "top": "50%",
+                    "width": "100%"
+                  },
+                  "tap_action": {
+                    "action": "none"
+                  },
+                  "type": "image"
+                },
+                {
+                  "entity": "light.lw_garage_main_lights",
+                  "hold_action": {
+                    "action": "none"
+                  },
+                  "image": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='1' height='1'/>",
+                  "state_image": {
+                    "off": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='1' height='1'/>",
+                    "on": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='-94 -396 1598 1776' width='1598' height='1776'><path d='M1010.4 -328 L1413.7 -328 L1413.7 757 L1010.4 757 Z' fill='%23ffb300' fill-opacity='.45'/></svg>"
+                  },
+                  "style": {
+                    "left": "50%",
+                    "pointer-events": "none",
+                    "top": "50%",
+                    "width": "100%"
+                  },
+                  "tap_action": {
+                    "action": "none"
+                  },
+                  "type": "image"
+                },
+                {
+                  "entity": "light.lw_gym_alexa_group",
+                  "hold_action": {
+                    "action": "more-info"
+                  },
+                  "icon": "mdi:dumbbell",
+                  "style": {
+                    "--mdc-icon-size": "34px",
+                    "left": "23.78%",
+                    "top": "46.21%"
+                  },
+                  "tap_action": {
+                    "action": "toggle"
+                  },
+                  "type": "state-icon"
+                },
+                {
+                  "entity": "light.lw_sauna_led_strip",
+                  "hold_action": {
+                    "action": "more-info"
+                  },
+                  "icon": "mdi:hot-tub",
+                  "style": {
+                    "--mdc-icon-size": "34px",
+                    "left": "23.83%",
+                    "top": "73.09%"
+                  },
+                  "tap_action": {
+                    "action": "toggle"
+                  },
+                  "type": "state-icon"
+                },
+                {
+                  "entity": "light.lw_bio_light_group",
+                  "hold_action": {
+                    "action": "more-info"
+                  },
+                  "icon": "mdi:projector",
+                  "style": {
+                    "--mdc-icon-size": "34px",
+                    "left": "52.48%",
+                    "top": "28.07%"
+                  },
+                  "tap_action": {
+                    "action": "toggle"
+                  },
+                  "type": "state-icon"
+                },
+                {
+                  "entity": "light.lw_basement_hallway_hue_group",
+                  "hold_action": {
+                    "action": "more-info"
+                  },
+                  "icon": "mdi:stairs",
+                  "style": {
+                    "--mdc-icon-size": "34px",
+                    "left": "57.34%",
+                    "top": "51.13%"
+                  },
+                  "tap_action": {
+                    "action": "toggle"
+                  },
+                  "type": "state-icon"
+                },
+                {
+                  "entity": "light.lw_garage_main_lights",
+                  "hold_action": {
+                    "action": "more-info"
+                  },
+                  "icon": "mdi:garage",
+                  "style": {
+                    "--mdc-icon-size": "34px",
+                    "left": "81.69%",
+                    "top": "37.03%"
+                  },
+                  "tap_action": {
+                    "action": "toggle"
+                  },
+                  "type": "state-icon"
+                }
+              ],
+              "image": "/local/floorplan/kelder.svg",
+              "type": "picture-elements"
+            }
+          ],
+          "icon": "mdi:home-floor-negative-1",
+          "path": "kelder",
+          "title": "Kelder",
+          "type": "panel"
+        }
+      ]
+    }
+  }
+}

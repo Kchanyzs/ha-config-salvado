@@ -1,0 +1,69 @@
+{
+  "version": 1,
+  "minor_version": 1,
+  "key": "input_boolean",
+  "data": {
+    "items": [
+      {
+        "id": "lw_garage_manual_mode",
+        "name": "LW-Garage-Manual Mode",
+        "icon": "mdi:hand-back-right"
+      },
+      {
+        "id": "lw_gym_manual_mode",
+        "name": "LW-Gym-Manual Mode",
+        "icon": "mdi:hand-back-right"
+      },
+      {
+        "id": "lw_general_cold_night_mode",
+        "name": "LW-General-Cold Night Mode",
+        "icon": "mdi:snowflake-thermometer"
+      },
+      {
+        "id": "lw_laundry_washer_needs_emptying",
+        "name": "LW-Laundry-Washer Needs Emptying",
+        "icon": "mdi:washing-machine-alert"
+      },
+      {
+        "id": "wall_panel_show_info",
+        "name": "Wall Panel Show Info",
+        "icon": "mdi:information-outline"
+      },
+      {
+        "id": "wall_panel_show_photos",
+        "name": "Wall Panel Show Photos",
+        "icon": "mdi:image-multiple"
+      },
+      {
+        "id": "notify_jose_quiet_hours",
+        "name": "Notify Jose - Quiet Hours",
+        "icon": "mdi:sleep"
+      },
+      {
+        "id": "notify_meike_quiet_hours",
+        "name": "Notify Meike - Quiet Hours",
+        "icon": "mdi:sleep"
+      },
+      {
+        "id": "notify_ella_quiet_hours",
+        "name": "Notify Ella - Quiet Hours",
+        "icon": "mdi:sleep"
+      },
+      {
+        "id": "wall_announcement_read_aloud",
+        "name": "Wall Announcement Read Aloud",
+        "icon": "mdi:speaker-message"
+      },
+      {
+        "id": "notify_stijn_quiet_hours",
+        "name": "Notify Stijn - Quiet Hours",
+        "icon": "mdi:sleep"
+      },
+      {
+        "id": "lw_laundry_dryer_running",
+        "name": "LW-Laundry-Dryer Running",
+        "icon": "mdi:tumble-dryer"
+      }
+    ]
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "minor_version": 1,
+  "key": "counter",
+  "data": {
+    "items": [
+      {
+        "id": "sinterklaas_brick_hits",
+        "name": "Sinterklaas Brick Hits",
+        "icon": "mdi:sword-cross",
+        "initial": 0,
+        "maximum": 5,
+        "minimum": 0,
+        "restore": false,
+        "step": 1
+      }
+    ]
+  }
+}

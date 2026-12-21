@@ -1,0 +1,217 @@
+{
+  "version": 1,
+  "minor_version": 1,
+  "key": "lovelace.wall_announcements",
+  "data": {
+    "config": {
+      "views": [
+        {
+          "max_columns": 2,
+          "path": "announce",
+          "sections": [
+            {
+              "cards": [
+                {
+                  "heading": "On the kitchen tablet now",
+                  "heading_style": "title",
+                  "icon": "mdi:tablet-dashboard",
+                  "type": "heading"
+                },
+                {
+                  "content": "{% if is_state('timer.wall_announcement', 'active') %}{% set f = states('input_text.wall_announcement_from') %}{% set end = state_attr('timer.wall_announcement', 'finishes_at') %}**📢 {{ states('input_text.wall_announcement') }}**\n\n<small>{{ ('From ' ~ f ~ ' · ') if f not in ['', 'unknown', 'unavailable'] else '' }}on screen until {{ as_local(as_datetime(end)).strftime('%H:%M') if end else '…' }}</small>{% else %}<small>Nothing on screen right now.</small>{% endif %}",
+                  "grid_options": {
+                    "columns": "full"
+                  },
+                  "type": "markdown"
+                },
+                {
+                  "color": "red",
+                  "entity": "script.wall_announce_clear",
+                  "grid_options": {
+                    "columns": "full"
+                  },
+                  "icon": "mdi:close-circle",
+                  "name": "Take it off the screen",
+                  "tap_action": {
+                    "action": "perform-action",
+                    "perform_action": "script.wall_announce_clear"
+                  },
+                  "type": "tile",
+                  "visibility": [
+                    {
+                      "condition": "state",
+                      "entity": "timer.wall_announcement",
+                      "state": "active"
+                    }
+                  ]
+                }
+              ],
+              "type": "grid"
+            },
+            {
+              "cards": [
+                {
+                  "heading": "Quick messages",
+                  "heading_style": "title",
+                  "icon": "mdi:lightning-bolt",
+                  "type": "heading"
+                },
+                {
+                  "grid_options": {
+                    "columns": 6,
+                    "rows": 2
+                  },
+                  "icon": "mdi:home-import-outline",
+                  "name": "On my way home",
+                  "show_state": false,
+                  "tap_action": {
+                    "action": "perform-action",
+                    "data": {
+                      "message": "On my way home"
+                    },
+                    "perform_action": "script.wall_announce"
+                  },
+                  "type": "button"
+                },
+                {
+                  "grid_options": {
+                    "columns": 6,
+                    "rows": 2
+                  },
+                  "icon": "mdi:silverware-fork-knife",
+                  "name": "Dinner is ready",
+                  "show_state": false,
+                  "tap_action": {
+                    "action": "perform-action",
+                    "data": {
+                      "message": "Dinner is ready!"
+                    },
+                    "perform_action": "script.wall_announce"
+                  },
+                  "type": "button"
+                },
+                {
+                  "grid_options": {
+                    "columns": 6,
+                    "rows": 2
+                  },
+                  "icon": "mdi:car",
+                  "name": "Time to leave",
+                  "show_state": false,
+                  "tap_action": {
+                    "action": "perform-action",
+                    "data": {
+                      "message": "Time to leave, shoes and coats on!"
+                    },
+                    "perform_action": "script.wall_announce"
+                  },
+                  "type": "button"
+                },
+                {
+                  "grid_options": {
+                    "columns": 6,
+                    "rows": 2
+                  },
+                  "icon": "mdi:stairs-down",
+                  "name": "Come downstairs",
+                  "show_state": false,
+                  "tap_action": {
+                    "action": "perform-action",
+                    "data": {
+                      "message": "Please come downstairs"
+                    },
+                    "perform_action": "script.wall_announce"
+                  },
+                  "type": "button"
+                },
+                {
+                  "grid_options": {
+                    "columns": 6,
+                    "rows": 2
+                  },
+                  "icon": "mdi:clock-alert-outline",
+                  "name": "Running late",
+                  "show_state": false,
+                  "tap_action": {
+                    "action": "perform-action",
+                    "data": {
+                      "message": "Running a bit late, start without me"
+                    },
+                    "perform_action": "script.wall_announce"
+                  },
+                  "type": "button"
+                },
+                {
+                  "grid_options": {
+                    "columns": 6,
+                    "rows": 2
+                  },
+                  "icon": "mdi:volume-off",
+                  "name": "Screen only",
+                  "show_state": false,
+                  "tap_action": {
+                    "action": "perform-action",
+                    "data": {
+                      "message": "On my way home",
+                      "read_aloud": false
+                    },
+                    "perform_action": "script.wall_announce"
+                  },
+                  "type": "button"
+                }
+              ],
+              "type": "grid"
+            },
+            {
+              "cards": [
+                {
+                  "heading": "Write your own",
+                  "heading_style": "title",
+                  "icon": "mdi:pencil",
+                  "type": "heading"
+                },
+                {
+                  "entities": [
+                    {
+                      "entity": "input_text.wall_announcement_draft",
+                      "name": "Message"
+                    },
+                    {
+                      "entity": "input_number.wall_announcement_minutes",
+                      "name": "Show for"
+                    },
+                    {
+                      "entity": "input_boolean.wall_announcement_read_aloud",
+                      "name": "Read aloud on all Echos"
+                    }
+                  ],
+                  "grid_options": {
+                    "columns": "full"
+                  },
+                  "type": "entities"
+                },
+                {
+                  "color": "blue",
+                  "entity": "script.wall_announce_draft",
+                  "grid_options": {
+                    "columns": "full"
+                  },
+                  "icon": "mdi:send",
+                  "name": "Send to kitchen",
+                  "tap_action": {
+                    "action": "perform-action",
+                    "perform_action": "script.wall_announce_draft"
+                  },
+                  "type": "tile"
+                }
+              ],
+              "type": "grid"
+            }
+          ],
+          "title": "Announce",
+          "type": "sections"
+        }
+      ]
+    }
+  }
+}

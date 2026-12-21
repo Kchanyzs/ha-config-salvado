@@ -1,0 +1,801 @@
+- id: '1698588635395'
+  name: LW-Living-Lamps 50%
+  entities:
+    light.lw_living_spot_10:
+      color_mode: color_temp
+      brightness: 26
+      color_temp_kelvin: 2000
+      color_temp: 500
+      state: 'on'
+    light.lw_living_spot_13:
+      color_mode: color_temp
+      brightness: 26
+      color_temp_kelvin: 2000
+      color_temp: 500
+      state: 'on'
+    light.lw_living_spot_14:
+      color_mode: color_temp
+      brightness: 26
+      color_temp_kelvin: 2000
+      color_temp: 500
+      state: 'on'
+    light.lw_living_spot_15:
+      color_mode: color_temp
+      brightness: 26
+      color_temp_kelvin: 2000
+      color_temp: 500
+      state: 'on'
+    light.lw_living_spot_16:
+      color_mode: color_temp
+      brightness: 26
+      color_temp_kelvin: 2000
+      color_temp: 500
+      state: 'on'
+    light.lw_dining_tripod_lamp:
+      effect_list:
+      - None
+      - candle
+      supported_color_modes:
+      - brightness
+      color_mode: brightness
+      brightness: 128
+      effect: None
+      mode: normal
+      dynamics: none
+      friendly_name: LW-table-lamp
+      supported_features: 44
+      state: 'on'
+    light.lw_living_standing_lamp:
+      effect_list:
+      - None
+      - candle
+      supported_color_modes:
+      - brightness
+      color_mode: brightness
+      brightness: 125
+      effect: None
+      mode: normal
+      dynamics: none
+      friendly_name: LW-standing-lamp
+      supported_features: 44
+      state: 'on'
+    light.lw_living_fireplace_lamp:
+      min_color_temp_kelvin: 2000
+      max_color_temp_kelvin: 6535
+      min_mireds: 153
+      max_mireds: 500
+      effect_list:
+      - None
+      - candle
+      - fire
+      - prism
+      supported_color_modes:
+      - color_temp
+      - xy
+      color_mode: color_temp
+      brightness: 128
+      color_temp_kelvin: 2000
+      color_temp: 500
+      hs_color:
+      - 30.601
+      - 94.547
+      rgb_color:
+      - 255
+      - 136
+      - 13
+      xy_color:
+      - 0.599
+      - 0.382
+      effect: None
+      mode: normal
+      dynamics: none
+      friendly_name: LW-fireplace-lamp
+      supported_features: 44
+      state: 'on'
+    light.lw_living_spot_11:
+      color_mode: color_temp
+      brightness: 26
+      color_temp_kelvin: 2000
+      color_temp: 500
+      state: 'on'
+    light.lw_living_spot_12:
+      color_mode: color_temp
+      brightness: 26
+      color_temp_kelvin: 2000
+      color_temp: 500
+      state: 'on'
+    light.lw_living_light_bar:
+      min_color_temp_kelvin: 2000
+      max_color_temp_kelvin: 6535
+      min_mireds: 153
+      max_mireds: 500
+      supported_color_modes:
+      - brightness
+      - color_temp
+      - hs
+      color_mode: color_temp
+      brightness: 130
+      color_temp_kelvin: 2000
+      color_temp: 500
+      hs_color:
+      - 30.601
+      - 94.547
+      rgb_color:
+      - 255
+      - 136
+      - 13
+      xy_color:
+      - 0.599
+      - 0.382
+      icon: mdi:led-strip-variant
+      friendly_name: LW-Living-Light Bar
+      supported_features: 0
+      state: 'on'
+  metadata: {}
+- id: '1698588746864'
+  name: LW-Living-OFF
+  entities:
+    light.lw_living_spot_10:
+      state: 'off'
+    light.lw_living_spot_12:
+      state: 'off'
+    light.lw_living_spot_13:
+      state: 'off'
+    light.lw_living_spot_14:
+      state: 'off'
+    light.lw_living_spot_15:
+      state: 'off'
+    light.lw_living_spot_16:
+      state: 'off'
+    light.lw_dining_tripod_lamp:
+      effect_list:
+      - None
+      - candle
+      supported_color_modes:
+      - brightness
+      mode: normal
+      dynamics: none
+      friendly_name: LW-table-lamp
+      supported_features: 44
+      state: 'off'
+    light.lw_living_standing_lamp:
+      effect_list:
+      - None
+      - candle
+      supported_color_modes:
+      - brightness
+      mode: normal
+      dynamics: none
+      friendly_name: LW-standing-lamp
+      supported_features: 44
+      state: 'off'
+    light.lw_living_fireplace_lamp:
+      min_color_temp_kelvin: 2000
+      max_color_temp_kelvin: 6535
+      min_mireds: 153
+      max_mireds: 500
+      effect_list:
+      - None
+      - candle
+      - fire
+      - prism
+      supported_color_modes:
+      - color_temp
+      - xy
+      mode: normal
+      dynamics: none
+      friendly_name: LW-fireplace-lamp
+      supported_features: 44
+      state: 'off'
+    light.lw_living_spot_11:
+      state: 'off'
+    light.lw_living_light_bar:
+      min_color_temp_kelvin: 2000
+      max_color_temp_kelvin: 6535
+      min_mireds: 153
+      max_mireds: 500
+      supported_color_modes:
+      - brightness
+      - color_temp
+      - hs
+      icon: mdi:led-strip-variant
+      friendly_name: LW-Living-Light Bar
+      supported_features: 0
+      state: 'off'
+  metadata: {}
+- id: '1698588910130'
+  name: LW-Living-10%
+  entities:
+    light.lw_living_spot_10:
+      color_mode: color_temp
+      brightness: 26
+      color_temp_kelvin: 2000
+      color_temp: 500
+      state: 'on'
+    light.lw_living_spot_12:
+      color_mode: color_temp
+      brightness: 26
+      color_temp_kelvin: 2000
+      color_temp: 500
+      state: 'on'
+    light.lw_living_spot_13:
+      color_mode: color_temp
+      brightness: 26
+      color_temp_kelvin: 2000
+      color_temp: 500
+      state: 'on'
+    light.lw_living_spot_14:
+      color_mode: color_temp
+      brightness: 23
+      color_temp_kelvin: 2000
+      color_temp: 500
+      state: 'on'
+    light.lw_living_spot_15:
+      color_mode: color_temp
+      brightness: 26
+      color_temp_kelvin: 2000
+      color_temp: 500
+      state: 'on'
+    light.lw_living_spot_16:
+      color_mode: color_temp
+      brightness: 26
+      color_temp_kelvin: 2000
+      color_temp: 500
+      state: 'on'
+    light.lw_dining_tripod_lamp:
+      effect_list:
+      - None
+      - candle
+      supported_color_modes:
+      - brightness
+      color_mode: brightness
+      brightness: 26
+      effect: None
+      mode: normal
+      dynamics: none
+      friendly_name: LW-table-lamp
+      supported_features: 44
+      state: 'on'
+    light.lw_living_standing_lamp:
+      effect_list:
+      - None
+      - candle
+      supported_color_modes:
+      - brightness
+      color_mode: brightness
+      brightness: 26
+      effect: None
+      mode: normal
+      dynamics: none
+      friendly_name: LW-standing-lamp
+      supported_features: 44
+      state: 'on'
+    light.lw_living_fireplace_lamp:
+      min_color_temp_kelvin: 2000
+      max_color_temp_kelvin: 6535
+      min_mireds: 153
+      max_mireds: 500
+      effect_list:
+      - None
+      - candle
+      - fire
+      - prism
+      supported_color_modes:
+      - color_temp
+      - xy
+      color_mode: color_temp
+      brightness: 71
+      color_temp_kelvin: 2000
+      color_temp: 500
+      hs_color:
+      - 30.601
+      - 94.547
+      rgb_color:
+      - 255
+      - 136
+      - 13
+      xy_color:
+      - 0.599
+      - 0.382
+      effect: None
+      mode: normal
+      dynamics: none
+      friendly_name: LW-fireplace-lamp
+      supported_features: 44
+      state: 'on'
+    light.lw_living_spot_11:
+      color_mode: color_temp
+      brightness: 26
+      color_temp_kelvin: 2000
+      color_temp: 500
+      state: 'on'
+    light.lw_living_light_bar:
+      min_color_temp_kelvin: 2000
+      max_color_temp_kelvin: 6535
+      min_mireds: 153
+      max_mireds: 500
+      supported_color_modes:
+      - brightness
+      - color_temp
+      - hs
+      color_mode: color_temp
+      brightness: 23
+      color_temp_kelvin: 2000
+      color_temp: 500
+      hs_color:
+      - 30.601
+      - 94.547
+      rgb_color:
+      - 255
+      - 136
+      - 13
+      xy_color:
+      - 0.599
+      - 0.382
+      icon: mdi:led-strip-variant
+      friendly_name: LW-Living-Light Bar
+      supported_features: 0
+      state: 'on'
+  metadata: {}
+- id: '1698588972062'
+  name: LW-Living-100%
+  entities:
+    light.lw_living_spot_10:
+      color_mode: color_temp
+      brightness: 255
+      color_temp_kelvin: 2000
+      color_temp: 500
+      state: 'on'
+    light.lw_living_spot_12:
+      color_mode: color_temp
+      brightness: 255
+      color_temp_kelvin: 2000
+      color_temp: 500
+      state: 'on'
+    light.lw_living_spot_13:
+      color_mode: color_temp
+      brightness: 255
+      color_temp_kelvin: 2000
+      color_temp: 500
+      state: 'on'
+    light.lw_living_spot_14:
+      color_mode: color_temp
+      brightness: 255
+      color_temp_kelvin: 2000
+      color_temp: 500
+      state: 'on'
+    light.lw_living_spot_15:
+      color_mode: color_temp
+      brightness: 255
+      color_temp_kelvin: 2000
+      color_temp: 500
+      state: 'on'
+    light.lw_living_spot_16:
+      color_mode: color_temp
+      brightness: 255
+      color_temp_kelvin: 2000
+      color_temp: 500
+      state: 'on'
+    light.lw_dining_tripod_lamp:
+      effect_list:
+      - None
+      - candle
+      supported_color_modes:
+      - brightness
+      mode: normal
+      dynamics: none
+      friendly_name: LW-table-lamp
+      supported_features: 44
+      color_mode: brightness
+      brightness: 255
+      effect: None
+      state: 'on'
+    light.lw_living_standing_lamp:
+      effect_list:
+      - None
+      - candle
+      supported_color_modes:
+      - brightness
+      mode: normal
+      dynamics: none
+      friendly_name: LW-standing-lamp
+      supported_features: 44
+      color_mode: brightness
+      brightness: 255
+      effect: None
+      state: 'on'
+    light.lw_living_fireplace_lamp:
+      min_color_temp_kelvin: 2000
+      max_color_temp_kelvin: 6535
+      min_mireds: 153
+      max_mireds: 500
+      effect_list:
+      - None
+      - candle
+      - fire
+      - prism
+      supported_color_modes:
+      - color_temp
+      - xy
+      mode: normal
+      dynamics: none
+      friendly_name: LW-fireplace-lamp
+      supported_features: 44
+      color_mode: color_temp
+      brightness: 255
+      color_temp_kelvin: 2732
+      color_temp: 366
+      hs_color:
+      - 28.327
+      - 64.71
+      rgb_color:
+      - 255
+      - 167
+      - 89
+      xy_color:
+      - 0.524
+      - 0.387
+      effect: None
+      state: 'on'
+    light.lw_living_spot_11:
+      color_mode: color_temp
+      brightness: 255
+      color_temp_kelvin: 2000
+      color_temp: 500
+      state: 'on'
+    light.lw_living_light_bar:
+      min_color_temp_kelvin: 2000
+      max_color_temp_kelvin: 6535
+      min_mireds: 153
+      max_mireds: 500
+      supported_color_modes:
+      - brightness
+      - color_temp
+      - hs
+      icon: mdi:led-strip-variant
+      friendly_name: LW-Living-Light Bar
+      supported_features: 0
+      color_mode: color_temp
+      brightness: 255
+      color_temp_kelvin: 2000
+      color_temp: 500
+      hs_color:
+      - 30.601
+      - 94.547
+      rgb_color:
+      - 255
+      - 136
+      - 13
+      xy_color:
+      - 0.599
+      - 0.382
+      state: 'on'
+  metadata: {}
+- id: '1699127719739'
+  name: LW-Kitchen-ON
+  entities:
+    light.lw_kitchen_spot_1:
+      min_color_temp_kelvin: 2000
+      max_color_temp_kelvin: 6535
+      min_mireds: 153
+      max_mireds: 500
+      supported_color_modes:
+      - brightness
+      - color_temp
+      color_mode: color_temp
+      brightness: 129
+      color_temp_kelvin: 2000
+      color_temp: 500
+      hs_color:
+      - 30.601
+      - 94.547
+      rgb_color:
+      - 255
+      - 136
+      - 13
+      xy_color:
+      - 0.599
+      - 0.382
+      friendly_name: LW-Kitchen-Spot-1
+      supported_features: 0
+      state: 'on'
+    light.lw_kitchen_spot_2:
+      min_color_temp_kelvin: 2000
+      max_color_temp_kelvin: 6535
+      min_mireds: 153
+      max_mireds: 500
+      supported_color_modes:
+      - brightness
+      - color_temp
+      color_mode: color_temp
+      brightness: 129
+      color_temp_kelvin: 2000
+      color_temp: 500
+      hs_color:
+      - 30.601
+      - 94.547
+      rgb_color:
+      - 255
+      - 136
+      - 13
+      xy_color:
+      - 0.599
+      - 0.382
+      friendly_name: LW-Kitchen-Spot-2
+      supported_features: 0
+      state: 'on'
+    light.lw_kitchen_spot_3:
+      min_color_temp_kelvin: 2000
+      max_color_temp_kelvin: 6535
+      min_mireds: 153
+      max_mireds: 500
+      supported_color_modes:
+      - brightness
+      - color_temp
+      color_mode: color_temp
+      brightness: 129
+      color_temp_kelvin: 2000
+      color_temp: 500
+      hs_color:
+      - 30.601
+      - 94.547
+      rgb_color:
+      - 255
+      - 136
+      - 13
+      xy_color:
+      - 0.599
+      - 0.382
+      friendly_name: LW-Kitchen-Spot-3
+      supported_features: 0
+      state: 'on'
+    light.lw_kitchen_spot_4:
+      min_color_temp_kelvin: 2000
+      max_color_temp_kelvin: 6535
+      min_mireds: 153
+      max_mireds: 500
+      supported_color_modes:
+      - brightness
+      - color_temp
+      color_mode: color_temp
+      brightness: 129
+      color_temp_kelvin: 2000
+      color_temp: 500
+      hs_color:
+      - 30.601
+      - 94.547
+      rgb_color:
+      - 255
+      - 136
+      - 13
+      xy_color:
+      - 0.599
+      - 0.382
+      friendly_name: LW-Kitchen-Spot-4
+      supported_features: 0
+      state: 'on'
+    light.lw_kitchen_spot_5:
+      min_color_temp_kelvin: 2000
+      max_color_temp_kelvin: 6535
+      min_mireds: 153
+      max_mireds: 500
+      supported_color_modes:
+      - brightness
+      - color_temp
+      color_mode: color_temp
+      brightness: 129
+      color_temp_kelvin: 2000
+      color_temp: 500
+      hs_color:
+      - 30.601
+      - 94.547
+      rgb_color:
+      - 255
+      - 136
+      - 13
+      xy_color:
+      - 0.599
+      - 0.382
+      friendly_name: LW-Kitchen-spot-5
+      supported_features: 0
+      state: 'on'
+    light.lw_kitchen_spot_6:
+      min_color_temp_kelvin: 2000
+      max_color_temp_kelvin: 6535
+      min_mireds: 153
+      max_mireds: 500
+      supported_color_modes:
+      - brightness
+      - color_temp
+      color_mode: color_temp
+      brightness: 129
+      color_temp_kelvin: 2000
+      color_temp: 500
+      hs_color:
+      - 30.601
+      - 94.547
+      rgb_color:
+      - 255
+      - 136
+      - 13
+      xy_color:
+      - 0.599
+      - 0.382
+      friendly_name: LW-Kitchen-spot-6
+      supported_features: 0
+      state: 'on'
+    light.lw_kitchen_spot_7:
+      min_color_temp_kelvin: 2000
+      max_color_temp_kelvin: 6535
+      min_mireds: 153
+      max_mireds: 500
+      supported_color_modes:
+      - brightness
+      - color_temp
+      color_mode: color_temp
+      brightness: 129
+      color_temp_kelvin: 2000
+      color_temp: 500
+      hs_color:
+      - 30.601
+      - 94.547
+      rgb_color:
+      - 255
+      - 136
+      - 13
+      xy_color:
+      - 0.599
+      - 0.382
+      friendly_name: LW-Kitchen-spot-7
+      supported_features: 0
+      state: 'on'
+    light.lw_kitchen_spot_8:
+      min_color_temp_kelvin: 2000
+      max_color_temp_kelvin: 6535
+      min_mireds: 153
+      max_mireds: 500
+      supported_color_modes:
+      - brightness
+      - color_temp
+      friendly_name: LW-Kitchen-spot-8
+      supported_features: 0
+      color_mode: color_temp
+      brightness: 129
+      color_temp_kelvin: 2000
+      color_temp: 500
+      hs_color:
+      - 30.601
+      - 94.547
+      rgb_color:
+      - 255
+      - 136
+      - 13
+      xy_color:
+      - 0.599
+      - 0.382
+      state: 'on'
+  metadata: {}
+- id: '1699127813076'
+  name: LW-Kitchen-OFF
+  entities:
+    light.lw_kitchen_spot_1:
+      min_color_temp_kelvin: 2000
+      max_color_temp_kelvin: 6535
+      min_mireds: 153
+      max_mireds: 500
+      supported_color_modes:
+      - brightness
+      - color_temp
+      friendly_name: LW-Kitchen-Spot-1
+      supported_features: 0
+      state: 'off'
+    light.lw_kitchen_spot_2:
+      min_color_temp_kelvin: 2000
+      max_color_temp_kelvin: 6535
+      min_mireds: 153
+      max_mireds: 500
+      supported_color_modes:
+      - brightness
+      - color_temp
+      friendly_name: LW-Kitchen-Spot-2
+      supported_features: 0
+      state: 'off'
+    light.lw_kitchen_spot_3:
+      min_color_temp_kelvin: 2000
+      max_color_temp_kelvin: 6535
+      min_mireds: 153
+      max_mireds: 500
+      supported_color_modes:
+      - brightness
+      - color_temp
+      friendly_name: LW-Kitchen-Spot-3
+      supported_features: 0
+      state: 'off'
+    light.lw_kitchen_spot_4:
+      min_color_temp_kelvin: 2000
+      max_color_temp_kelvin: 6535
+      min_mireds: 153
+      max_mireds: 500
+      supported_color_modes:
+      - brightness
+      - color_temp
+      friendly_name: LW-Kitchen-Spot-4
+      supported_features: 0
+      state: 'off'
+    light.lw_kitchen_spot_5:
+      min_color_temp_kelvin: 2000
+      max_color_temp_kelvin: 6535
+      min_mireds: 153
+      max_mireds: 500
+      supported_color_modes:
+      - brightness
+      - color_temp
+      friendly_name: LW-Kitchen-spot-5
+      supported_features: 0
+      state: 'off'
+    light.lw_kitchen_spot_6:
+      min_color_temp_kelvin: 2000
+      max_color_temp_kelvin: 6535
+      min_mireds: 153
+      max_mireds: 500
+      supported_color_modes:
+      - brightness
+      - color_temp
+      friendly_name: LW-Kitchen-spot-6
+      supported_features: 0
+      state: 'off'
+    light.lw_kitchen_spot_7:
+      min_color_temp_kelvin: 2000
+      max_color_temp_kelvin: 6535
+      min_mireds: 153
+      max_mireds: 500
+      supported_color_modes:
+      - brightness
+      - color_temp
+      friendly_name: LW-Kitchen-spot-7
+      supported_features: 0
+      state: 'off'
+    light.lw_kitchen_spot_8:
+      min_color_temp_kelvin: 2000
+      max_color_temp_kelvin: 6535
+      min_mireds: 153
+      max_mireds: 500
+      supported_color_modes:
+      - brightness
+      - color_temp
+      friendly_name: LW-Kitchen-spot-8
+      supported_features: 0
+      state: 'off'
+  metadata: {}
+- id: '1699127868276'
+  name: LW-Deck-ON
+  entities:
+    light.lw_deck_string_light:
+      supported_color_modes:
+      - hs
+      color_mode: hs
+      brightness: 64
+      hs_color:
+      - 22
+      - 100
+      rgb_color:
+      - 255
+      - 93
+      - 0
+      xy_color:
+      - 0.651
+      - 0.341
+      friendly_name: LW-Deck-String Light
+      supported_features: 0
+      state: 'on'
+  metadata: {}
+- id: '1699127889077'
+  name: LW-Deck-OFF
+  entities:
+    light.lw_deck_string_light:
+      supported_color_modes:
+      - hs
+      friendly_name: LW-Deck-String Light
+      supported_features: 0
+      state: 'off'
+  metadata: {}
