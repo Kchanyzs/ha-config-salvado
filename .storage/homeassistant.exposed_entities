@@ -13050,13 +13050,6 @@
           }
         }
       },
-      "select.jose_office_lw_jose_office_echo_dot_drop_in": {
-        "assistants": {
-          "cloud.alexa": {
-            "should_expose": false
-          }
-        }
-      },
       "select.living_lw_living_echo_dot_drop_in": {
         "assistants": {
           "cloud.alexa": {
@@ -13078,21 +13071,7 @@
           }
         }
       },
-      "select.ella_lw_ella_echo_dot_drop_in": {
-        "assistants": {
-          "cloud.alexa": {
-            "should_expose": false
-          }
-        }
-      },
       "switch.master_lw_master_echo_dot_announcements": {
-        "assistants": {
-          "cloud.alexa": {
-            "should_expose": false
-          }
-        }
-      },
-      "switch.jose_office_lw_jose_office_echo_dot_announcements": {
         "assistants": {
           "cloud.alexa": {
             "should_expose": false
@@ -13120,21 +13099,7 @@
           }
         }
       },
-      "switch.ella_lw_ella_echo_dot_announcements": {
-        "assistants": {
-          "cloud.alexa": {
-            "should_expose": false
-          }
-        }
-      },
       "switch.master_lw_master_echo_dot_communications": {
-        "assistants": {
-          "cloud.alexa": {
-            "should_expose": false
-          }
-        }
-      },
-      "switch.jose_office_lw_jose_office_echo_dot_communications": {
         "assistants": {
           "cloud.alexa": {
             "should_expose": false
@@ -13156,13 +13121,6 @@
         }
       },
       "switch.bio_lw_bio_echo_dot_communications": {
-        "assistants": {
-          "cloud.alexa": {
-            "should_expose": false
-          }
-        }
-      },
-      "switch.ella_lw_ella_echo_dot_communications": {
         "assistants": {
           "cloud.alexa": {
             "should_expose": false
@@ -15452,23 +15410,17 @@
       "switch.boy_s_room_lw_boy_s_room_echo_announcements": 1797845526,
       "switch.boy_s_room_lw_boy_s_room_echo_communications": 1797845526,
       "select.master_lw_master_echo_dot_drop_in": 1797845526,
-      "select.jose_office_lw_jose_office_echo_dot_drop_in": 1797845526,
       "select.living_lw_living_echo_dot_drop_in": 1797845526,
       "select.kitchen_lw_kitchen_echo_dot_drop_in": 1797845526,
       "select.bio_lw_bio_echo_dot_drop_in": 1797845526,
-      "select.ella_lw_ella_echo_dot_drop_in": 1797845526,
       "switch.master_lw_master_echo_dot_announcements": 1797845526,
-      "switch.jose_office_lw_jose_office_echo_dot_announcements": 1797845526,
       "switch.living_lw_living_echo_dot_announcements": 1797845526,
       "switch.kitchen_lw_kitchen_echo_dot_announcements": 1797845526,
       "switch.bio_lw_bio_echo_dot_announcements": 1797845526,
-      "switch.ella_lw_ella_echo_dot_announcements": 1797845526,
       "switch.master_lw_master_echo_dot_communications": 1797845526,
-      "switch.jose_office_lw_jose_office_echo_dot_communications": 1797845526,
       "switch.living_lw_living_echo_dot_communications": 1797845526,
       "switch.kitchen_lw_kitchen_echo_dot_communications": 1797845526,
       "switch.bio_lw_bio_echo_dot_communications": 1797845526,
-      "switch.ella_lw_ella_echo_dot_communications": 1797845526,
       "binary_sensor.lw_laundry_dryer_wrinkle_prevent_active": 1797845526,
       "binary_sensor.lw_laundry_dryer_child_lock": 1797845526,
       "binary_sensor.lw_laundry_dryer_remote_control": 1797845526,
