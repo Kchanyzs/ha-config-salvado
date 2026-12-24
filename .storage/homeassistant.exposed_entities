@@ -14029,6 +14029,13 @@
             "should_expose": false
           }
         }
+      },
+      "event.zz_temp_doorbell_event_test": {
+        "assistants": {
+          "cloud.alexa": {
+            "should_expose": false
+          }
+        }
       }
     },
     "orphaned": {
@@ -15549,7 +15556,8 @@
       "device_tracker.lwip0_7": 1797880209,
       "device_tracker.samsung_appliance": 1797880209,
       "device_tracker.sonos_move": 1797880209,
-      "device_tracker.nuki_bridge_door_lock": 1797880209
+      "device_tracker.nuki_bridge_door_lock": 1797880209,
+      "event.zz_temp_doorbell_event_test": 1798037157
     }
   }
 }

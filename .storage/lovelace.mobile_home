@@ -704,11 +704,18 @@
                       "styles": "/*apple*/.bubble-button-card-container,.bubble-cover-card-container,.bubble-climate-container,.bubble-media-player-container,.bubble-select-card-container{border-radius:14px !important}.bubble-name{font-weight:600 !important;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text',Inter,sans-serif !important;}.bubble-state{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text',Inter,sans-serif !important;}.bubble-button-card-container,.bubble-cover-card-container,.bubble-climate-container,.bubble-media-player-container,.bubble-select-card-container{background:rgba(255,255,255,0.09) !important;backdrop-filter:blur(24px) saturate(160%);-webkit-backdrop-filter:blur(24px) saturate(160%);border:none !important;} /*apple2*/:host{--bubble-button-border-radius:14px !important;--bubble-border-radius:14px !important;--bubble-cover-border-radius:14px !important;--bubble-climate-border-radius:14px !important;--bubble-media-player-border-radius:14px !important;--bubble-select-border-radius:14px !important;--bubble-icon-border-radius:50% !important}ha-card,.bubble-container,.bubble-button-container,.bubble-button-card-container,.bubble-button-background,.bubble-background-container,.bubble-background,.bubble-cover-card-container,.bubble-climate-container,.bubble-media-player-container,.bubble-select-card-container{border-radius:14px !important}"
                     },
                     {
-                      "type": "picture-entity",
-                      "entity": "camera.lw_bg_hallway_doorbell",
-                      "name": "Doorbell",
-                      "show_state": false,
                       "camera_view": "auto",
+                      "entity": "camera.lw_bg_hallway_doorbell",
+                      "hold_action": {
+                        "action": "more-info"
+                      },
+                      "name": "Doorbell · tap for live",
+                      "show_state": false,
+                      "tap_action": {
+                        "action": "perform-action",
+                        "perform_action": "script.lw_bg_hallway_doorbell_live"
+                      },
+                      "type": "picture-entity",
                       "visibility": [
                         {
                           "condition": "state",
@@ -718,7 +725,32 @@
                         {
                           "condition": "state",
                           "entity": "camera.lw_bg_hallway_doorbell",
-                          "state_not": "unavailable"
+                          "state_not": [
+                            "unavailable",
+                            "streaming"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "camera_view": "live",
+                      "entity": "camera.lw_bg_hallway_doorbell",
+                      "name": "Doorbell · live",
+                      "show_state": false,
+                      "tap_action": {
+                        "action": "more-info"
+                      },
+                      "type": "picture-entity",
+                      "visibility": [
+                        {
+                          "condition": "state",
+                          "entity": "input_select.lw_security_camera_view",
+                          "state": "Doorbell"
+                        },
+                        {
+                          "condition": "state",
+                          "entity": "camera.lw_bg_hallway_doorbell",
+                          "state": "streaming"
                         }
                       ]
                     },

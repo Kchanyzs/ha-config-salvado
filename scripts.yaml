@@ -29,10 +29,17 @@ lw_bg_hallway_doorbell_live:
       continue_on_timeout: true
   - delay:
       minutes: 3
-  - action: button.press
-    target:
-      entity_id: button.lw_bg_hallway_doorbell_stop_p2p_stream
-    continue_on_error: true
+  - alias: Stop the stream unless Keep Awake still needs it
+    if:
+    - condition: state
+      entity_id: automation.lw_bg_hallway_doorbell_keep_awake
+      attribute: current
+      state: 0
+    then:
+    - action: button.press
+      target:
+        entity_id: button.lw_bg_hallway_doorbell_stop_p2p_stream
+      continue_on_error: true
   mode: restart
 lw_general_curtains_open:
   alias: LW-General-Curtains OPEN

@@ -1315,12 +1315,15 @@
   mode: restart
 - id: '1793826402079'
   alias: LW-BG Hallway-Doorbell Notification
-  description: 'Doorbell ring (always) or motion on the entrance Hue movement sensor
-    (max once per 2 min). Ring: waits up to 5 s for the doorbell''s event image. Sensor
-    motion: starts the P2P stream (via the go2rtc app on port 1984) and waits for
-    live video. Then saves a snapshot to /media/doorbell/latest.jpg (shown by camera.lw_bg_hallway_doorbell_last_event,
-    which the iPhone notification attaches) and to a timestamped archive file. The
-    stream is stopped again unless live view or a recording is running.'
+  description: Doorbell ring (always) or motion on the entrance Hue movement sensor
+    (max once per 2 min). Sends a text alert at once. Meanwhile it wakes the camera
+    if needed (P2P stream via the go2rtc app on port 1984), waits for live video and
+    saves a snapshot to /media/doorbell/latest.jpg (shown by camera.lw_bg_hallway_doorbell_last_event)
+    and to a timestamped archive file. The alert is then silently replaced (same tag)
+    by a version with the photo. Rings use a live photo too, because Eufy's own event
+    image usually arrives about a minute late. The stream is stopped again unless
+    Keep Awake, live view or a recording is running. Tapping the alert opens the Eufy
+    app (eufysecurity://); the buttons are on long press.
   triggers:
   - entity_id: binary_sensor.lw_bg_hallway_doorbell_ringing
     id: ring
@@ -1338,58 +1341,88 @@
   actions:
   - variables:
       snap: doorbell_{{ now().strftime('%Y%m%d_%H%M%S') }}.jpg
-  - else:
-    - alias: Wake the camera for a fresh frame
-      if:
-      - condition: not
-        conditions:
-        - condition: state
-          entity_id: sensor.lw_bg_hallway_doorbell_stream_status
-          state: StreamStatus.STREAMING
-      then:
-      - action: button.press
+      msg: '{{ now().strftime(''%H:%M'') }} · LW-BG Hallway-Doorbell'
+      alert_tag: doorbell_{{ trigger.id }}_{{ now().strftime('%Y%m%d_%H%M%S') }}
+  - alias: Alert now and take the photo meanwhile
+    parallel:
+    - alias: Alert at once, without a photo
+      action: script.notify_household
+      continue_on_error: true
+      data:
+        key: doorbell
+        title: "{{ '\U0001F514 Someone rang the doorbell' if trigger.id == 'ring'
+          else '\U0001F6B6 Motion at the front door' }}"
+        message: '{{ msg }}'
+        payload:
+          actions:
+          - action: DOORBELL_LIVE
+            title: Live view
+          - action: URI
+            title: Open Eufy
+            uri: eufysecurity://
+          - action: URI
+            title: Open dashboard
+            uri: /home-overview/home
+          group: doorbell
+          tag: '{{ alert_tag }}'
+          push:
+            interruption-level: '{{ ''time-sensitive'' if trigger.id == ''ring'' else
+              ''active'' }}'
+          url: eufysecurity://
+    - alias: Take a fresh photo
+      sequence:
+      - alias: Wait for clear video unless the camera has been live for 6 s
+        if:
+        - condition: not
+          conditions:
+          - condition: state
+            entity_id: sensor.lw_bg_hallway_doorbell_stream_status
+            state: StreamStatus.STREAMING
+            for:
+              seconds: 6
+        then:
+        - alias: Wake the camera if it is asleep
+          if:
+          - condition: not
+            conditions:
+            - condition: state
+              entity_id: sensor.lw_bg_hallway_doorbell_stream_status
+              state: StreamStatus.STREAMING
+          then:
+          - action: button.press
+            continue_on_error: true
+            target:
+              entity_id: button.lw_bg_hallway_doorbell_start_p2p_stream
+        - alias: Stream status flips at once; live video takes a few seconds more
+          delay:
+            seconds: 6
+      - action: camera.snapshot
         continue_on_error: true
+        data:
+          filename: /media/doorbell/latest.jpg
         target:
-          entity_id: button.lw_bg_hallway_doorbell_start_p2p_stream
-      - alias: Stream status flips at once; live video takes a few seconds more
-        delay:
-          seconds: 6
-    if:
-    - condition: trigger
-      id: ring
-    then:
-    - continue_on_timeout: true
-      timeout:
-        seconds: 5
-      wait_for_trigger:
-      - entity_id:
-        - image.lw_bg_hallway_doorbell_event_image
-        - camera.lw_bg_hallway_doorbell
-        trigger: state
-  - action: camera.snapshot
-    continue_on_error: true
-    data:
-      filename: /media/doorbell/latest.jpg
-    target:
-      entity_id: camera.lw_bg_hallway_doorbell
-  - action: camera.snapshot
-    continue_on_error: true
-    data:
-      filename: /media/doorbell/{{ snap }}
-    target:
-      entity_id: camera.lw_bg_hallway_doorbell
-  - alias: Notify household (doorbell)
+          entity_id: camera.lw_bg_hallway_doorbell
+      - action: camera.snapshot
+        continue_on_error: true
+        data:
+          filename: /media/doorbell/{{ snap }}
+        target:
+          entity_id: camera.lw_bg_hallway_doorbell
+  - alias: Silently replace the alert with the photo version
     action: script.notify_household
     continue_on_error: true
     data:
       key: doorbell
       title: "{{ '\U0001F514 Someone rang the doorbell' if trigger.id == 'ring' else
         '\U0001F6B6 Motion at the front door' }}"
-      message: '{{ now().strftime(''%H:%M'') }} · LW-BG Hallway-Doorbell'
+      message: '{{ msg }}'
       payload:
         actions:
         - action: DOORBELL_LIVE
           title: Live view
+        - action: URI
+          title: Open Eufy
+          uri: eufysecurity://
         - action: URI
           title: Open dashboard
           uri: /home-overview/home
@@ -1397,18 +1430,23 @@
         group: doorbell
         image: /api/camera_proxy/camera.lw_bg_hallway_doorbell_last_event
         push:
-          interruption-level: '{{ ''time-sensitive'' if trigger.id == ''ring'' else
-            ''active'' }}'
-  - alias: Stop the stream again unless live view or a recording needs it
+          interruption-level: passive
+          sound: none
+        tag: '{{ alert_tag }}'
+        url: eufysecurity://
+  - alias: Stop the stream again unless Keep Awake, live view or a recording needs
+      it
     if:
-    - condition: trigger
-      id: motion
     - condition: state
       entity_id: script.lw_bg_hallway_doorbell_live
       state: 'off'
     - attribute: current
       condition: state
       entity_id: automation.lw_bg_hallway_doorbell_record_events
+      state: 0
+    - condition: state
+      entity_id: automation.lw_bg_hallway_doorbell_keep_awake
+      attribute: current
       state: 0
     then:
     - action: button.press
@@ -1502,6 +1540,10 @@
     - condition: state
       entity_id: script.lw_bg_hallway_doorbell_live
       state: 'off'
+    - condition: state
+      entity_id: automation.lw_bg_hallway_doorbell_keep_awake
+      attribute: current
+      state: 0
     then:
     - action: button.press
       target:
@@ -5117,3 +5159,60 @@
           result is defined else '')[:150] }}
         title: HA config backup failed
   mode: single
+- id: '1798003183710'
+  alias: LW-BG Hallway-Doorbell Keep Awake
+  description: 'Keeps the Eufy doorbell stream running so the live view (Eufy app,
+    HA, Doorbell Companion) opens faster. Motion at the entrance: 2 minutes. Doorbell
+    ring: 5 minutes (motion shortly after a ring keeps the 5 minutes). New motion
+    restarts the clock. The other doorbell automations and the live script do not
+    stop the stream while this one is running.'
+  triggers:
+  - entity_id: binary_sensor.lw_bg_hallway_doorbell_ringing
+    id: ring
+    to: 'on'
+    trigger: state
+  - id: motion
+    target:
+      entity_id: binary_sensor.lw_bg_hallway_motion_sensor_motion
+    trigger: motion.detected
+  conditions: []
+  actions:
+  - variables:
+      hold_seconds: '{% set b = states.binary_sensor.lw_bg_hallway_doorbell_ringing
+        %}{% set since_ring = (now() - b.last_changed).total_seconds() if b else 9999
+        %}{{ 300 if trigger.id == ''ring'' or since_ring < 300 else 120 }}'
+  - alias: Let the notification automation go first
+    delay:
+      seconds: '{{ 3 if trigger.id == ''ring'' else 2 }}'
+    note: The notification automation wakes the camera itself and times its photo
+      on that; starting earlier could spoil the photo.
+  - alias: Wake the camera if it is not streaming yet
+    if:
+    - condition: not
+      conditions:
+      - condition: state
+        entity_id: sensor.lw_bg_hallway_doorbell_stream_status
+        state: StreamStatus.STREAMING
+    then:
+    - action: button.press
+      continue_on_error: true
+      target:
+        entity_id: button.lw_bg_hallway_doorbell_start_p2p_stream
+  - alias: Keep it awake
+    delay:
+      seconds: '{{ hold_seconds | int(120) }}'
+  - alias: Stop the stream unless live view or a recording needs it
+    if:
+    - condition: state
+      entity_id: script.lw_bg_hallway_doorbell_live
+      state: 'off'
+    - attribute: current
+      condition: state
+      entity_id: automation.lw_bg_hallway_doorbell_record_events
+      state: 0
+    then:
+    - action: button.press
+      continue_on_error: true
+      target:
+        entity_id: button.lw_bg_hallway_doorbell_stop_p2p_stream
+  mode: restart
