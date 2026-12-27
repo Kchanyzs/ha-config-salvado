@@ -2151,7 +2151,13 @@
     is 1 °C or lower, the 01:00-07:00 coast is skipped and the setpoint stays at base,
     because at those temperatures the heat pumps are at full capacity and the setback
     only moves the shortfall to the morning recovery, which the gas boiler covers
-    (analysis of 21-29 Nov: 07-10h was the largest boiler block).'
+    (analysis of 21-29 Nov: 07-10h was the largest boiler block). Alarm dropout guard
+    (2026-12-26): the Verisure connection drops for 1-2 minutes several times a day;
+    while the alarm is unavailable or unknown the current setpoint is held for up
+    to 10 minutes, after that it counts as not armed. Holiday mode (2026-12-26): while
+    sensor.lw_general_holiday_heating_target has a value (input_boolean.lw_general_holiday_mode
+    on and between the start and return dates) the setpoint follows that sensor exactly:
+    no alarm, price or cold-night offsets.'
   triggers:
   - minutes: /15
     seconds: '30'
@@ -2162,6 +2168,7 @@
     - alarm_control_panel.lw_general_verisure_alarm
     - input_boolean.lw_general_cold_night_mode
     - binary_sensor.lw_general_boiler_running
+    - sensor.lw_general_holiday_heating_target
     trigger: state
   - event: start
     trigger: homeassistant
@@ -2169,6 +2176,27 @@
   - condition: state
     entity_id: climate.lw_general_honeywell_thermostat
     state: heat
+  - condition: or
+    note: 'Alarm dropout guard: hold the current setpoint while the alarm is unavailable/unknown,
+      for up to 10 minutes. The alarm state trigger re-runs this when it returns.'
+    conditions:
+    - condition: not
+      conditions:
+      - condition: state
+        entity_id: alarm_control_panel.lw_general_verisure_alarm
+        state:
+        - unavailable
+        - unknown
+    - condition: state
+      entity_id: alarm_control_panel.lw_general_verisure_alarm
+      state: unavailable
+      for:
+        minutes: 10
+    - condition: state
+      entity_id: alarm_control_panel.lw_general_verisure_alarm
+      state: unknown
+      for:
+        minutes: 10
   actions:
   - variables:
       outside: '{{ states(''sensor.lw_general_quatt_heat_pump_1_temperature_outside'')
@@ -2198,7 +2226,8 @@
         1 <= now().hour < 7 and states(''input_number.lw_general_forecast_mean_24h'')
         | float(99) > 1 }}'
       target: '{% set base = states(''input_number.lw_general_heating_base_temperature'')
-        | float(19) %}{% if states(''alarm_control_panel.lw_general_verisure_alarm'')
+        | float(19) %}{% set hol = states(''sensor.lw_general_holiday_heating_target'')
+        | float(none) %}{% if hol is not none %}{{ hol }}{% elif states(''alarm_control_panel.lw_general_verisure_alarm'')
         in [''armed_away'',''armed_home'',''armed_night'',''armed_vacation''] %}{{
         base - 0.5 }}{% elif coast %}{{ base - 0.5 }}{% else %}{{ base + [boost |
         float(0), preheat | float(0)] | max }}{% endif %}'
@@ -2546,7 +2575,9 @@
     LW-General-Heating Price Shift then re-applies its offsets (+0.5 cheap power,
     -0.5 alarm armed). Only changes carrying a user context count, so the price-shift
     automation's own setpoint changes and Honeywell cloud polls never feed back into
-    the base.
+    the base. During an active holiday (sensor.lw_general_holiday_heating_target has
+    a value) the change goes to input_number.lw_general_holiday_temperature instead,
+    so the normal base is kept for the return (2026-12-26).
   triggers:
   - event_data:
       domain: climate
@@ -2575,13 +2606,15 @@
           value: '{% set t = trigger.event.data.service_data.temperature | float(19)
             %}{{ [[(t * 2) | round(0) / 2, 15] | max, 23] | min }}'
         target:
-          entity_id: input_number.lw_general_heating_base_temperature
+          entity_id: '{{ ''input_number.lw_general_holiday_temperature'' if has_value(''sensor.lw_general_holiday_heating_target'')
+            else ''input_number.lw_general_heating_base_temperature'' }}'
     - conditions:
       - condition: trigger
         id: state
       - condition: template
         value_template: '{{ trigger.to_state.context.user_id is not none and trigger.to_state.attributes.temperature
-          is not none and trigger.to_state.attributes.temperature | float(0) != states(''input_number.lw_general_heating_base_temperature'')
+          is not none and trigger.to_state.attributes.temperature | float(0) != states(''input_number.lw_general_holiday_temperature''
+          if has_value(''sensor.lw_general_holiday_heating_target'') else ''input_number.lw_general_heating_base_temperature'')
           | float(0) }}'
       sequence:
       - action: input_number.set_value
@@ -2589,7 +2622,8 @@
           value: '{% set t = trigger.to_state.attributes.temperature | float(19) %}{{
             [[(t * 2) | round(0) / 2, 15] | max, 23] | min }}'
         target:
-          entity_id: input_number.lw_general_heating_base_temperature
+          entity_id: '{{ ''input_number.lw_general_holiday_temperature'' if has_value(''sensor.lw_general_holiday_heating_target'')
+            else ''input_number.lw_general_heating_base_temperature'' }}'
   max: 5
   mode: queued
 - id: '1795160743779'
@@ -5216,3 +5250,26 @@
       target:
         entity_id: button.lw_bg_hallway_doorbell_stop_p2p_stream
   mode: restart
+- id: '1798275935481'
+  alias: LW-General-Holiday Mode End
+  description: Turns input_boolean.lw_general_holiday_mode off at the return date/time
+    (input_datetime.lw_general_holiday_return), or on start-up if that moment passed
+    while Home Assistant was down. LW-General-Heating Price Shift then resumes its
+    normal logic from the base temperature.
+  triggers:
+  - at: input_datetime.lw_general_holiday_return
+    trigger: time
+  - event: start
+    trigger: homeassistant
+  conditions:
+  - condition: state
+    entity_id: input_boolean.lw_general_holiday_mode
+    state: 'on'
+  - condition: template
+    value_template: '{{ now().timestamp() + 5 >= state_attr(''input_datetime.lw_general_holiday_return'',
+      ''timestamp'') | float(0) }}'
+  actions:
+  - action: input_boolean.turn_off
+    target:
+      entity_id: input_boolean.lw_general_holiday_mode
+  mode: single

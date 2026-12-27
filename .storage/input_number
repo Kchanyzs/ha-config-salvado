@@ -34,6 +34,26 @@
         "mode": "box",
         "step": 0.1,
         "unit_of_measurement": "°C"
+      },
+      {
+        "id": "lw_general_holiday_temperature",
+        "name": "LW-General-Holiday Temperature",
+        "icon": "mdi:thermometer-low",
+        "max": 23.0,
+        "min": 15.0,
+        "mode": "box",
+        "step": 0.5,
+        "unit_of_measurement": "°C"
+      },
+      {
+        "id": "lw_general_holiday_hours_per_half_degree",
+        "name": "LW-General-Holiday Hours Per Half Degree",
+        "icon": "mdi:stairs-up",
+        "max": 24.0,
+        "min": 2.0,
+        "mode": "box",
+        "step": 1.0,
+        "unit_of_measurement": "h"
       }
     ]
   }

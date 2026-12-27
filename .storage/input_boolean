@@ -63,6 +63,11 @@
         "id": "lw_laundry_dryer_running",
         "name": "LW-Laundry-Dryer Running",
         "icon": "mdi:tumble-dryer"
+      },
+      {
+        "id": "lw_general_holiday_mode",
+        "name": "LW-General-Holiday Mode",
+        "icon": "mdi:bag-suitcase"
       }
     ]
   }

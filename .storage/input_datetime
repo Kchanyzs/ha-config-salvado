@@ -59,6 +59,20 @@
         "icon": "mdi:weather-sunny",
         "has_date": false,
         "has_time": true
+      },
+      {
+        "id": "lw_general_holiday_start",
+        "name": "LW-General-Holiday Start",
+        "icon": "mdi:calendar-start",
+        "has_date": true,
+        "has_time": true
+      },
+      {
+        "id": "lw_general_holiday_return",
+        "name": "LW-General-Holiday Return",
+        "icon": "mdi:calendar-end",
+        "has_date": true,
+        "has_time": true
       }
     ]
   }
