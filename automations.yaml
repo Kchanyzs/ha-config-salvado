@@ -1995,9 +1995,11 @@
 - id: '1794600000006'
   alias: LW-General-Alarm Opened While Armed
   description: 'Alert to Jose + Meike when something opens while the alarm is armed
-    away. Windows: immediately. Doors, garage door and Nuki: only if still armed 60
-    s later (normal entry: you disarm within that time). Covers the garage door and
-    Nuki, which Verisure doesn''t watch. Then starts LW-General-Alarm Triggered (Verisure
+    away. Windows: immediately. Doors and garage door: only if still armed 60 s later
+    (normal entry: you disarm within that time). Covers the garage door, which Verisure
+    doesn''t watch. The Nuki lock state is deliberately not a trigger: the front door
+    is never locked, and lock reconnects caused false alarms; the front door contact
+    sensor covers actual opening. Then starts LW-General-Alarm Triggered (Verisure
     itself never reports a ''triggered'' state to HA).'
   triggers:
   - trigger: state
@@ -2020,14 +2022,6 @@
     to:
     - opening
     - open
-    id: entry
-  - trigger: state
-    entity_id: lock.lw_bg_hallway_door_lock
-    to:
-    - unlocking
-    - unlocked
-    - open
-    - opening
     id: entry
   conditions:
   - condition: state
