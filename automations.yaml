@@ -5267,3 +5267,33 @@
     target:
       entity_id: input_boolean.lw_general_holiday_mode
   mode: single
+- id: '1798837386700'
+  alias: LW-General-Restart HA After Updates
+  description: Restarts Home Assistant at 03:00 Monday to Friday, only when a HACS
+    update is waiting for a restart (HACS 'restart_required' repair issue). Runs before
+    the doorbell snapshot cleanup (03:30) and git backup (03:45). Core updates restart
+    HA by themselves and are not covered.
+  triggers:
+  - at: 03:00:00
+    trigger: time
+  conditions:
+  - condition: time
+    weekday:
+    - mon
+    - tue
+    - wed
+    - thu
+    - fri
+  - condition: template
+    note: Repair issues have no entity, so a template is needed. The issue disappears
+      after the restart.
+    value_template: '{{ issues() | selectattr(0, ''eq'', ''hacs'') | selectattr(1,
+      ''match'', ''restart_required'') | list | count > 0 }}'
+  - condition: state
+    entity_id: sensor.backup_backup_manager_state
+    note: Never restart during a backup.
+    state: idle
+  actions:
+  - action: homeassistant.restart
+    note: HA checks the configuration first and refuses to restart if it is invalid.
+  mode: single
